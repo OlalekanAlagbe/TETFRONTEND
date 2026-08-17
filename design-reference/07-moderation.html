@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 07 Moderation</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 64rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 44rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+
+  .ds-shell { display:flex; min-height: 26rem; }
+  .ds-sidebar { width: 12rem; flex: none; border-right: 1px solid var(--color-border); padding: var(--space-5) var(--space-4); }
+  .ds-logo { font: 700 1rem var(--font-serif); margin-bottom: var(--space-6); display:flex; align-items:center; }
+  .ds-nav { display:flex; flex-direction:column; gap: var(--space-1); }
+  .ds-nav-item { padding: var(--space-3); border-radius: var(--radius-sm); font: 500 var(--text-ui-base) var(--font-sans); color: var(--color-ink-secondary); }
+  .ds-nav-item.is-active { background: var(--color-accent-tint); color: var(--color-accent); font-weight:600; }
+  .ds-main { flex:1; min-width:0; }
+  .ds-topbar { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .ds-body { padding: var(--space-6); }
+
+  .field { max-width: none; }
+  .empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-7) 0; }
+  .empty-icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-ink-tint); display: flex; align-items: center; justify-content: center; color: var(--color-ink-secondary); }
+  .ac-row { display:flex; align-items:center; justify-content:space-between; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); max-width: 28rem; }
+  .pg-chip { font: 500 var(--text-ui-sm) var(--font-sans); padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); }
+  .pg-chip.is-active { background: var(--color-accent); color: var(--color-accent-fill-text); border-color: var(--color-accent); }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; margin-bottom: var(--space-3); text-align:left; max-width: 32rem; }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; color: var(--color-ink); }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-success { border-color: var(--color-success); background: var(--color-success-tint); color: var(--color-success); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice-danger { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
+  .notice > span:first-child { flex: none; }
+  .notice span.ui-sm { color: var(--color-ink); }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 7 of 9</div>
+    <h1 class="h1">Moderation surface (MOD)</h1>
+    <p class="ui-base">6 screens, every listed state. Frames are 1440px — moderation is a desk-job surface, and the requirements don't call for tablet support here.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-MOD-01 &mdash; Moderation queue</div>
+      <div class="screen-section-anchor">FR-COMM-004, 006, BO-28</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-01 / moderation-queue / pending</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Comment</th><th>Author</th><th>On</th><th>Reason</th></tr></thead><tbody><tr><td>"This is the first time I have read Lamentations 3 and felt..."</td><td>Chidinma A.</td><td>Mercy That Outruns Morning</td><td>New commenter</td></tr><tr><td>"Would love a follow-up on how this applies when..."</td><td>Emeka O.</td><td>Why the Resurrection Changes How We Grieve</td><td>New commenter</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-01 / moderation-queue / empty</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="empty-state"><span class="empty-icon" aria-hidden="true">&#9671;</span><div class="h4">Queue is clear</div><p class="ui-base text-secondary">No comments are waiting for moderation.</p></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-01 / moderation-queue / auto-held (blocklist/spam)</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Comment</th><th>Author</th><th>On</th><th>Reason</th></tr></thead><tbody><tr><td>"Check out my crypto investment blog at..."</td><td>user38291</td><td>Reading Job Without Rushing to Answers</td><td><span class="badge badge-danger">Auto-held: spam</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-01 / moderation-queue / reported by users</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Comment</th><th>Author</th><th>On</th><th>Reason</th></tr></thead><tbody><tr><td>"You clearly have not read the actual text..."</td><td>user_x</td><td>What Nicodemus Did Not Understand Yet</td><td><span class="badge badge-warning">3 reports</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-01 / moderation-queue / SLA breach highlighted</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Comment</th><th>Author</th><th>On</th><th>Reason</th></tr></thead><tbody><tr><td>"This is the first time I have read Lamentations 3 and felt..." <span class="badge badge-danger">SLA breached</span></td><td>Chidinma A.</td><td>Mercy That Outruns Morning</td><td>New commenter</td></tr><tr><td>"Would love a follow-up on how this applies when..."</td><td>Emeka O.</td><td>Why the Resurrection Changes How We Grieve</td><td>New commenter</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-MOD-02 &mdash; Comment detail and action</div>
+      <div class="screen-section-anchor">FR-COMM-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-02 / comment-detail-action / approve</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="card" style="max-width:32rem"><div class="ui-md">Chidinma A.</div><p class="ui-base" style="margin-top:var(--space-2)">"This is the first time I have read Lamentations 3 and felt the 'new every morning' part instead of just quoting it. Thank you for this."</p></div><button class="btn btn-primary" style="margin-top:var(--space-4)">Approve</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-02 / comment-detail-action / reject (reason)</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="card" style="max-width:32rem"><div class="ui-md">Chidinma A.</div><p class="ui-base" style="margin-top:var(--space-2)">"This is the first time I have read Lamentations 3 and felt the 'new every morning' part instead of just quoting it. Thank you for this."</p></div><div class="field" style="max-width:32rem;margin:var(--space-4) 0"><label class="field-label">Reason (required)</label><select class="select"><option>Off-topic</option><option>Harassment</option><option>Spam</option></select></div><button class="btn btn-destructive">Reject</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-02 / comment-detail-action / edit</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="field" style="max-width:32rem"><label class="field-label">Comment text</label><textarea class="input" rows="3" style="resize:vertical;width:32rem">This is the first time I have read Lamentations 3 and felt the "new every morning" part instead of just quoting it. Thank you for this.</textarea></div><button class="btn btn-primary" style="margin-top:var(--space-3)">Save edit</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-02 / comment-detail-action / escalate</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="card" style="max-width:32rem"><div class="ui-md">Chidinma A.</div><p class="ui-base" style="margin-top:var(--space-2)">"This is the first time I have read Lamentations 3 and felt the 'new every morning' part instead of just quoting it. Thank you for this."</p></div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Escalated to a senior moderator</strong><span class="ui-sm">This comment needs a judgment call outside standard guidelines.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-MOD-03 &mdash; User reports queue</div>
+      <div class="screen-section-anchor">FR-COMM-005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-03 / user-reports-queue / open</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item is-active">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Reports</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Reported comment</th><th>Reported by</th><th>Status</th></tr></thead><tbody><tr><td>"You clearly have not read the actual text..."</td><td>3 readers</td><td><span class="pill pill-review">Open</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-03 / user-reports-queue / resolved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item is-active">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Reports</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Reported comment</th><th>Reported by</th><th>Status</th></tr></thead><tbody><tr><td>"You clearly have not read the actual text..."</td><td>3 readers</td><td><span class="pill pill-published">Resolved &mdash; comment removed</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-03 / user-reports-queue / dismissed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item is-active">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Reports</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Reported comment</th><th>Reported by</th><th>Status</th></tr></thead><tbody><tr><td>"I respectfully disagree with this reading of..."</td><td>1 reader</td><td><span class="pill pill-archived">Dismissed &mdash; within guidelines</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-MOD-04 &mdash; Suspend or ban user</div>
+      <div class="screen-section-anchor">FR-COMM-010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-04 / suspend-or-ban-user / reason required</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item is-active">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Bans</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="field" style="max-width:28rem"><label class="field-label">Reason (required, shown to the user)</label><textarea class="input" rows="3" style="resize:vertical;width:28rem">Repeated personal attacks on other commenters after two warnings.</textarea></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-04 / suspend-or-ban-user / duration selector</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item is-active">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Bans</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="field" style="max-width:20rem"><label class="field-label">Duration</label><select class="select"><option>7 days</option><option>30 days</option><option>Permanent</option></select></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-04 / suspend-or-ban-user / confirmed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item is-active">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Bans</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">user_x suspended for 30 days</strong><span class="ui-sm">They were notified by email with the stated reason.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-04 / suspend-or-ban-user / active bans list</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item is-active">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Bans</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>User</th><th>Reason</th><th>Expires</th></tr></thead><tbody><tr><td>user_x</td><td>Personal attacks</td><td>10 Sep 2026</td></tr><tr><td>user38291</td><td>Spam</td><td>Permanent</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-MOD-05 &mdash; Retained rejected-comment record</div>
+      <div class="screen-section-anchor">FR-COMM-011</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-05 / retained-rejected-comment-record / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Comment</th><th>Rejected reason</th><th>Rejected by</th></tr></thead><tbody><tr><td>"Check out my crypto investment blog at..."</td><td>Spam</td><td>Auto-moderation</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-05 / retained-rejected-comment-record / retention expiry shown</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item ">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Queue</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Retained until 12 November 2026</strong><span class="ui-sm">Rejected comments are kept for 90 days for appeals and audit, then permanently deleted.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-MOD-06 &mdash; Moderation mode config per type</div>
+      <div class="screen-section-anchor">FR-COMM-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-06 / moderation-mode-config / pre</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item is-active">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">Article comments</div><span class="pg-chip is-active">Pre-moderated</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-06 / moderation-mode-config / post</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item is-active">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">Devotional comments</div><span class="pg-chip is-active">Post-moderated</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-06 / moderation-mode-config / auto-approve</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item is-active">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">Verified-account comments</div><span class="pg-chip is-active">Auto-approved</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-MOD-06 / moderation-mode-config / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Moderator</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Queue</span><span class="ds-nav-item ">Reports</span><span class="ds-nav-item ">Bans</span><span class="ds-nav-item is-active">Settings</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">TB</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Moderation settings saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Coverage notes for SCR-MOD (6/6 screens built, 22 frames). No MOD screens were omitted. -->
+
+</body>
+</html>

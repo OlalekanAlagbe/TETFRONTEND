@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 03 Reader Account</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 56rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 40rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+
+  .ac-topbar { display:flex; align-items:center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); font: 600 var(--text-ui-md) var(--font-sans); }
+  .pg-body { padding: var(--space-4); }
+  .ac-profile-strip { display:flex; align-items:center; gap: var(--space-3); }
+  .pg-section-label { font: 600 var(--text-ui-sm) var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-secondary); margin-bottom: var(--space-4); }
+  .ac-row { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+  .ac-row.is-unread { background: var(--color-accent-tint); margin: 0 calc(var(--space-4) * -1); padding: var(--space-4); }
+  .ac-dot { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--color-accent); margin-right: var(--space-2); }
+  .ac-avatar-row { display:flex; align-items:center; gap: var(--space-4); }
+  .ac-session-row, .ac-codes {}
+  .ac-caption-row {}
+
+  .field { max-width: none; }
+  .card-list { display:flex; flex-direction:column; gap: var(--space-4); }
+  .article-row { display: flex; gap: var(--space-3); padding-bottom: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .article-row .thumb { width: 4.5rem; height: 4.5rem; border-radius: var(--radius-sm); background: var(--color-ink-tint); flex: none; }
+  .article-row-body { flex:1; min-width:0; }
+  .row-title { margin: var(--space-2) 0 0; }
+
+  .empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-7) 0; }
+  .empty-icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-ink-tint); display: flex; align-items: center; justify-content: center; color: var(--color-ink-secondary); }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; margin-bottom: var(--space-3); text-align:left; }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; color: var(--color-ink); }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-success { border-color: var(--color-success); background: var(--color-success-tint); color: var(--color-success); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice-danger { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
+  .notice > span:first-child { flex: none; }
+  .notice span.ui-sm { color: var(--color-ink); }
+
+  .pg-chips { display:flex; flex-wrap:wrap; gap: var(--space-2); }
+  .pg-chip { font: 500 var(--text-ui-sm) var(--font-sans); padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); color: var(--color-ink-secondary); }
+  .pg-chip.is-active { background: var(--color-accent); color: var(--color-accent-fill-text); border-color: var(--color-accent); }
+
+  .au-wrap { padding: var(--space-8) var(--space-6); text-align: center; }
+  .ob-progress { display:flex; justify-content:center; gap: var(--space-2); }
+  .ob-dot { width: 2rem; height: 4px; border-radius: 99px; background: var(--color-border); }
+  .ob-dot.is-done { background: var(--color-accent); }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 3 of 9</div>
+    <h1 class="h1">Reader account (ACC)</h1>
+    <p class="ui-base">20 screens, every listed state. All frames are 390px — account management is a personal, single-column task on every device class.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-01 &mdash; Account overview / activity summary</div>
+      <div class="screen-section-anchor">FR-USER-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-01 / account-overview / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Account</span></div><div class="pg-body"><div class="ac-profile-strip"><span class="avatar avatar-lg">GA</span><div><div class="h4">Grace Adeyemi</div><div class="caption">Reader since March 2025</div></div></div><div class="pg-section-label" style="margin-top:var(--space-6)">Recent activity</div><div class="ac-row"><div class="ui-md">Bookmarked "Reading Job Without Rushing to Answers"</div><div class="caption" style="margin-top:2px">2 hours ago</div></div><div class="ac-row"><div class="ui-md">Completed Day 6 of Advent: Light in the Waiting</div><div class="caption" style="margin-top:2px">Yesterday</div></div><div class="ac-row"><div class="ui-md">Commented on "Why the Resurrection Changes How We Grieve"</div><div class="caption" style="margin-top:2px">3 days ago</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-01 / account-overview / no activity yet</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Account</span></div><div class="pg-body"><div class="ac-profile-strip"><span class="avatar avatar-lg">GA</span><div><div class="h4">Grace Adeyemi</div><div class="caption">Reader since 12 August 2026</div></div></div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No activity yet</div>
+      <p class="ui-base text-secondary">Bookmark an article or start a reading plan to see your activity here.</p>
+      <button class="btn btn-secondary btn-sm">Browse articles</button>
+    </div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-02 &mdash; Profile edit</div>
+      <div class="screen-section-anchor">FR-USER-001</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-02 / profile-edit / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Edit profile</span></div><div class="pg-body"><div class="ac-avatar-row"><span class="avatar avatar-lg">GA</span><button class="btn btn-secondary btn-sm">Change photo</button></div>
+    
+    <div class="field" style="max-width:none;margin:var(--space-5) 0 var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical">Reading through Romans this year. Lagos.</textarea></div><button class="btn btn-primary" style="width:100%">Save changes</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-02 / profile-edit / dirty (unsaved)</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Edit profile</span></div><div class="pg-body"><div class="ac-avatar-row"><span class="avatar avatar-lg">GA</span><button class="btn btn-secondary btn-sm">Change photo</button></div>
+    
+    <div class="field" style="max-width:none;margin:var(--space-5) 0 var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical">Reading through Romans this year. Lagos.</textarea></div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">You have unsaved changes</strong><span class="ui-sm"></span></div></div><button class="btn btn-primary" style="width:100%">Save changes</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-02 / profile-edit / saving</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Edit profile</span></div><div class="pg-body"><div class="ac-avatar-row"><span class="avatar avatar-lg">GA</span><button class="btn btn-secondary btn-sm">Change photo</button></div>
+    
+    <div class="field" style="max-width:none;margin:var(--space-5) 0 var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical">Reading through Romans this year. Lagos.</textarea></div><button class="btn btn-primary is-loading" style="width:100%">Save changes</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-02 / profile-edit / saved</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Edit profile</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Profile updated</strong><span class="ui-sm"></span></div></div><div class="ac-avatar-row"><span class="avatar avatar-lg">GA</span><button class="btn btn-secondary btn-sm">Change photo</button></div>
+    
+    <div class="field" style="max-width:none;margin:var(--space-5) 0 var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical">Reading through Romans this year. Lagos.</textarea></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-02 / profile-edit / image upload failed</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Edit profile</span></div><div class="pg-body"><div class="ac-avatar-row"><span class="avatar avatar-lg">GA</span><button class="btn btn-secondary btn-sm">Change photo</button></div>
+    <div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Upload failed</strong><span class="ui-sm">Something went wrong uploading your photo. Try again.</span></div></div>
+    <div class="field" style="max-width:none;margin:var(--space-5) 0 var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical">Reading through Romans this year. Lagos.</textarea></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-02 / profile-edit / image too large</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Edit profile</span></div><div class="pg-body"><div class="ac-avatar-row"><span class="avatar avatar-lg">GA</span><button class="btn btn-secondary btn-sm">Change photo</button></div>
+    <div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Image is too large</strong><span class="ui-sm">Choose an image under 5 MB.</span></div></div>
+    <div class="field" style="max-width:none;margin:var(--space-5) 0 var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical">Reading through Romans this year. Lagos.</textarea></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-03 &mdash; Change email</div>
+      <div class="screen-section-anchor">FR-USER-002, FR-AUTH-014</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-03 / change-email / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Change email</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Current email</label><input class="input is-disabled" value="grace.adeyemi@gmail.com" disabled></div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">New email</label><input class="input" placeholder="new@example.com"></div><button class="btn btn-primary" style="width:100%">Update email</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-03 / change-email / re-auth required</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal"><div class="h4 modal-title">Confirm it&rsquo;s you</div><div class="ui-base modal-body">Changing your email requires re-entering your password.</div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><input class="input" type="password" placeholder="Password"></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Confirm</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-03 / change-email / verification sent to new address</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Change email</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Verify your new address</strong><span class="ui-sm">We sent a confirmation link to new@example.com. Your email won’t change until you click it.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-03 / change-email / pending state</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Change email</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Current email</label><input class="input is-disabled" value="grace.adeyemi@gmail.com" disabled></div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Pending: new@example.com</strong><span class="ui-sm">Awaiting confirmation. This will replace your current email once verified.</span></div></div><button class="btn btn-tertiary">Cancel change</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-03 / change-email / reverted</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Change email</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Email change cancelled</strong><span class="ui-sm">Your email remains grace.adeyemi@gmail.com.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-04 &mdash; Reading preferences (text size, theme, translation)</div>
+      <div class="screen-section-anchor">FR-USER-004, 005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-04 / reading-preferences / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading preferences</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Text size</label><div class="pg-chips"><span class="pg-chip">A</span><span class="pg-chip is-active">A</span><span class="pg-chip">A</span></div></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Theme</label><div class="pg-chips"><span class="pg-chip is-active">Light</span><span class="pg-chip">Dark</span><span class="pg-chip">System</span></div></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Preferred translation</label><select class="select"><option>English Standard Version (ESV)</option></select></div><button class="btn btn-primary" style="width:100%">Save</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-04 / reading-preferences / saved</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading preferences</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Preferences saved</strong><span class="ui-sm"></span></div></div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Text size</label><div class="pg-chips"><span class="pg-chip">A</span><span class="pg-chip is-active">A</span><span class="pg-chip">A</span></div></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Theme</label><div class="pg-chips"><span class="pg-chip is-active">Light</span><span class="pg-chip">Dark</span><span class="pg-chip">System</span></div></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Preferred translation</label><select class="select"><option>English Standard Version (ESV)</option></select></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-04 / reading-preferences / translation unavailable under licence</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading preferences</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Text size</label><div class="pg-chips"><span class="pg-chip">A</span><span class="pg-chip is-active">A</span><span class="pg-chip">A</span></div></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Theme</label><div class="pg-chips"><span class="pg-chip is-active">Light</span><span class="pg-chip">Dark</span><span class="pg-chip">System</span></div></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Preferred translation</label><select class="select"><option>English Standard Version (ESV)</option></select></div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Amplified Bible unavailable</strong><span class="ui-sm">This translation’s licence doesn’t cover your region. Choose another.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-05 &mdash; Topic preferences</div>
+      <div class="screen-section-anchor">FR-USER-003, FR-ONB-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-05 / topic-preferences / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Topics you follow</span></div><div class="pg-body"><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Choose topics to personalise your homepage.</p><div class="pg-chips"><span class="pg-chip is-active">Suffering</span><span class="pg-chip is-active">Prayer</span><span class="pg-chip ">Doctrine</span><span class="pg-chip ">Marriage & Family</span><span class="pg-chip ">Missions</span><span class="pg-chip is-active">Grief</span><span class="pg-chip ">Discipleship</span><span class="pg-chip ">Apologetics</span></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-5)">Save</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-05 / topic-preferences / none selected</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Topics you follow</span></div><div class="pg-body"><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Choose topics to personalise your homepage.</p><div class="pg-chips"><span class="pg-chip ">Suffering</span><span class="pg-chip ">Prayer</span><span class="pg-chip ">Doctrine</span><span class="pg-chip ">Marriage & Family</span><span class="pg-chip ">Missions</span><span class="pg-chip ">Grief</span><span class="pg-chip ">Discipleship</span><span class="pg-chip ">Apologetics</span></div><p class="ui-sm text-secondary" style="margin-top:var(--space-4)">Select at least one topic to personalise recommendations.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-05 / topic-preferences / saved</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Topics you follow</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Preferences saved</strong><span class="ui-sm"></span></div></div><div class="pg-chips"><span class="pg-chip is-active">Suffering</span><span class="pg-chip is-active">Prayer</span><span class="pg-chip ">Doctrine</span><span class="pg-chip ">Marriage & Family</span><span class="pg-chip ">Missions</span><span class="pg-chip is-active">Grief</span><span class="pg-chip ">Discipleship</span><span class="pg-chip ">Apologetics</span></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-06 &mdash; Bookmarks</div>
+      <div class="screen-section-anchor">FR-ENG-003, 004, 012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / loading</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Bookmarks</span></div><div class="pg-body"><div class="skeleton-line" style="width:40%;margin-bottom:var(--space-4)"></div><div class="article-row"><div class="thumb skeleton-block"></div><div class="article-row-body"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div></div></div><div class="article-row"><div class="thumb skeleton-block"></div><div class="article-row-body"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div></div></div><div class="article-row"><div class="thumb skeleton-block"></div><div class="article-row-body"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / populated</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Bookmarks</span></div><div class="pg-body"><p class="caption" style="margin-bottom:var(--space-4)">14 saved</p><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Suffering</span><div class="h4 row-title">Reading Job Without Rushing to Answers</div></div></div><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Christian Living</span><div class="h4 row-title">The Slow Work of Sanctification</div></div></div><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Grief</span><div class="h4 row-title">Why the Resurrection Changes How We Grieve</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / empty</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Bookmarks</span></div><div class="pg-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No bookmarks yet</div>
+      <p class="ui-base text-secondary">Tap the bookmark icon on any article to save it here for later.</p>
+      <button class="btn btn-secondary btn-sm">Browse articles</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / filtered</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Bookmarks</span></div><div class="pg-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Suffering &times;</span></div><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Suffering</span><div class="h4 row-title">Reading Job Without Rushing to Answers</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / no results after filter</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Bookmarks</span></div><div class="pg-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Missions &times;</span></div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No bookmarks match this filter</div>
+      <p class="ui-base text-secondary">Try a different topic, or clear the filter.</p>
+      <button class="btn btn-secondary btn-sm">Clear filter</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / collection view</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Sermon prep</span></div><div class="pg-body"><p class="caption" style="margin-bottom:var(--space-4)">Collection &middot; 5 items</p><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Sermon</span><div class="h4 row-title">The Servant Who Serves First</div></div></div><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Sermon</span><div class="h4 row-title">Bread for Five Thousand</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-06 / bookmarks / archived item labelled</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Bookmarks</span></div><div class="pg-body"><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Doctrine</span> <span class="badge">Archived</span><div class="h4 row-title">What Nicodemus Did Not Understand Yet</div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-07 &mdash; Bookmark collections management</div>
+      <div class="screen-section-anchor">FR-ENG-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-07 / bookmark-collections / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Collections</span></div><div class="pg-body"><div class="ac-row"><div><div class="ui-md">Sermon prep</div><div class="caption" style="margin-top:2px">5 items</div></div><span aria-hidden="true">&#8942;</span></div><div class="ac-row"><div><div class="ui-md">Read later</div><div class="caption" style="margin-top:2px">9 items</div></div><span aria-hidden="true">&#8942;</span></div><div class="ac-row"><div><div class="ui-md">For Bible study group</div><div class="caption" style="margin-top:2px">3 items</div></div><span aria-hidden="true">&#8942;</span></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">New collection</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-07 / bookmark-collections / empty</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Collections</span></div><div class="pg-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No collections yet</div>
+      <p class="ui-base text-secondary">Group your bookmarks into collections, like "Sermon prep" or "Read later."</p>
+      <button class="btn btn-primary btn-sm">New collection</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-07 / bookmark-collections / creating</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">New collection</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Collection name</label><input class="input" placeholder="e.g. Advent reading"></div><button class="btn btn-primary" style="width:100%">Create</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-07 / bookmark-collections / renaming</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Rename collection</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Collection name</label><input class="input is-focus" value="Sermon prep"></div><button class="btn btn-primary" style="width:100%">Save</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-07 / bookmark-collections / deleting with items</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal is-destructive"><div class="h4 modal-title">Delete "Sermon prep"?</div><div class="ui-base modal-body">This collection has 5 bookmarks. Deleting it won’t remove the bookmarks — they’ll move back to your main list.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Delete collection</button></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-08 &mdash; Bookmark note editor</div>
+      <div class="screen-section-anchor">FR-ENG-005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-08 / bookmark-note-editor / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Note</span></div><div class="pg-body"><div class="caption" style="margin-bottom:var(--space-4)">On: Reading Job Without Rushing to Answers</div><textarea class="input" rows="5" style="resize:vertical;width:100%" placeholder="Add a note to yourself..."></textarea><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Save note</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-08 / bookmark-note-editor / saving</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Note</span></div><div class="pg-body"><div class="caption" style="margin-bottom:var(--space-4)">On: Reading Job Without Rushing to Answers</div><textarea class="input" rows="5" style="resize:vertical;width:100%">Use this for the small group discussion on the 20th — the worship-precedes-understanding point especially.</textarea><button class="btn btn-primary is-loading" style="width:100%;margin-top:var(--space-4)">Save note</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-08 / bookmark-note-editor / saved</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Note</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Note saved</strong><span class="ui-sm"></span></div></div><textarea class="input" rows="5" style="resize:vertical;width:100%">Use this for the small group discussion on the 20th.</textarea></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-09 &mdash; Reading history</div>
+      <div class="screen-section-anchor">FR-ENG-006, 008, 009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-09 / reading-history / populated</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading history</span></div><div class="pg-body"><div class="ac-row"><div><div class="ui-md">Reading Job Without Rushing to Answers</div><div class="caption" style="margin-top:2px">Today, 8:14 AM</div></div></div><div class="ac-row"><div><div class="ui-md">Steadfast Love, Every Morning</div><div class="caption" style="margin-top:2px">Today, 6:02 AM</div></div></div><div class="ac-row"><div><div class="ui-md">The Slow Work of Sanctification</div><div class="caption" style="margin-top:2px">Yesterday</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-09 / reading-history / empty</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading history</span></div><div class="pg-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No reading history yet</div>
+      <p class="ui-base text-secondary">Articles you read will appear here.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-09 / reading-history / tracking disabled</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading history</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">History tracking is off</strong><span class="ui-sm">Turn it on in privacy settings to keep a record of what you’ve read.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Turn on tracking</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-09 / reading-history / filtered</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Reading history</span></div><div class="pg-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">This week &times;</span></div><div class="ac-row"><div><div class="ui-md">Reading Job Without Rushing to Answers</div><div class="caption" style="margin-top:2px">Today, 8:14 AM</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-09 / reading-history / cleared confirmation</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal is-destructive"><div class="h4 modal-title">Clear reading history?</div><div class="ui-base modal-body">This removes your history permanently. It doesn’t affect your bookmarks or reading plans.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Clear history</button></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-10 &mdash; My reading plans</div>
+      <div class="screen-section-anchor">FR-PLAN-005 to 007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-10 / my-reading-plans / enrolled list</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My reading plans</span></div><div class="pg-body"><div class="card" style="margin-bottom:var(--space-4)"><span class="badge badge-accent">Active</span><div class="h4" style="margin-top:var(--space-2)">Advent: Light in the Waiting</div><div class="caption" style="margin-top:var(--space-2)">Day 6 of 25</div></div><div class="card" style="margin-bottom:var(--space-4)"><span class="badge badge-accent">Active</span><div class="h4" style="margin-top:var(--space-2)">Through Romans in 30 Days</div><div class="caption" style="margin-top:var(--space-2)">Day 18 of 30</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-10 / my-reading-plans / empty</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My reading plans</span></div><div class="pg-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No reading plans yet</div>
+      <p class="ui-base text-secondary">Enrol in a plan to build a daily reading habit.</p>
+      <button class="btn btn-primary btn-sm">Browse plans</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-10 / my-reading-plans / paused plan</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My reading plans</span></div><div class="pg-body"><div class="card" style="margin-bottom:var(--space-4)"><span class="badge">Paused</span><div class="h4" style="margin-top:var(--space-2)">A Week in the Psalms of Lament</div><div class="caption" style="margin-top:var(--space-2)">Paused at Day 3 of 7</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-10 / my-reading-plans / completed plan</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My reading plans</span></div><div class="pg-body"><div class="card" style="margin-bottom:var(--space-4)"><span class="badge badge-success">Completed</span><div class="h4" style="margin-top:var(--space-2)">Advent: Light in the Waiting 2025</div><div class="caption" style="margin-top:var(--space-2)">Completed 25 of 25</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-10 / my-reading-plans / behind schedule (catch-up offered)</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My reading plans</span></div><div class="pg-body"><div class="card" style="margin-bottom:var(--space-4)"><span class="badge badge-warning">Behind</span><div class="h4" style="margin-top:var(--space-2)">Through Romans in 30 Days</div><div class="caption" style="margin-top:var(--space-2)">Day 18 of 30 &middot; 3 days behind</div></div><button class="btn btn-secondary" style="width:100%">Catch up now</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-11 &mdash; Reading plan day view</div>
+      <div class="screen-section-anchor">FR-PLAN-006, 012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-11 / reading-plan-day-view / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Today’s reading</span></div><div class="pg-body"><div class="caption">Advent: Light in the Waiting</div><div class="h3" style="margin:var(--space-1) 0 var(--space-4)">Day 6 &middot; The Lamp That Did Not Go Out</div><span class="scripture-ref">1 Samuel 3:3</span><p class="body-text" style="margin-top:var(--space-4)">The lamp of God was not yet out, and Samuel was lying down. The narrator wants you to notice both facts at once.</p><button class="btn btn-primary" style="width:100%;margin-top:var(--space-5)">Mark Day 6 complete</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-11 / reading-plan-day-view / complete</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Today’s reading</span></div><div class="pg-body"><div class="caption">Advent: Light in the Waiting</div><div class="h3" style="margin:var(--space-1) 0 var(--space-4)">Day 6 &middot; The Lamp That Did Not Go Out</div><span class="scripture-ref">1 Samuel 3:3</span><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Day 6 complete</strong><span class="ui-sm"></span></div></div><button class="btn btn-secondary" style="width:100%">Continue to Day 7</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-11 / reading-plan-day-view / incomplete</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Today’s reading</span></div><div class="pg-body"><div class="caption">Advent: Light in the Waiting</div><div class="h3" style="margin:var(--space-1) 0 var(--space-4)">Day 6 &middot; The Lamp That Did Not Go Out</div><span class="scripture-ref">1 Samuel 3:3</span><button class="btn btn-primary" style="width:100%;margin-top:var(--space-5)">Mark Day 6 complete</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-11 / reading-plan-day-view / missed day</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Day 4</span></div><div class="pg-body"><div class="caption">Advent: Light in the Waiting</div><div class="h3" style="margin:var(--space-1) 0 var(--space-4)">Day 4 &middot; Waiting Rooms</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">You didn’t get to this one</strong><span class="ui-sm">That’s alright — pick it up whenever you’re ready. No streak is being kept over you.</span></div></div><button class="btn btn-secondary" style="width:100%">Read Day 4</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-11 / reading-plan-day-view / plan finished</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Plan complete</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">You finished Advent: Light in the Waiting</strong><span class="ui-sm">25 of 25 days read.</span></div></div><button class="btn btn-primary" style="width:100%">Browse more plans</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-12 &mdash; Notification preferences</div>
+      <div class="screen-section-anchor">FR-NOTIF-003, 004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-12 / notification-preferences / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span></div><div class="pg-body"><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>New devotional each morning</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Replies to my comments</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-disabled">&#10003;</span>Receipts &amp; account security <span class="badge" style="margin-left:6px">Required</span></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Save</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-12 / notification-preferences / saved</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Preferences saved</strong><span class="ui-sm"></span></div></div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>New devotional each morning</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Replies to my comments</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-disabled">&#10003;</span>Receipts &amp; account security <span class="badge" style="margin-left:6px">Required</span></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-12 / notification-preferences / transactional locked (cannot disable)</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span></div><div class="pg-body"><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>New devotional each morning</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Replies to my comments</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-disabled">&#10003;</span>Receipts &amp; account security <span class="badge" style="margin-left:6px">Required</span></div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Some notifications can’t be turned off</strong><span class="ui-sm">Receipts and security alerts are required and can’t be disabled.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-13 &mdash; Newsletter subscriptions (logged in)</div>
+      <div class="screen-section-anchor">FR-NEWS-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-13 / newsletter-subscriptions / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Email subscriptions</span></div><div class="pg-body"><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Weekly digest</div><div class="check-row" style="margin-bottom:var(--space-4)"><span class="checkbox"></span>New sermon alerts</div><button class="btn btn-primary" style="width:100%">Save</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-13 / newsletter-subscriptions / subscribed lists</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Email subscriptions</span></div><div class="pg-body"><div class="badge badge-accent" style="margin-bottom:var(--space-2)">Subscribed</div><div class="ui-md">Weekly digest</div><p class="caption" style="margin-top:var(--space-1)">Every Friday</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-13 / newsletter-subscriptions / unsubscribed</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Email subscriptions</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">You’re unsubscribed from all lists</strong><span class="ui-sm">You can resubscribe any time.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Resubscribe</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-13 / newsletter-subscriptions / suppressed address notice</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Email subscriptions</span></div><div class="pg-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Emails to your address are bouncing</strong><span class="ui-sm">grace.adeyemi@gmail.com has been marked undeliverable. Update your email to keep receiving newsletters.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-14 &mdash; My donations</div>
+      <div class="screen-section-anchor">FR-USER-010, FR-DON-010, 012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-14 / my-donations / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My giving</span></div><div class="pg-body"><div class="ac-row"><div><div class="ui-md">&#8358;5,000 &middot; General Fund</div><div class="caption" style="margin-top:2px">1 August 2026 &middot; Recurring monthly</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-14 / my-donations / none</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My giving</span></div><div class="pg-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No giving history yet</div>
+      <p class="ui-base text-secondary">No content on GreatGod is ever paywalled — giving is entirely optional support for the work.</p>
+      <button class="btn btn-primary btn-sm">Give today</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-14 / my-donations / one-off history</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My giving</span></div><div class="pg-body"><div class="ac-row"><div><div class="ui-md">&#8358;10,000 &middot; Bible Translation Fund</div><div class="caption" style="margin-top:2px">14 June 2026 &middot; One-time</div></div></div><div class="ac-row"><div><div class="ui-md">&#8358;5,000 &middot; General Fund</div><div class="caption" style="margin-top:2px">2 March 2026 &middot; One-time</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-14 / my-donations / recurring active</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My giving</span></div><div class="pg-body"><div class="card"><span class="badge badge-success">Active</span><div class="h4" style="margin-top:var(--space-2)">&#8358;5,000 / month</div><div class="caption" style="margin-top:var(--space-2)">General Fund &middot; Next charge 1 September</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-14 / my-donations / recurring paused</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My giving</span></div><div class="pg-body"><div class="card"><span class="badge">Paused</span><div class="h4" style="margin-top:var(--space-2)">&#8358;5,000 / month</div><div class="caption" style="margin-top:var(--space-2)">General Fund &middot; Paused since 10 July</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-14 / my-donations / payment failed banner</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">My giving</span></div><div class="pg-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Your last payment failed</strong><span class="ui-sm">We couldn’t process your &#8358;5,000 monthly gift. Update your payment method to keep it active.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Update payment method</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-15 &mdash; Manage recurring donation</div>
+      <div class="screen-section-anchor">FR-DON-010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-15 / manage-recurring-donation / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Manage giving</span></div><div class="pg-body"><div class="card" style="margin-bottom:var(--space-5)"><div class="h4">&#8358;5,000 / month</div><div class="caption" style="margin-top:var(--space-2)">General Fund &middot; Next charge 1 September</div></div><button class="btn btn-secondary" style="width:100%;margin-bottom:var(--space-3)">Change amount</button><button class="btn btn-secondary" style="width:100%;margin-bottom:var(--space-3)">Pause</button><button class="btn btn-destructive" style="width:100%">Cancel</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-15 / manage-recurring-donation / amend amount</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Change amount</span></div><div class="pg-body"><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Monthly amount</label><input class="input" value="&#8358;7,500"></div><button class="btn btn-primary" style="width:100%">Save new amount</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-15 / manage-recurring-donation / pause</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal"><div class="h4 modal-title">Pause this gift?</div><div class="ui-base modal-body">Your &#8358;5,000 monthly gift will stop until you resume it. No charge will occur while paused.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Pause gift</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-15 / manage-recurring-donation / resume</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Manage giving</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This gift is paused</strong><span class="ui-sm">Paused since 10 July 2026.</span></div></div><button class="btn btn-primary" style="width:100%">Resume gift</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-15 / manage-recurring-donation / cancel confirmation</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal is-destructive"><div class="h4 modal-title">Cancel this gift?</div><div class="ui-base modal-body">Your &#8358;5,000 monthly gift to General Fund will stop after this month’s charge.</div><div class="modal-actions"><button class="btn btn-tertiary">Keep giving</button><button class="btn btn-destructive">Cancel gift</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-15 / manage-recurring-donation / cancelled</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Manage giving</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Recurring gift cancelled</strong><span class="ui-sm">Your last charge was 1 August 2026. Thank you for giving.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-16 &mdash; Annual giving statement</div>
+      <div class="screen-section-anchor">FR-DON-020</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-16 / annual-giving-statement / available</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Giving statement</span></div><div class="pg-body"><div class="card"><div class="h4">2025 Annual Statement</div><div class="caption" style="margin-top:var(--space-2)">Total giving: &#8358;60,000</div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">Download PDF</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-16 / annual-giving-statement / not available for jurisdiction</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Giving statement</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Statements aren’t available for your region</strong><span class="ui-sm">Tax-deductible giving statements are currently issued for US and UK donors only.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-16 / annual-giving-statement / generating</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Giving statement</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Preparing your statement</strong><span class="ui-sm">This usually takes under a minute.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-17 &mdash; Data export</div>
+      <div class="screen-section-anchor">FR-USER-006, FR-ENG-013</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-17 / data-export / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Export your data</span></div><div class="pg-body"><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Download a copy of your account data: profile, bookmarks, reading history, and giving records.</p><button class="btn btn-primary" style="width:100%">Request export</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-17 / data-export / requested</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Export your data</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Export requested</strong><span class="ui-sm">We’ll email you when it’s ready. This usually takes a few minutes.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-17 / data-export / preparing</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Export your data</span></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Preparing your export&hellip;</strong><span class="ui-sm">This usually takes a few minutes.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-17 / data-export / ready to download</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Export your data</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Your export is ready</strong><span class="ui-sm">Available until 19 August 2026.</span></div></div><button class="btn btn-primary" style="width:100%">Download (2.4 MB)</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-17 / data-export / expired</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Export your data</span></div><div class="pg-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">This export has expired</strong><span class="ui-sm">Download links are available for 7 days. Request a new export.</span></div></div><button class="btn btn-secondary" style="width:100%">Request new export</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-18 &mdash; Delete account</div>
+      <div class="screen-section-anchor">FR-USER-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-18 / delete-account / idle</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Delete account</span></div><div class="pg-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">This is permanent</strong><span class="ui-sm">Deleting your account removes your profile, bookmarks, and history. Any active recurring donations will be cancelled.</span></div></div><button class="btn btn-destructive" style="width:100%;margin-top:var(--space-4)">Delete my account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-18 / delete-account / re-auth required</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal"><div class="h4 modal-title">Confirm it&rsquo;s you</div><div class="ui-base modal-body">Deleting your account requires re-entering your password.</div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><input class="input" type="password" placeholder="Password"></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Confirm</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-18 / delete-account / confirmation</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal is-destructive"><div class="h4 modal-title">Delete your account permanently?</div><div class="ui-base modal-body">Type DELETE to confirm. Your data enters a 30-day grace period before permanent removal.</div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><input class="input" placeholder="Type DELETE"></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Delete account</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-18 / delete-account / 30-day grace notice</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Account scheduled for deletion</span></div><div class="pg-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Your account will be deleted on 11 September 2026</strong><span class="ui-sm">Log in any time before then to cancel the deletion.</span></div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">Cancel deletion</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-18 / delete-account / cancellation of deletion</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Account restored</span></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Account deletion cancelled</strong><span class="ui-sm">Your account and data are fully restored.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-19 &mdash; In-app notification centre</div>
+      <div class="screen-section-anchor">FR-NOTIF-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-19 / notification-centre / populated</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span></div><div class="pg-body"><div class="ac-row is-unread"><div><span class="ac-dot"></span><span class="ui-md">Chidinma A. replied to your comment</span><div class="caption" style="margin-top:2px">2 hours ago</div></div></div><div class="ac-row "><div><span class="ui-md">New devotional: Steadfast Love, Every Morning</span><div class="caption" style="margin-top:2px">This morning</div></div></div><div class="ac-row "><div><span class="ui-md">Your recurring gift was processed</span><div class="caption" style="margin-top:2px">Yesterday</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-19 / notification-centre / empty</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span></div><div class="pg-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No notifications</div>
+      <p class="ui-base text-secondary">You’re all caught up.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-19 / notification-centre / unread badge</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span><span class="badge badge-danger" style="margin-left:auto">3 new</span></div><div class="pg-body"><div class="ac-row is-unread"><div><span class="ac-dot"></span><span class="ui-md">Chidinma A. replied to your comment</span><div class="caption" style="margin-top:2px">2 hours ago</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-19 / notification-centre / marked read</div>
+        <div class="frame-surface frame-w-390"><div class="ac-topbar"><span aria-hidden="true">&larr;</span><span class="ui-md">Notifications</span></div><div class="pg-body"><div class="ac-row "><div><span class="ui-md">Chidinma A. replied to your comment</span><div class="caption" style="margin-top:2px">2 hours ago</div></div></div><div class="ac-row "><div><span class="ui-md">New devotional: Steadfast Love, Every Morning</span><div class="caption" style="margin-top:2px">This morning</div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ACC-20 &mdash; Reader first-run onboarding</div>
+      <div class="screen-section-anchor">FR-ONB-001, 007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-20 / reader-onboarding / step 1 of 3</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="ob-progress"><span class="ob-dot is-done"></span><span class="ob-dot "></span><span class="ob-dot "></span></div><div class="h2" style="margin:var(--space-5) 0 var(--space-3)">Welcome to GreatGod</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-6)">Long-form Christian reading, sermons, and devotionals — free, always.</p><button class="btn btn-primary" style="width:100%">Continue</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-20 / reader-onboarding / step 2 of 3</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="ob-progress"><span class="ob-dot is-done"></span><span class="ob-dot is-done"></span><span class="ob-dot "></span></div><div class="h2" style="margin:var(--space-5) 0 var(--space-3)">Choose topics you care about</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-6)">We’ll use these to personalise your homepage. You can change them any time.</p><button class="btn btn-primary" style="width:100%">Continue</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-20 / reader-onboarding / step 3 of 3</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="ob-progress"><span class="ob-dot is-done"></span><span class="ob-dot is-done"></span><span class="ob-dot is-done"></span></div><div class="h2" style="margin:var(--space-5) 0 var(--space-3)">Pick a reading plan to start</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-6)">Or skip this — you can start one any time from the Reading Plans page.</p><button class="btn btn-primary" style="width:100%">Start reading</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-20 / reader-onboarding / skipped</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Onboarding skipped</strong><span class="ui-sm">You can revisit topic preferences any time from your account settings.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-20 / reader-onboarding / dismissed</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap ui-sm text-secondary" style="padding:var(--space-8)">Onboarding dismissed — reader taken directly to the homepage.</div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ACC-20 / reader-onboarding / completed</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">You’re all set</strong><span class="ui-sm">Your homepage is now personalised for Suffering, Prayer, and Grief.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Coverage notes for SCR-ACC (20/20 screens built, 91 frames).
+    SCR-ACC-20 "step 1 to n" is built as 3 steps (a representative onboarding length), plus
+    skipped, dismissed, and completed — 6 frames total. No ACC screens were omitted. -->
+
+</body>
+</html>

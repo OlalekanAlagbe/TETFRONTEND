@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 02 Authentication</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 56rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 40rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+
+  .au-wrap { padding: var(--space-8) var(--space-6); text-align: center; }
+  .au-mark { font: 700 1.0625rem var(--font-serif); margin-bottom: var(--space-7); }
+  .au-title { margin-bottom: var(--space-5); }
+  .au-foot { margin-top: var(--space-5); text-align: center; }
+  .au-captcha { display:flex; align-items:center; gap: var(--space-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm); padding: var(--space-4); margin-bottom: var(--space-5); text-align:left; }
+  .au-codes { font-family: monospace; font-size: var(--text-ui-base); background: var(--color-ink-tint); border-radius: var(--radius-sm); padding: var(--space-4); line-height: 1.8; text-align:left; }
+  .au-session-row { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) 0; border-bottom: 1px solid var(--color-border); }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; margin-bottom: var(--space-3); text-align:left; }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; color: var(--color-ink); }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-success { border-color: var(--color-success); background: var(--color-success-tint); color: var(--color-success); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice-danger { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
+  .notice > span:first-child { flex: none; }
+  .notice span.ui-sm { color: var(--color-ink); }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 2 of 9</div>
+    <h1 class="h1">Authentication (AUTH)</h1>
+    <p class="ui-base">12 screens, every listed state. All frames are 390px — auth is a focused, single-task surface on every device class, and the brief calls for desktop variants only on the three named PUB screens.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-01 &mdash; Register</div>
+      <div class="screen-section-anchor">FR-AUTH-001, 003, 010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input " value="grace.adeyemi@gmail.com">
+      
+    </div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••">
+      
+    </div><button class="btn btn-primary " style="width:100%">Create account</button><p class="ui-sm text-secondary au-foot">Already have an account? <a class="link" href="#">Log in</a></p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / validating</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input " value="grace.adeyemi@gmail.com">
+      
+    </div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••">
+      
+    </div><p class="ui-sm text-secondary" style="margin:calc(var(--space-4) * -1) 0 var(--space-4)">Checking availability&hellip;</p><button class="btn btn-primary " style="width:100%">Create account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / weak password</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input " value="grace.adeyemi@gmail.com">
+      
+    </div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Password</label><input class="input is-invalid" type="password" value="••••••••">
+      <div class="field-error"><span>&#9888;</span><span>Use at least 10 characters, with a number and a symbol.</span></div>
+    </div><button class="btn btn-primary " style="width:100%">Create account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / breached password</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input " value="grace.adeyemi@gmail.com">
+      
+    </div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Password</label><input class="input is-invalid" type="password" value="••••••••">
+      <div class="field-error"><span>&#9888;</span><span>This password has appeared in a known data breach. Choose a different one.</span></div>
+    </div><button class="btn btn-primary " style="width:100%">Create account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / email in use</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input is-invalid" value="grace.adeyemi@gmail.com">
+      <div class="field-error"><span>&#9888;</span><span>An account already exists with this email. <a class="link" href="#">Log in instead</a>.</span></div>
+    </div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••">
+      
+    </div><button class="btn btn-primary " style="width:100%">Create account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / submitting</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Full name</label><input class="input" value="Grace Adeyemi"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input " value="grace.adeyemi@gmail.com">
+      
+    </div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••">
+      
+    </div><button class="btn btn-primary is-loading" style="width:100%">Creating account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / success (verify prompt)</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Check your email</strong><span class="ui-sm">We sent a verification link to grace.adeyemi@gmail.com. Click it to activate your account.</span></div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">Resend email</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / rate limited</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Too many attempts</strong><span class="ui-sm">Please wait 10 minutes before trying again.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-01 / register / bot challenge</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Create your account</div><div class="au-captcha"><span class="checkbox"></span><span class="ui-base">I&rsquo;m not a robot</span></div><button class="btn btn-primary " style="width:100%">Create account</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-02 &mdash; Log in</div>
+      <div class="screen-section-anchor">FR-AUTH-002, 005, 008, 009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input" value="grace.adeyemi@gmail.com"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••"></div>
+    
+    <div class="check-row" style="margin-bottom:var(--space-5)"><span class="checkbox "></span>Remember me</div><button class="btn btn-primary" style="width:100%">Log in</button><p class="ui-sm au-foot"><a class="link" href="#">Forgot password?</a></p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / invalid credentials</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input" value="grace.adeyemi@gmail.com"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">Password</label><input class="input is-invalid" type="password" value="••••••••"></div>
+    <div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Incorrect email or password</strong><span class="ui-sm">Check your details and try again — after 5 failed attempts your account will be temporarily locked.</span></div></div>
+    <div class="check-row" style="margin-bottom:var(--space-5)"><span class="checkbox "></span>Remember me</div><button class="btn btn-primary" style="width:100%">Log in</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / account locked</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Account temporarily locked</strong><span class="ui-sm">Too many failed attempts. Try again in 15 minutes, or reset your password.</span></div></div><a class="link" href="#">Reset password</a></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / unverified account</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Verify your email to continue</strong><span class="ui-sm">We sent a link to grace.adeyemi@gmail.com when you registered.</span></div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-3)">Resend verification email</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / remember-me checked</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input" value="grace.adeyemi@gmail.com"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••"></div>
+    
+    <div class="check-row" style="margin-bottom:var(--space-5)"><span class="checkbox is-checked">&#10003;</span>Remember me</div><button class="btn btn-primary" style="width:100%">Log in</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / submitting</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Email</label><input class="input" value="grace.adeyemi@gmail.com"></div>
+    <div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">Password</label><input class="input " type="password" value="••••••••"></div>
+    
+    <div class="check-row" style="margin-bottom:var(--space-5)"><span class="checkbox "></span>Remember me</div><button class="btn btn-primary is-loading" style="width:100%">Log in</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-02 / log-in / rate limited</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Log in</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Too many attempts</strong><span class="ui-sm">Please wait a few minutes before trying again.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-03 &mdash; Email verification landing</div>
+      <div class="screen-section-anchor">FR-AUTH-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-03 / email-verification-landing / success</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Email verified</strong><span class="ui-sm">Your account is now active.</span></div></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Continue to GreatGod</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-03 / email-verification-landing / link expired</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">This link has expired</strong><span class="ui-sm">Verification links are valid for 24 hours.</span></div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">Send a new link</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-03 / email-verification-landing / already verified</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Already verified</strong><span class="ui-sm">This account was verified on 2 August 2026.</span></div></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Log in</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-03 / email-verification-landing / invalid token</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">This link isn’t valid</strong><span class="ui-sm">Check that you copied the full link from your email.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-04 &mdash; Forgot password (request)</div>
+      <div class="screen-section-anchor">FR-AUTH-006, 010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-04 / forgot-password-request / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Reset your password</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Enter your email and we’ll send you a reset link.</p><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Email</label><input class="input" placeholder="you@example.com"></div><button class="btn btn-primary" style="width:100%">Send reset link</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-04 / forgot-password-request / submitting</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Reset your password</div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Email</label><input class="input is-disabled" value="grace.adeyemi@gmail.com" disabled></div><button class="btn btn-primary is-loading" style="width:100%">Send reset link</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-04 / forgot-password-request / sent (neutral message)</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">If an account exists, we’ve sent a link</strong><span class="ui-sm">For security, we don’t confirm whether an email is registered. Check your inbox and spam folder.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-04 / forgot-password-request / rate limited</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Too many requests</strong><span class="ui-sm">Please wait 10 minutes before requesting another reset link.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-05 &mdash; Reset password (from link)</div>
+      <div class="screen-section-anchor">FR-AUTH-006, 007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-05 / reset-password / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Choose a new password</div><div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">New password</label><input class="input " type="password" value="••••••••"></div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Confirm new password</label><input class="input" type="password" value="••••••••"></div><button class="btn btn-primary" style="width:100%">Reset password</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-05 / reset-password / link expired (60 min)</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">This link has expired</strong><span class="ui-sm">Password reset links are valid for 60 minutes. Request a new one.</span></div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">Request new link</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-05 / reset-password / link already used</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This link has already been used</strong><span class="ui-sm">Your password was already changed with this link. Log in, or request a new reset link.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-05 / reset-password / weak password</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Choose a new password</div><div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">New password</label><input class="input is-invalid" type="password" value="••••••••"><div class="field-error"><span>&#9888;</span><span>Use at least 10 characters, with a number and a symbol.</span></div></div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Confirm new password</label><input class="input" type="password" value="••••••••"></div><button class="btn btn-primary" style="width:100%">Reset password</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-05 / reset-password / success + sessions invalidated notice</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Password changed</strong><span class="ui-sm">You’ve been logged out of all other devices for your security.</span></div></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Log in</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-06 &mdash; Two-factor challenge</div>
+      <div class="screen-section-anchor">FR-AUTH-013</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-06 / two-factor-challenge / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Enter your code</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Open your authenticator app and enter the 6-digit code.</p><div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">6-digit code</label><input class="input " style="letter-spacing:0.4em;text-align:center;font-size:1.25rem" value="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-2)">Verify</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-06 / two-factor-challenge / invalid code</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Enter your code</div><div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">6-digit code</label><input class="input is-invalid" style="letter-spacing:0.4em;text-align:center;font-size:1.25rem" value="482913"></div><div class="field-error" style="margin-bottom:var(--space-4)"><span>&#9888;</span><span>That code is incorrect. You have 4 attempts remaining.</span></div><button class="btn btn-primary" style="width:100%">Verify</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-06 / two-factor-challenge / code expired</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Enter your code</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">That code has expired</strong><span class="ui-sm">Codes refresh every 30 seconds — enter the current one from your app.</span></div></div><div class="field" style="max-width:none;margin-bottom:var(--space-3)"><label class="field-label">6-digit code</label><input class="input " style="letter-spacing:0.4em;text-align:center;font-size:1.25rem" value="&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-2)">Verify</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-06 / two-factor-challenge / backup code entry</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Enter a backup code</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Use one of the 10 backup codes you saved during setup.</p><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><label class="field-label">Backup code</label><input class="input" value="7F3K-9QXZ"></div><button class="btn btn-primary" style="width:100%">Verify</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-06 / two-factor-challenge / locked out</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Too many failed attempts</strong><span class="ui-sm">Two-factor verification is locked for 15 minutes. Contact support if you’ve lost access to your device.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-07 &mdash; Two-factor enrolment</div>
+      <div class="screen-section-anchor">FR-AUTH-013</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-07 / two-factor-enrolment / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Add an extra layer of security</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">Two-factor authentication protects your account even if your password is compromised.</p><button class="btn btn-primary" style="width:100%">Set up two-factor authentication</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-07 / two-factor-enrolment / QR shown</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Scan this code</div><div class="skeleton-block" style="width:10rem;height:10rem;margin:var(--space-2) auto var(--space-5)"></div><p class="ui-sm text-secondary" style="margin-bottom:var(--space-5)">Scan with Google Authenticator, Authy, or a similar app.</p><div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Enter the 6-digit code to confirm</label><input class="input" placeholder="000000"></div><button class="btn btn-primary" style="width:100%">Confirm</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-07 / two-factor-enrolment / verifying</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Scan this code</div><div class="skeleton-block" style="width:10rem;height:10rem;margin:var(--space-2) auto var(--space-5)"></div><button class="btn btn-primary is-loading" style="width:100%">Confirm</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-07 / two-factor-enrolment / backup codes issued</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Save your backup codes</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-4)">Store these somewhere safe. Each code works once, if you lose access to your authenticator app.</p><div class="au-codes">7F3K-9QXZ<br>2H8M-VD41<br>KP9R-3TZL<br>Q4WX-88NM</div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-4)">Download codes</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-08 &mdash; Social login (Google / Apple)</div>
+      <div class="screen-section-anchor">FR-AUTH-011</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-08 / social-login / redirecting</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">Redirecting to Google&hellip;</div><p class="ui-base text-secondary">You’ll be sent back to GreatGod once you approve.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-08 / social-login / email matched (linked)</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Account linked</strong><span class="ui-sm">Your Google account is now linked to grace.adeyemi@gmail.com.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-08 / social-login / email mismatch</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">No account found for this email</strong><span class="ui-sm">Your Google account uses grace.a.2000@gmail.com, which doesn’t match any GreatGod account.</span></div></div><button class="btn btn-secondary" style="width:100%;margin-top:var(--space-3)">Create an account instead</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-08 / social-login / provider error</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Couldn’t connect to Google</strong><span class="ui-sm">Something went wrong on Google’s side. Try again, or log in with email instead.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-08 / social-login / cancelled by user</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Sign-in cancelled</strong><span class="ui-sm">You closed the Google sign-in window before completing it.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-09 &mdash; Re-authentication prompt</div>
+      <div class="screen-section-anchor">FR-AUTH-014</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-09 / re-authentication-prompt / idle</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal"><div class="h4 modal-title">Confirm it’s you</div><div class="ui-base modal-body">This action changes your account email. Enter your password to continue.</div><div class="field" style="max-width:none;margin-bottom:var(--space-5)"><input class="input" type="password" placeholder="Password"></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Confirm</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-09 / re-authentication-prompt / invalid</div>
+        <div class="frame-surface frame-w-390"><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal"><div class="h4 modal-title">Confirm it’s you</div><div class="field" style="max-width:none;margin-bottom:var(--space-2)"><input class="input is-invalid" type="password" value="••••••••"></div><div class="field-error" style="margin-bottom:var(--space-4)"><span>&#9888;</span><span>Incorrect password.</span></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Confirm</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-09 / re-authentication-prompt / success</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Identity confirmed</strong><span class="ui-sm">You can now change your account email.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-09 / re-authentication-prompt / cancelled</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Action cancelled</strong><span class="ui-sm">Your email was not changed.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-10 &mdash; Account locked notice</div>
+      <div class="screen-section-anchor">FR-AUTH-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-10 / account-locked-notice / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Your account is locked</strong><span class="ui-sm">We locked your account after repeated failed login attempts, to protect it.</span></div></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Send unlock instructions</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-10 / account-locked-notice / unlock instructions sent</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Instructions sent</strong><span class="ui-sm">Check grace.adeyemi@gmail.com for steps to unlock your account.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-11 &mdash; New-device login alert (landing from email)</div>
+      <div class="screen-section-anchor">FR-AUTH-017</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-11 / new-device-login-alert / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="h2 au-title">New sign-in to your account</div><div class="card" style="margin-bottom:var(--space-5)"><div class="ui-md">Android &middot; Chrome</div><div class="caption" style="margin-top:var(--space-1)">Lagos, Nigeria &middot; 12 August 2026, 8:14 AM</div></div><p class="ui-base text-secondary" style="margin-bottom:var(--space-4)">Was this you?</p><button class="btn btn-secondary" style="width:100%;margin-bottom:var(--space-3)">Yes, this was me</button><button class="btn btn-destructive" style="width:100%">No, secure my account</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-11 / new-device-login-alert / confirmed as me</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Thanks for confirming</strong><span class="ui-sm">No further action needed.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-11 / new-device-login-alert / not me (forced reset)</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap"><div class="au-mark">GreatGod</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">We’ve signed out that device</strong><span class="ui-sm">As a precaution, all sessions have been ended and you’ll need to reset your password.</span></div></div><button class="btn btn-primary" style="width:100%;margin-top:var(--space-4)">Reset password</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-AUTH-12 &mdash; Active sessions and devices</div>
+      <div class="screen-section-anchor">FR-AUTH-012, 016</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-12 / active-sessions / idle</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap" style="text-align:left"><div class="h2 au-title" style="text-align:left">Active sessions</div><div class="au-session-row"><div><div class="ui-md">Android &middot; Chrome <span class="badge badge-accent">This device</span></div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; Active now</div></div></div><div class="au-session-row"><div><div class="ui-md">Windows &middot; Edge</div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; 3 days ago</div></div><button class="btn btn-tertiary btn-sm">Revoke</button></div><div class="au-session-row"><div><div class="ui-md">iPhone &middot; Safari</div><div class="caption" style="margin-top:2px">Abuja, Nigeria &middot; 2 weeks ago</div></div><button class="btn btn-tertiary btn-sm">Revoke</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-12 / active-sessions / empty</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap" style="text-align:left"><div class="h2 au-title" style="text-align:left">Active sessions</div><div class="au-session-row"><div><div class="ui-md">Android &middot; Chrome <span class="badge badge-accent">This device</span></div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; Active now</div></div></div><p class="ui-sm text-secondary" style="margin-top:var(--space-4)">No other sessions are signed in.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-12 / active-sessions / revoking</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap" style="text-align:left"><div class="h2 au-title" style="text-align:left">Active sessions</div><div class="au-session-row"><div><div class="ui-md">Android &middot; Chrome <span class="badge badge-accent">This device</span></div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; Active now</div></div></div><div class="au-session-row"><div><div class="ui-md">Windows &middot; Edge</div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; 3 days ago</div></div><button class="btn btn-tertiary btn-sm is-loading" style="width:5rem">Revoke</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-12 / active-sessions / revoked</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap" style="text-align:left"><div class="h2 au-title" style="text-align:left">Active sessions</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Session ended</strong><span class="ui-sm">Windows · Edge has been signed out.</span></div></div><div class="au-session-row"><div><div class="ui-md">Android &middot; Chrome <span class="badge badge-accent">This device</span></div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; Active now</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-AUTH-12 / active-sessions / current session marked</div>
+        <div class="frame-surface frame-w-390"><div class="au-wrap" style="text-align:left"><div class="h2 au-title" style="text-align:left">Active sessions</div><div class="au-session-row"><div><div class="ui-md">Android &middot; Chrome <span class="badge badge-accent">This device</span></div><div class="caption" style="margin-top:2px">Lagos, Nigeria &middot; Active now</div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!--
+    Coverage notes for SCR-AUTH (12/12 screens built, 57 frames):
+    No AUTH screens were omitted. All are built at 390px only, per the frame-width rule for
+    the public/auth/account/giving surfaces (desktop variants are called out for three specific
+    PUB screens only, none in AUTH).
+  -->
+
+</body>
+</html>

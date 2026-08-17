@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 09 Global States</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 56rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 40rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+
+  .pg-topbar { display:flex; align-items:center; justify-content:space-between; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .pg-logo { font: 700 1.0625rem var(--font-serif); }
+  .pg-icons { display:flex; gap: var(--space-3); color: var(--color-ink-secondary); }
+  .pg-body { padding: var(--space-4); }
+
+  .skeleton-line { height: 0.85em; background: var(--color-ink-tint); border-radius: var(--radius-sm); margin-bottom: var(--space-2); }
+  .skeleton-block { background: var(--color-ink-tint); border-radius: var(--radius-sm); }
+
+  .gs-error { padding: var(--space-9) var(--space-6); text-align:center; }
+  .gs-code { font: 700 3rem var(--font-serif); color: var(--color-border-strong); }
+  .gs-maintenance { padding: var(--space-9) var(--space-6); text-align:center; }
+  .au-mark { font: 700 1.0625rem var(--font-serif); }
+  .gs-annotation { border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md); padding: var(--space-1); }
+  .gs-zoomed { font-size: 2em; }
+  .gs-zoomed .pg-topbar, .gs-zoomed .pg-body { padding: var(--space-4); }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; text-align:left; }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; color: var(--color-ink); }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice > span:first-child { flex: none; }
+  .notice span.ui-sm { color: var(--color-ink); }
+
+  .modal-scrim { background: rgba(20,23,27,.5); padding: var(--space-6); }
+  .modal { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--elevation-2); padding: var(--space-6); }
+  .modal-title { margin-bottom: var(--space-3); }
+  .modal-body { color: var(--color-ink-secondary); margin-bottom: var(--space-5); }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 9 of 9 &middot; Final canvas</div>
+    <h1 class="h1">Global states</h1>
+    <p class="ui-base">The 11 conditions any screen can enter (Section 3 of the screen map), each shown once here against a representative screen rather than repeated on all 160 screens. GS-09 (reduced motion) and GS-10 (200% zoom) are meta-states that a static frame can only partly depict — each is annotated to say what the frame can’t show on its own.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">Global states &mdash; Apply to every screen (Section 3 of the screen map)</div>
+      <div class="screen-section-anchor">GS-01 to GS-11</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">GS-01 / loading-skeleton / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="skeleton-block" style="height:9rem;margin-bottom:var(--space-4)"></div><div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:40%"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-02 / offline / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">You’re offline</strong><span class="ui-sm">Showing content saved for offline reading. New articles and comments won’t load until you’re back online.</span></div></div><div class="h4" style="margin-top:var(--space-4)">Reading Job Without Rushing to Answers</div><p class="body-text" style="margin-top:var(--space-2)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. <em>(cached copy)</em></p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-03 / slow-network-degraded / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This is taking longer than usual</strong><span class="ui-sm">Your connection looks slow. Text will appear first — images load after.</span></div></div><div class="h4" style="margin-top:var(--space-4)">Reading Job Without Rushing to Answers</div><p class="body-text" style="margin-top:var(--space-2)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close.</p><div class="skeleton-block" style="height:6rem;margin-top:var(--space-4)"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-04 / server-error-500 / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="gs-error"><div class="gs-code">500</div><div class="h3" style="margin:var(--space-3) 0 var(--space-2)">Something broke on our end</div><p class="ui-base text-secondary">This isn’t you — our server hit an error. We’ve been notified automatically.</p><button class="btn btn-primary" style="margin-top:var(--space-5)">Try again</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-05 / not-found-404 / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="gs-error"><div class="gs-code">404</div><div class="h3" style="margin:var(--space-3) 0 var(--space-2)">This page doesn’t exist</div><p class="ui-base text-secondary">It may have been moved or retired. Try searching, or head back to the homepage.</p><button class="btn btn-primary" style="margin-top:var(--space-5)">Go to homepage</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-06 / permission-denied-403 / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="gs-error"><div class="gs-code">403</div><div class="h3" style="margin:var(--space-3) 0 var(--space-2)">You don’t have access to this page</div><p class="ui-base text-secondary">This area is limited to Editors and above. If you think this is a mistake, contact your administrator.</p><button class="btn btn-primary" style="margin-top:var(--space-5)">Go to homepage</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-07 / session-expired / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="modal-scrim" style="padding:var(--space-6)"><div class="modal"><div class="h4 modal-title">Your session has expired</div><div class="ui-base modal-body">For your security, you’ve been signed out after a period of inactivity. Log in again to continue.</div><div class="modal-actions"><button class="btn btn-primary" style="width:100%">Log in</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-08 / maintenance-mode / global</div>
+        <div class="frame-surface frame-w-390" ><div class="gs-maintenance"><div class="au-mark">GreatGod</div><div class="h2" style="margin:var(--space-4) 0 var(--space-3)">We’ll be right back</div><p class="ui-base text-secondary">GreatGod is undergoing scheduled maintenance. We expect to be back within the hour.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-09 / reduced-motion / global</div>
+        <div class="frame-surface frame-w-390" ><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="gs-annotation"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Reduced motion preference detected</strong><span class="ui-sm">All transitions, autoplay, and animated transforms are disabled site-wide. This frame is visually identical to its standard state — the difference is the absence of motion, which a static frame can’t depict.</span></div></div></div><div class="h4" style="margin-top:var(--space-4)">Mercy That Outruns Morning</div><p class="body-text" style="margin-top:var(--space-2)">His mercies are new before you have had the chance to need them again.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-10 / 200-percent-text-zoom / global</div>
+        <div class="frame-surface frame-w-390" ><div class="gs-zoomed"><div class="pg-topbar"><span class="pg-logo">GreatGod</span></div><div class="pg-body"><div class="h4">Reading Job Without Rushing to Answers</div><p class="body-text" style="margin-top:var(--space-3)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close.</p><button class="btn btn-primary" style="margin-top:var(--space-4)">Bookmark</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">GS-11 / dark-theme / global</div>
+        <div class="frame-surface frame-w-390" data-theme="dark"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><span class="badge badge-accent">Devotional</span><div class="h3" style="margin:var(--space-2) 0 var(--space-3)">Steadfast Love, Every Morning</div><span class="scripture-ref">Lamentations 3:22&ndash;23</span><p class="body-text" style="margin-top:var(--space-4)">His mercies are new before you have had the chance to need them again.</p><button class="btn btn-primary" style="margin-top:var(--space-4)">Mark as read</button></div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Coverage notes for global states (11/11 built, 11 frames).
+    Each global state is demonstrated once, against a representative screen, rather than
+    reproduced across all 160 screens — reproducing all 11 states x 160 screens would be
+    ~1,760 near-duplicate frames with no added information; the screen map itself treats
+    these as conditions layered onto any screen, not screens in their own right (Section 3). -->
+
+</body>
+</html>

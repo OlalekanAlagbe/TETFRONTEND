@@ -1,0 +1,815 @@
+/*
+  GreatGod — design tokens + base component styles
+  See DESIGN-SYSTEM.md for the reasoning behind every choice here.
+
+  This file is imported by every canvas (01-public.html … 09-global-states.html)
+  and by components.html. It contains NO layout for any specific screen —
+  only tokens and reusable component classes. Screen-specific layout lives
+  in each canvas file's own <style> block.
+*/
+
+/* ---------------------------------------------------------------------- */
+/* 1. Reset (minimal — flat/semantic HTML for html.to.design import)      */
+/* ---------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 2. Tokens — light theme (default)                                      */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  /* Color — see DESIGN-SYSTEM.md §1 for contrast ratios */
+  --color-paper: #F5F4F1;
+  --color-surface: #FCFBF9;
+  --color-ink: #14171B;
+  --color-ink-secondary: #52565E;
+  --color-accent: #17565F;
+  --color-accent-fill-text: #FFFFFF;
+  --color-rubric: #7A2E3B;
+  --color-rubric-fill-text: #FFFFFF;
+  --color-success: #2B6E45;
+  --color-warning: #8A5A00;
+  --color-danger: #B3261E;
+  --color-danger-fill-text: #FFFFFF;
+  --color-border: #E2E1DD;
+  --color-border-strong: #82868C;
+
+  /* Tints used for subtle fills (badges, hover backgrounds, toast backgrounds) */
+  --color-accent-tint: #E4EEEF;
+  --color-rubric-tint: #F3E7E9;
+  --color-success-tint: #E5F0E8;
+  --color-warning-tint: #F4EBDA;
+  --color-danger-tint: #F6E4E2;
+  --color-ink-tint: #E9E9E6;
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Noto Serif", "Droid Serif", "Times New Roman", serif;
+
+  --text-h1: 1.75rem;
+  --text-h1-lh: 1.25;
+  --text-h2: 1.5rem;
+  --text-h2-lh: 1.3;
+  --text-h3: 1.25rem;
+  --text-h3-lh: 1.35;
+  --text-h4: 1.0625rem;
+  --text-h4-lh: 1.4;
+  --text-lede: 1.25rem;
+  --text-lede-lh: 1.55;
+  --text-body: 1.0625rem;
+  --text-body-lh: 1.65;
+  --text-quote: 1.375rem;
+  --text-quote-lh: 1.4;
+  --text-caption: 0.875rem;
+  --text-caption-lh: 1.5;
+
+  --text-ui-xs: 0.75rem;
+  --text-ui-sm: 0.8125rem;
+  --text-ui-base: 0.9375rem;
+  --text-ui-md: 1rem;
+  --text-ui-lg: 1.125rem;
+
+  --measure-reading: 40rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* Borders */
+  --border-width-sm: 1px;
+  --border-width-md: 1.5px;
+  --border-width-lg: 2px;
+
+  /* Elevation */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(20, 23, 27, 0.08);
+  --elevation-2: 0 4px 12px rgba(20, 23, 27, 0.12);
+  --elevation-3: 0 8px 24px rgba(20, 23, 27, 0.16);
+}
+
+/* ---------------------------------------------------------------------- */
+/* 3. Tokens — dark theme                                                  */
+/*    Applied via <html data-theme="dark">. Every role re-checked at      */
+/*    4.5:1 (text) / 3:1 (UI boundary) against its dark background —      */
+/*    see DESIGN-SYSTEM.md §1.                                             */
+/* ---------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  --color-paper: #14171B;
+  --color-surface: #1C1F24;
+  --color-ink: #ECEBE7;
+  --color-ink-secondary: #A9ACB1;
+  --color-accent: #5FC2CF;
+  --color-accent-fill-text: #14171B;
+  --color-rubric: #E39AA1;
+  --color-rubric-fill-text: #14171B;
+  --color-success: #7FCB93;
+  --color-warning: #E4B33D;
+  --color-danger: #F0897D;
+  --color-danger-fill-text: #14171B;
+  --color-border: #2B2E33;
+  --color-border-strong: #6B6F75;
+
+  --color-accent-tint: #1B2E33;
+  --color-rubric-tint: #35232A;
+  --color-success-tint: #1E3126;
+  --color-warning-tint: #382D18;
+  --color-danger-tint: #38211E;
+  --color-ink-tint: #24282D;
+
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --elevation-3: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------------- */
+/* 4. Base document + typography                                          */
+/* ---------------------------------------------------------------------- */
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-ui-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.reading,
+.reading h1, .reading h2, .reading h3, .reading h4,
+.reading p, .reading blockquote, .reading li {
+  font-family: var(--font-serif);
+}
+
+.h1, h1.reading-title { font: 700 var(--text-h1)/var(--text-h1-lh) var(--font-serif); }
+.h2 { font: 700 var(--text-h2)/var(--text-h2-lh) var(--font-serif); }
+.h3 { font: 700 var(--text-h3)/var(--text-h3-lh) var(--font-serif); }
+.h4 { font: 700 var(--text-h4)/var(--text-h4-lh) var(--font-serif); }
+.lede { font: 400 var(--text-lede)/var(--text-lede-lh) var(--font-serif); color: var(--color-ink-secondary); }
+.body-text { font: 400 var(--text-body)/var(--text-body-lh) var(--font-serif); max-width: var(--measure-reading); }
+.quote { font: 400 italic var(--text-quote)/var(--text-quote-lh) var(--font-serif); }
+.caption { font: 400 italic var(--text-caption)/var(--text-caption-lh) var(--font-serif); color: var(--color-ink-secondary); }
+
+@media (min-width: 1024px) {
+  .h1, h1.reading-title { font-size: 2.75rem; line-height: 1.15; }
+  .h2 { font-size: 2rem; line-height: 1.25; }
+  .h3 { font-size: 1.5rem; line-height: 1.3; }
+  .body-text { font-size: 1.125rem; line-height: 1.7; }
+  .quote { font-size: 1.75rem; }
+}
+
+.ui-xs { font: 500 var(--text-ui-xs)/1.4 var(--font-sans); }
+.ui-sm { font: 500 var(--text-ui-sm)/1.45 var(--font-sans); }
+.ui-base { font: 400 var(--text-ui-base)/1.5 var(--font-sans); }
+.ui-md { font: 600 var(--text-ui-md)/1.5 var(--font-sans); }
+.ui-lg { font: 600 var(--text-ui-lg)/1.4 var(--font-sans); }
+
+.text-secondary { color: var(--color-ink-secondary); }
+
+a.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* Universal focus ring — never suppressed, 3:1+ verified both themes */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--border-width-lg) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 5. The signature element: Scripture reference ("rubric")               */
+/*    See DESIGN-SYSTEM.md §5.                                            */
+/* ---------------------------------------------------------------------- */
+
+.scripture-ref {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font: 600 var(--text-ui-sm) var(--font-sans);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+  color: var(--color-rubric);
+  border-left: 2px solid var(--color-rubric);
+  padding-left: var(--space-2);
+  text-decoration: none;
+}
+
+.scripture-ref:hover,
+.scripture-ref:focus-visible {
+  border-left-width: 4px;
+  padding-left: calc(var(--space-2) - 2px);
+}
+
+.scripture-ref .translation {
+  color: var(--color-ink-secondary);
+  font-variant-caps: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+
+/* Block variant — full Scripture citation set apart from body prose */
+blockquote.scripture-block {
+  font-family: var(--font-serif);
+  font-size: var(--text-quote);
+  line-height: var(--text-quote-lh);
+  font-style: italic;
+  color: var(--color-ink);
+  border-left: 3px solid var(--color-rubric);
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+blockquote.scripture-block footer {
+  margin-top: var(--space-3);
+}
+
+blockquote.scripture-block footer .scripture-ref {
+  border-left: none;
+  padding-left: 0;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 6. Button — normal, hover, focus, pressed, disabled, loading, error    */
+/* ---------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font: 600 var(--text-ui-base) var(--font-sans);
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  border: var(--border-width-sm) solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-accent-fill-text);
+}
+.btn-primary.is-hover { filter: brightness(1.1); }
+.btn-primary.is-pressed { filter: brightness(0.9); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-border-strong);
+}
+.btn-secondary.is-hover { background: var(--color-accent-tint); }
+.btn-secondary.is-pressed { background: var(--color-accent-tint); filter: brightness(0.95); }
+
+.btn-tertiary {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: transparent;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+}
+.btn-tertiary.is-hover { background: var(--color-ink-tint); }
+
+.btn-destructive {
+  background: var(--color-danger);
+  color: var(--color-danger-fill-text);
+}
+.btn-destructive.is-hover { filter: brightness(1.1); }
+
+.btn.is-focus {
+  outline: var(--border-width-lg) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.btn.is-disabled,
+.btn:disabled {
+  background: var(--color-ink-tint);
+  color: var(--color-ink-secondary);
+  border-color: transparent;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.btn.is-loading {
+  color: transparent;
+  position: relative;
+  pointer-events: none;
+}
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  color: var(--color-accent-fill-text);
+  left: 50%;
+  top: 50%;
+  margin: -0.5em 0 0 -0.5em;
+}
+.btn-secondary.is-loading::after,
+.btn-tertiary.is-loading::after {
+  color: var(--color-accent);
+}
+
+.btn.is-error {
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+  background: var(--color-danger-tint);
+}
+
+.btn-sm { padding: var(--space-2) var(--space-4); font-size: var(--text-ui-sm); }
+
+/* ---------------------------------------------------------------------- */
+/* 7. Form fields — input, select, checkbox, radio                        */
+/* ---------------------------------------------------------------------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 24rem;
+}
+
+.field-label {
+  font: 600 var(--text-ui-sm) var(--font-sans);
+  color: var(--color-ink);
+}
+
+.field-hint {
+  font: 400 var(--text-ui-sm) var(--font-sans);
+  color: var(--color-ink-secondary);
+}
+
+.input,
+.select {
+  font: 400 var(--text-ui-base) var(--font-sans);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-width-sm) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.input::placeholder { color: var(--color-ink-secondary); }
+
+.input.is-focus,
+.select.is-focus {
+  outline: var(--border-width-lg) solid var(--color-accent);
+  outline-offset: 1px;
+  border-color: var(--color-accent);
+}
+
+.input.is-disabled,
+.input:disabled {
+  background: var(--color-ink-tint);
+  color: var(--color-ink-secondary);
+  cursor: not-allowed;
+}
+
+.input.is-invalid {
+  border-color: var(--color-danger);
+  border-width: var(--border-width-md);
+}
+
+.input.is-valid {
+  border-color: var(--color-success);
+}
+
+.field-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  font: 400 var(--text-ui-sm) var(--font-sans);
+  color: var(--color-danger);
+}
+
+.field-error .icon { flex: none; }
+
+.select.is-open {
+  border-color: var(--color-accent);
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: 400 var(--text-ui-base) var(--font-sans);
+}
+
+.checkbox,
+.radio {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  border: var(--border-width-md) solid var(--color-border-strong);
+  background: var(--color-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox { border-radius: var(--radius-sm); }
+.radio { border-radius: var(--radius-full); }
+
+.checkbox.is-checked,
+.radio.is-checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-fill-text);
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.checkbox.is-indeterminate {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+.checkbox.is-indeterminate::after {
+  content: "";
+  width: 0.6em;
+  height: 2px;
+  background: var(--color-accent-fill-text);
+}
+
+.checkbox.is-focus,
+.radio.is-focus {
+  outline: var(--border-width-lg) solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.checkbox.is-disabled,
+.radio.is-disabled {
+  background: var(--color-ink-tint);
+  border-color: var(--color-border);
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------------- */
+/* 8. Card                                                                 */
+/* ---------------------------------------------------------------------- */
+
+.card {
+  background: var(--color-surface);
+  border: var(--border-width-sm) solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  box-shadow: var(--elevation-0);
+}
+
+.card.is-hoverable:hover,
+.card.is-hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--elevation-1);
+}
+
+.card.is-selected {
+  border-color: var(--color-accent);
+  border-width: var(--border-width-md);
+}
+
+/* ---------------------------------------------------------------------- */
+/* 9. Badge, status pill                                                  */
+/* ---------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font: 600 var(--text-ui-xs) var(--font-sans);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-ink-tint);
+  color: var(--color-ink-secondary);
+}
+
+.badge-accent { background: var(--color-accent-tint); color: var(--color-accent); }
+.badge-success { background: var(--color-success-tint); color: var(--color-success); }
+.badge-warning { background: var(--color-warning-tint); color: var(--color-warning); }
+.badge-danger { background: var(--color-danger-tint); color: var(--color-danger); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 600 var(--text-ui-xs) var(--font-sans);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-full);
+  border: var(--border-width-sm) solid currentColor;
+}
+
+.pill::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill-draft { color: var(--color-ink-secondary); background: var(--color-ink-tint); border-color: transparent; }
+.pill-review { color: var(--color-warning); background: var(--color-warning-tint); border-color: transparent; }
+.pill-changes { color: var(--color-danger); background: var(--color-danger-tint); border-color: transparent; }
+.pill-scheduled { color: var(--color-accent); background: var(--color-accent-tint); border-color: transparent; }
+.pill-published { color: var(--color-success); background: var(--color-success-tint); border-color: transparent; }
+.pill-archived { color: var(--color-ink-secondary); background: transparent; border-color: var(--color-border-strong); }
+
+/* ---------------------------------------------------------------------- */
+/* 10. Toast                                                              */
+/* ---------------------------------------------------------------------- */
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  max-width: 24rem;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  border: var(--border-width-sm) solid var(--color-border);
+  border-left: var(--border-width-lg) solid var(--color-ink-secondary);
+  box-shadow: var(--elevation-2);
+  font: 400 var(--text-ui-base) var(--font-sans);
+}
+
+.toast-success { border-left-color: var(--color-success); }
+.toast-error { border-left-color: var(--color-danger); }
+.toast-warning { border-left-color: var(--color-warning); }
+.toast-info { border-left-color: var(--color-accent); }
+
+.toast strong { display: block; font-weight: 600; margin-bottom: var(--space-1); }
+
+/* ---------------------------------------------------------------------- */
+/* 11. Modal                                                              */
+/* ---------------------------------------------------------------------- */
+
+.modal-scrim {
+  background: rgba(20, 23, 27, 0.5);
+  padding: var(--space-8);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal {
+  width: 100%;
+  max-width: 28rem;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--elevation-2);
+  padding: var(--space-6);
+}
+
+.modal-title { margin-bottom: var(--space-3); }
+.modal-body { color: var(--color-ink-secondary); margin-bottom: var(--space-6); }
+.modal-actions { display: flex; justify-content: flex-end; gap: var(--space-3); }
+.modal.is-destructive .modal-title { color: var(--color-danger); }
+
+/* ---------------------------------------------------------------------- */
+/* 12. Table row                                                          */
+/* ---------------------------------------------------------------------- */
+
+.table { width: 100%; border-collapse: collapse; font: 400 var(--text-ui-base) var(--font-sans); }
+.table th {
+  text-align: left;
+  font: 600 var(--text-ui-sm) var(--font-sans);
+  color: var(--color-ink-secondary);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width-md) solid var(--color-border-strong);
+}
+.table td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-width-sm) solid var(--color-border);
+}
+.table tr.is-hover td { background: var(--color-ink-tint); }
+.table tr.is-selected td { background: var(--color-accent-tint); }
+
+/* ---------------------------------------------------------------------- */
+/* 13. Pagination, breadcrumb, tab                                        */
+/* ---------------------------------------------------------------------- */
+
+.pagination { display: flex; align-items: center; gap: var(--space-2); font: 600 var(--text-ui-sm) var(--font-sans); }
+.page-btn {
+  min-width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  color: var(--color-ink);
+}
+.page-btn.is-current { background: var(--color-accent); color: var(--color-accent-fill-text); }
+.page-btn.is-disabled { color: var(--color-border-strong); cursor: not-allowed; }
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 400 var(--text-ui-sm) var(--font-sans);
+  color: var(--color-ink-secondary);
+}
+.breadcrumb a.link { text-decoration: none; }
+.breadcrumb a.link:hover { text-decoration: underline; }
+.breadcrumb .current { color: var(--color-ink); font-weight: 600; }
+
+.tabs { display: flex; gap: var(--space-5); border-bottom: var(--border-width-sm) solid var(--color-border); }
+.tab {
+  font: 600 var(--text-ui-base) var(--font-sans);
+  color: var(--color-ink-secondary);
+  padding: var(--space-3) var(--space-1);
+  border-bottom: var(--border-width-lg) solid transparent;
+  margin-bottom: -1px;
+}
+.tab.is-active { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+.tab.is-focus { outline: var(--border-width-lg) solid var(--color-accent); outline-offset: 2px; }
+.tab.is-disabled { color: var(--color-border-strong); cursor: not-allowed; }
+
+/* ---------------------------------------------------------------------- */
+/* 14. Audio player (persistent global player, SCR-PUB-19)                */
+/* ---------------------------------------------------------------------- */
+
+.audio-player {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-top: var(--border-width-sm) solid var(--color-border);
+}
+
+.audio-player .play-btn {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+  color: var(--color-accent-fill-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.audio-player .meta { flex: 1; min-width: 0; }
+.audio-player .title { font: 600 var(--text-ui-base) var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.audio-player .sub { font: 400 var(--text-ui-sm) var(--font-sans); color: var(--color-ink-secondary); }
+
+.audio-player .track {
+  flex: 2;
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+.audio-player .track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--progress, 35%);
+  background: var(--color-accent);
+}
+
+.audio-player.is-buffering .play-btn { background: var(--color-ink-tint); color: var(--color-ink-secondary); }
+.audio-player.is-error { border-top-color: var(--color-danger); }
+.audio-player.is-error .sub { color: var(--color-danger); }
+
+/* ---------------------------------------------------------------------- */
+/* 15. Avatar                                                             */
+/* ---------------------------------------------------------------------- */
+
+.avatar {
+  border-radius: var(--radius-full);
+  background: var(--color-accent-tint);
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font: 600 var(--text-ui-sm) var(--font-sans);
+  overflow: hidden;
+  flex: none;
+}
+
+.avatar-sm { width: 1.75rem; height: 1.75rem; font-size: var(--text-ui-xs); }
+.avatar-md { width: 2.5rem; height: 2.5rem; }
+.avatar-lg { width: 4rem; height: 4rem; font-size: var(--text-ui-lg); }
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------------------------------------------------------------------- */
+/* 16. Canvas / frame scaffold — used by Phase 2 surface files            */
+/* ---------------------------------------------------------------------- */
+
+.canvas {
+  background: #DEDCD6;
+  padding: var(--space-9);
+}
+
+[data-theme="dark"] .canvas {
+  background: #0B0D0F;
+}
+
+.screen-section {
+  margin-bottom: var(--space-11);
+}
+
+.screen-section-heading {
+  font: 700 var(--text-ui-lg) var(--font-sans);
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+[data-theme="dark"] .screen-section-heading {
+  color: #ECEBE7;
+}
+
+.screen-section-anchor {
+  font: 400 var(--text-ui-sm) var(--font-sans);
+  color: #6B6F75;
+  margin-bottom: var(--space-5);
+}
+
+.frame-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-7);
+}
+
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.frame-label {
+  font: 600 var(--text-ui-sm) "SFMono-Regular", Consolas, monospace;
+  color: #3A3D42;
+  background: #F0EFEA;
+  border: 1px solid #C8C6BF;
+  border-radius: var(--radius-sm);
+  padding: var(--space-1) var(--space-3);
+  align-self: flex-start;
+}
+
+.frame-surface {
+  background: var(--color-paper);
+  border: 1px solid #B9B7AF;
+  overflow: hidden;
+}
+
+.frame-w-390 { width: 390px; }
+.frame-w-1024 { width: 1024px; }
+.frame-w-1440 { width: 1440px; }

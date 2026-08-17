@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 01 Public Reading Surface</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 56rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 40rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+  .canvas { max-width: none; }
+
+  .pg-topbar { display:flex; align-items:center; justify-content:space-between; padding: var(--space-3) var(--space-4); border-bottom: var(--border-width-sm) solid var(--color-border); }
+  .pg-logo { font: 700 1.0625rem var(--font-serif); }
+  .pg-icons { display:flex; gap: var(--space-3); color: var(--color-ink-secondary); }
+  .pg-breadcrumb { padding: var(--space-3) var(--space-4) 0; }
+  .pg-body { padding: var(--space-4); }
+  .pg-print { background:#fff; }
+
+  .pg-hero { padding-bottom: var(--space-5); margin-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); }
+  .pg-strip { background: var(--color-accent-tint); padding: var(--space-4); border-radius: var(--radius-md); margin-bottom: var(--space-5); }
+  .pg-guest-cta { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-top: var(--space-6); }
+  .pg-section-label { font: 600 var(--text-ui-sm) var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-secondary); margin-bottom: var(--space-4); }
+
+  .card-list { display: flex; flex-direction: column; gap: var(--space-4); }
+  .article-row { display: flex; gap: var(--space-3); text-decoration: none; color: inherit; padding-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .article-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .article-row .thumb { width: 4.5rem; height: 4.5rem; border-radius: var(--radius-sm); background: var(--color-ink-tint); flex: none; }
+  .article-row-body { flex: 1; min-width: 0; }
+  .row-title { margin: var(--space-2) 0 var(--space-1); }
+
+  .skeleton-line { height: 0.85em; background: var(--color-ink-tint); border-radius: var(--radius-sm); margin-bottom: var(--space-2); }
+  .skeleton-block { background: var(--color-ink-tint); border-radius: var(--radius-sm); }
+  .pg-skel-lines { display:flex; flex-direction:column; }
+
+  .empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-7) 0; }
+  .empty-icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-ink-tint); display: flex; align-items: center; justify-content: center; color: var(--color-ink-secondary); font-size: 1.1rem; }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; margin-bottom: var(--space-3); }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-success { border-color: var(--color-success); background: var(--color-success-tint); color: var(--color-success); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice-danger { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
+  .notice > span:first-child { flex: none; }
+  .notice-title, .notice span.ui-sm { color: var(--color-ink); }
+
+  .pg-progress-bar { height: 3px; background: var(--color-accent); width: 42%; }
+  .article-byline { display:flex; align-items:center; gap: var(--space-2); margin-top: var(--space-3); }
+  .pg-comments-toggle { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+
+  .pg-series-nav { background: var(--color-ink-tint); padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); display:flex; flex-direction:column; gap: var(--space-2); }
+  .pg-series-nav-links { display:flex; justify-content: space-between; }
+
+  .pg-month-grid { display:grid; grid-template-columns: repeat(7, 1fr); gap: var(--space-2); }
+  .pg-day { aspect-ratio: 1; display:flex; align-items:center; justify-content:center; border-radius: var(--radius-sm); font: 400 var(--text-ui-sm) var(--font-sans); }
+  .pg-day.is-filled { background: var(--color-accent-tint); color: var(--color-accent); }
+  .pg-day.is-gap { background: var(--color-ink-tint); color: var(--color-ink-secondary); }
+
+  .pg-profile-header { text-align:left; padding-bottom: var(--space-5); margin-bottom: var(--space-5); border-bottom: 1px solid var(--color-border); }
+
+  .pg-search-bar { display:flex; align-items:center; gap: var(--space-2); border: var(--border-width-sm) solid var(--color-border-strong); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); color: var(--color-ink-secondary); }
+  .pg-caret { width: 1px; height: 1em; background: var(--color-ink); display:inline-block; }
+  .pg-chips { display:flex; flex-wrap:wrap; gap: var(--space-2); }
+  .pg-chip { font: 500 var(--text-ui-sm) var(--font-sans); padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); color: var(--color-ink-secondary); }
+  .pg-chip.is-active { background: var(--color-accent); color: var(--color-accent-fill-text); border-color: var(--color-accent); }
+  .pg-suggest-list { border: 1px solid var(--color-border); border-top: none; }
+  .pg-suggest-list li { list-style:none; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); font: 400 var(--text-ui-base) var(--font-sans); }
+
+  .pg-book-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .pg-book-link { text-decoration:none; padding: var(--space-2) 0; }
+  .pg-verse-list { display:flex; flex-direction:column; gap: var(--space-3); }
+  .pg-verse { font-family: var(--font-serif); font-size: var(--text-body); line-height: var(--text-body-lh); }
+  .pg-verse-num { font-family: var(--font-sans); font-weight:700; color: var(--color-rubric); margin-right: var(--space-2); }
+
+  .pg-module-frame { padding: var(--space-5); }
+  .pg-ref-popover { margin-top: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); box-shadow: var(--elevation-2); padding: var(--space-4); max-width: 20rem; }
+
+  .pg-episode-row, .pg-comment { display:flex; gap: var(--space-3); align-items:flex-start; padding-bottom: var(--space-4); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+  .pg-episode-row:last-child, .pg-comment:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+
+  .pg-reader-chrome { display:flex; justify-content:space-between; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
+
+  .pg-cookie-banner { background: var(--color-surface); border-top: var(--border-width-md) solid var(--color-border-strong); padding: var(--space-5); }
+
+  .pg-desktop-nav { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) var(--space-8); border-bottom: 1px solid var(--color-border); }
+  .pg-desktop-links { display:flex; gap: var(--space-6); }
+  .pg-desktop-links a { text-decoration:none; }
+  .pg-desktop-body { padding: var(--space-8); }
+  .pg-desktop-hero { padding-bottom: var(--space-8); margin-bottom: var(--space-8); border-bottom: 1px solid var(--color-border); max-width: 44rem; }
+  .pg-desktop-grid { display:grid; grid-template-columns: 2fr 1fr; gap: var(--space-9); }
+  .pg-card-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5); }
+  .pg-desktop-article { display:grid; grid-template-columns: 1fr 20rem; gap: var(--space-9); padding: var(--space-8); }
+  .pg-desktop-article article { max-width: 40rem; }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 1 of 9</div>
+    <h1 class="h1">Public reading surface (PUB)</h1>
+    <p class="ui-base">37 screens, every listed state, drawn as individual frames. Mobile frames are 390px (the primary device class per Persona 1); SCR-PUB-01, 02 and 07 additionally get a 1440px desktop companion frame.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-01 &mdash; Homepage</div>
+      <div class="screen-section-anchor">FR-DEV-002, FR-REC-005, FR-SET-006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / loading</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="skeleton-block" style="height:9rem;margin-bottom:var(--space-4)"></div><div class="pg-skel-lines"><div class="skeleton-line" style="width:40%"></div></div><div class="article-row"><div class="thumb skeleton-block" aria-hidden="true"></div><div class="article-row-body"><div class="pg-skel-lines"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:55%"></div></div></div></div><div class="article-row"><div class="thumb skeleton-block" aria-hidden="true"></div><div class="article-row-body"><div class="pg-skel-lines"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:55%"></div></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="pg-hero">
+      <span class="badge badge-accent">Today&rsquo;s devotional</span>
+      <div class="h3" style="margin:var(--space-2) 0">Steadfast Love, Every Morning</div>
+      <span class="scripture-ref">Lamentations 3:22&ndash;23</span>
+      <p class="ui-base text-secondary" style="margin-top:var(--space-3)">His mercies are new before you have had the chance to need them again.</p>
+    </div>
+    
+    <div class="pg-section-label">Latest from GreatGod</div>
+    <div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / personalised (logged in)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="pg-hero">
+      <span class="badge badge-accent">Today&rsquo;s devotional</span>
+      <div class="h3" style="margin:var(--space-2) 0">Steadfast Love, Every Morning</div>
+      <span class="scripture-ref">Lamentations 3:22&ndash;23</span>
+      <p class="ui-base text-secondary" style="margin-top:var(--space-3)">His mercies are new before you have had the chance to need them again.</p>
+    </div>
+    <div class="pg-strip"><span class="ui-sm text-secondary">Continue reading</span><div class="h4" style="margin-top:var(--space-1)">Reading Job Without Rushing to Answers</div><div class="track" style="margin-top:var(--space-2);height:4px;background:var(--color-border);border-radius:99px"><div style="width:60%;height:100%;background:var(--color-accent);border-radius:99px"></div></div></div>
+    <div class="pg-section-label">Recommended for you</div>
+    <div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / generic (guest)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="pg-hero">
+      <span class="badge badge-accent">Today&rsquo;s devotional</span>
+      <div class="h3" style="margin:var(--space-2) 0">Steadfast Love, Every Morning</div>
+      <span class="scripture-ref">Lamentations 3:22&ndash;23</span>
+      <p class="ui-base text-secondary" style="margin-top:var(--space-3)">His mercies are new before you have had the chance to need them again.</p>
+    </div>
+    
+    <div class="pg-section-label">Latest from GreatGod</div>
+    <div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div>
+  <div class="pg-guest-cta"><div class="h4">Read alongside a plan</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-3)">Register to track your reading and pick up where you left off.</p><button class="btn btn-secondary btn-sm">Create a free account</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / devotional slot filled</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="pg-hero">
+      <span class="badge badge-accent">Today&rsquo;s devotional</span>
+      <div class="h3" style="margin:var(--space-2) 0">Steadfast Love, Every Morning</div>
+      <span class="scripture-ref">Lamentations 3:22&ndash;23</span>
+      <p class="ui-base text-secondary" style="margin-top:var(--space-3)">His mercies are new before you have had the chance to need them again.</p>
+    </div>
+    
+    <div class="pg-section-label">Latest from GreatGod</div>
+    <div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / devotional slot missing</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">No devotional scheduled today</strong><span class="ui-sm">Today’s reading will be published shortly — check back this afternoon.</span></div></div><div class="pg-section-label">Latest from GreatGod</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-01 / homepage / idle (desktop)</div>
+        <div class="frame-surface frame-w-1440"><div class="pg-desktop-nav"><span class="pg-logo">GreatGod</span><nav class="pg-desktop-links ui-base"><a class="link" href="#">Articles</a><a class="link" href="#">Devotionals</a><a class="link" href="#">Sermons</a><a class="link" href="#">Podcasts</a><a class="link" href="#">Scripture Index</a><a class="link" href="#">Give</a></nav><div class="pg-icons" aria-hidden="true"><span>&#9013;</span></div></div>
+      <div class="pg-desktop-body">
+        <div class="pg-desktop-hero">
+          <div>
+            <span class="badge badge-accent">Today&rsquo;s devotional</span>
+            <div class="h1" style="margin:var(--space-3) 0">Steadfast Love, Every Morning</div>
+            <span class="scripture-ref">Lamentations 3:22&ndash;23</span>
+            <p class="lede" style="margin-top:var(--space-4);max-width:32rem">His mercies are new before you have had the chance to need them again &mdash; a meditation on what it costs God to keep being patient with us.</p>
+          </div>
+        </div>
+        <div class="pg-desktop-grid">
+          <div>
+            <div class="pg-section-label">Latest from GreatGod</div>
+            <div class="pg-card-grid"><div class="card is-hoverable"><span class="badge badge-accent">Devotional</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Mercy That Outruns Morning</div><div class="caption">Samuel Okoro &middot; 4 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Doctrine</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">What the Empty Tomb Costs Us</div><div class="caption">Rebecca Hall &middot; 9 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Reading Job Without Rushing to Answers</div><div class="caption">David Chen &middot; 11 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Grief</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Why the Resurrection Changes How We Grieve</div><div class="caption">Rebecca Hall &middot; 7 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Christian Living</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">The Slow Work of Sanctification</div><div class="caption">Ngozi Umeh &middot; 6 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Prayer</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Prayer When You Do Not Feel Like Praying</div><div class="caption">Samuel Okoro &middot; 5 min read</div></div></div>
+          </div>
+          <aside>
+            <div class="pg-section-label">This week&rsquo;s sermon</div>
+            <div class="card"><div class="h4">The Servant Who Serves First</div><div class="caption" style="margin:var(--space-2) 0">Mark: Servant King &middot; Samuel Okoro</div><span class="scripture-ref">Mark 10:45</span></div>
+          </aside>
+        </div>
+      </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-02 &mdash; Article page</div>
+      <div class="screen-section-anchor">FR-ART-001 to 011, FR-CONT-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / loading</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="skeleton-block" style="height:1.5rem;width:60%;margin-bottom:var(--space-4)"></div><div class="pg-skel-lines"><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:70%"></div><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:85%"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav><div class="pg-body">
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026</div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    <div class="pg-comments-toggle ui-sm text-secondary">42 comments</div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / reading-in-progress</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav><div class="pg-body"><div class="pg-progress-bar"></div>
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026</div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    <div class="pg-comments-toggle ui-sm text-secondary">42 comments</div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / updated-label shown</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav><div class="pg-body">
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026 &middot; <span class="badge badge-warning">Updated 10 Aug</span></div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    <div class="pg-comments-toggle ui-sm text-secondary">42 comments</div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / archived label</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav><div class="pg-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">This article is archived</strong><span class="ui-sm">It remains available to read but will not appear in search recommendations or related content.</span></div></div>
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026 &middot; <span class="badge">Archived</span></div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    <div class="pg-comments-toggle ui-sm text-secondary">42 comments</div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / comments enabled</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav><div class="pg-body">
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026</div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    <div class="pg-comments-toggle ui-sm text-secondary">42 comments</div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / comments disabled</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav><div class="pg-body">
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026</div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    
+  <div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Comments are closed</strong><span class="ui-sm">This article is no longer accepting new comments.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / print view</div>
+        <div class="frame-surface frame-w-390"><div class="pg-body pg-print"><div class="h1" style="margin-bottom:var(--space-2)">Reading Job Without Rushing to Answers</div><div class="caption" style="margin-bottom:var(--space-5)">David Chen &middot; GreatGod &middot; 3 August 2026</div><p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close.</p><p class="body-text">Worship, here, precedes understanding.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-02 / article-page / idle (desktop)</div>
+        <div class="frame-surface frame-w-1440"><div class="pg-desktop-nav"><span class="pg-logo">GreatGod</span><nav class="pg-desktop-links ui-base"><a class="link" href="#">Articles</a><a class="link" href="#">Devotionals</a><a class="link" href="#">Sermons</a></nav></div>
+      <div class="pg-desktop-article">
+        <article>
+          <nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Suffering</a><span>/</span><span class="current">Article</span></nav>
+          
+    <div class="pg-article-header">
+      <span class="badge badge-accent">Suffering</span>
+      <div class="h1" style="margin:var(--space-3) 0">Reading Job Without Rushing to Answers</div>
+      <div class="article-byline"><span class="avatar avatar-sm">DC</span><div><div class="ui-md">David Chen</div><div class="caption">11 min read &middot; 3 August 2026</div></div></div>
+    </div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Job’s friends spend thirty-four chapters trying to close a case that God Himself declines to close. That should unsettle anyone who reaches for a tidy answer before the grieving person has finished speaking.</p>
+    <p class="body-text" style="margin-bottom:var(--space-4)">The book never tells Job why. It tells him Who. That is a harder mercy than an explanation would have been, and a truer one.</p>
+    <blockquote class="scripture-block">
+      "Then Job arose and tore his robe and shaved his head and fell on the ground and worshiped."
+      <footer><span class="scripture-ref">Job 1:20 <span class="translation">ESV</span></span></footer>
+    </blockquote>
+    <p class="body-text">Worship, here, precedes understanding. That order is the whole argument of the book, and it is the order this article wants to defend.</p>
+    <div class="pg-comments-toggle ui-sm text-secondary">42 comments</div>
+  
+        </article>
+        <aside>
+          <div class="pg-section-label">Related</div>
+          <div class="card" style="margin-bottom:var(--space-3)"><div class="h4">The Slow Work of Sanctification</div><div class="caption" style="margin-top:var(--space-2)">Ngozi Umeh</div></div><div class="card" style="margin-bottom:var(--space-3)"><div class="h4">Prayer When You Do Not Feel Like Praying</div><div class="caption" style="margin-top:var(--space-2)">Samuel Okoro</div></div><div class="card" style="margin-bottom:var(--space-3)"><div class="h4">What Nicodemus Did Not Understand Yet</div><div class="caption" style="margin-top:var(--space-2)">Tunde Bakare</div></div>
+        </aside>
+      </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-03 &mdash; Article page: series member</div>
+      <div class="screen-section-anchor">FR-ART-008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-03 / article-series-member / series nav visible</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Series</span></nav><div class="pg-body"><div class="pg-series-nav"><span class="ui-sm text-secondary">Mark: Servant King &middot; Part 3 of 8</span><div class="pg-series-nav-links"><a class="link" href="#">&larr; Part 2</a><a class="link" href="#">Part 4 &rarr;</a></div></div><div class="h1" style="margin:var(--space-4) 0 var(--space-3)">Bread for Five Thousand</div><span class="scripture-ref">Mark 6:30&ndash;44</span><p class="body-text" style="margin-top:var(--space-4)">The disciples count the loaves before they count the crowd. Mark wants you to notice which number they reach for first.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-03 / article-series-member / first-in-series</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Series</span></nav><div class="pg-body"><div class="pg-series-nav"><span class="ui-sm text-secondary">Mark: Servant King &middot; Part 3 of 8</span><div class="pg-series-nav-links"><span class="ui-sm text-secondary">Series start</span><a class="link" href="#">Part 2 &rarr;</a></div></div><div class="h1" style="margin:var(--space-4) 0 var(--space-3)">Servant King: An Introduction</div><span class="scripture-ref">Mark 1:1</span><p class="body-text" style="margin-top:var(--space-4)">Mark opens with no genealogy and no birth narrative. He opens with a claim: this is the beginning of good news.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-03 / article-series-member / last-in-series</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Series</span></nav><div class="pg-body"><div class="pg-series-nav"><span class="ui-sm text-secondary">Mark: Servant King &middot; Part 3 of 8</span><div class="pg-series-nav-links"><a class="link" href="#">&larr; Part 7</a><span class="ui-sm text-secondary">Series complete</span></div></div><div class="h1" style="margin:var(--space-4) 0 var(--space-3)">The Tomb Was Empty</div><span class="scripture-ref">Mark 16:6</span><p class="body-text" style="margin-top:var(--space-4)">Mark’s ending is famously abrupt. Fear and silence, and then — nothing. That silence is the whole series arriving somewhere.</p><div class="card" style="margin-top:var(--space-5)"><div class="h4">You finished this series</div><p class="ui-base text-secondary" style="margin-top:var(--space-2)">8 of 8 parts read.</p></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-04 &mdash; Daily devotional (today)</div>
+      <div class="screen-section-anchor">FR-DEV-002, FR-DEV-006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-04 / daily-devotional / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="ui-sm text-secondary">Wednesday, 12 August 2026</div>
+    <div class="h1" style="margin:var(--space-2) 0 var(--space-3)">Steadfast Love, Every Morning</div>
+    <span class="scripture-ref">Lamentations 3:22&ndash;23 <span class="translation">ESV</span></span>
+    <blockquote class="scripture-block">"The steadfast love of the LORD never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness."</blockquote>
+    <p class="body-text" style="margin-bottom:var(--space-5)">Jeremiah writes this from inside a city that has just fallen. The mercy he describes is not evidence that things are fine. It is what remains true when they are not.</p>
+    <button class="btn btn-primary">Mark as read</button>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-04 / daily-devotional / no devotional scheduled for today</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Nothing scheduled for today</strong><span class="ui-sm">The editorial team publishes devotionals in batches — browse the archive while you wait.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Browse the archive</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-04 / daily-devotional / marked read</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="ui-sm text-secondary">Wednesday, 12 August 2026</div>
+    <div class="h1" style="margin:var(--space-2) 0 var(--space-3)">Steadfast Love, Every Morning</div>
+    <span class="scripture-ref">Lamentations 3:22&ndash;23 <span class="translation">ESV</span></span>
+    <blockquote class="scripture-block">"The steadfast love of the LORD never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness."</blockquote>
+    <p class="body-text" style="margin-bottom:var(--space-5)">Jeremiah writes this from inside a city that has just fallen. The mercy he describes is not evidence that things are fine. It is what remains true when they are not.</p>
+    <button class="btn btn-secondary">Marked as read ✓</button>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-04 / daily-devotional / not marked read</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body">
+    <div class="ui-sm text-secondary">Wednesday, 12 August 2026</div>
+    <div class="h1" style="margin:var(--space-2) 0 var(--space-3)">Steadfast Love, Every Morning</div>
+    <span class="scripture-ref">Lamentations 3:22&ndash;23 <span class="translation">ESV</span></span>
+    <blockquote class="scripture-block">"The steadfast love of the LORD never ceases; his mercies never come to an end; they are new every morning; great is your faithfulness."</blockquote>
+    <p class="body-text" style="margin-bottom:var(--space-5)">Jeremiah writes this from inside a city that has just fallen. The mercy he describes is not evidence that things are fine. It is what remains true when they are not.</p>
+    <button class="btn btn-primary">Mark as read</button>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-05 &mdash; Devotional archive (date browse)</div>
+      <div class="screen-section-anchor">FR-DEV-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-05 / devotional-archive / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">August 2026</div><div class="pg-month-grid"><span class="pg-day is-filled">1</span><span class="pg-day is-filled">2</span><span class="pg-day is-filled">3</span><span class="pg-day is-filled">4</span><span class="pg-day is-filled">5</span><span class="pg-day is-filled">6</span><span class="pg-day is-filled">7</span><span class="pg-day is-filled">8</span><span class="pg-day is-filled">9</span><span class="pg-day is-filled">10</span><span class="pg-day is-filled">11</span><span class="pg-day is-filled">12</span><span class="pg-day is-filled">13</span><span class="pg-day is-filled">14</span><span class="pg-day is-filled">15</span><span class="pg-day is-filled">16</span><span class="pg-day is-filled">17</span><span class="pg-day is-filled">18</span><span class="pg-day is-filled">19</span><span class="pg-day is-filled">20</span><span class="pg-day is-filled">21</span><span class="pg-day is-filled">22</span><span class="pg-day is-filled">23</span><span class="pg-day is-filled">24</span><span class="pg-day is-filled">25</span><span class="pg-day is-filled">26</span><span class="pg-day is-filled">27</span><span class="pg-day is-filled">28</span><span class="pg-day is-filled">29</span><span class="pg-day is-filled">30</span><span class="pg-day is-filled">31</span></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-05 / devotional-archive / month with gaps</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-2)">July 2026</div><p class="caption" style="margin-bottom:var(--space-4)">3 days without a scheduled devotional</p><div class="pg-month-grid"><span class="pg-day is-filled">1</span><span class="pg-day is-filled">2</span><span class="pg-day is-filled">3</span><span class="pg-day is-filled">4</span><span class="pg-day is-filled">5</span><span class="pg-day is-gap">6</span><span class="pg-day is-filled">7</span><span class="pg-day is-filled">8</span><span class="pg-day is-filled">9</span><span class="pg-day is-filled">10</span><span class="pg-day is-filled">11</span><span class="pg-day is-filled">12</span><span class="pg-day is-filled">13</span><span class="pg-day is-gap">14</span><span class="pg-day is-filled">15</span><span class="pg-day is-filled">16</span><span class="pg-day is-filled">17</span><span class="pg-day is-filled">18</span><span class="pg-day is-filled">19</span><span class="pg-day is-filled">20</span><span class="pg-day is-filled">21</span><span class="pg-day is-gap">22</span><span class="pg-day is-filled">23</span><span class="pg-day is-filled">24</span><span class="pg-day is-filled">25</span><span class="pg-day is-filled">26</span><span class="pg-day is-filled">27</span><span class="pg-day is-filled">28</span><span class="pg-day is-filled">29</span><span class="pg-day is-filled">30</span><span class="pg-day is-filled">31</span></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-05 / devotional-archive / empty month</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">January 2025</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No devotionals published this month</div>
+      <p class="ui-base text-secondary">Daily devotionals began in March 2025. Try a later month.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-05 / devotional-archive / future date blocked</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-2)">September 2026</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Future dates aren’t available yet</strong><span class="ui-sm">Devotionals for this month haven’t been published. Check back closer to the date.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-06 &mdash; Author profile page</div>
+      <div class="screen-section-anchor">FR-AUTHOR-001 to 007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-06 / author-profile / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-profile-header"><span class="avatar avatar-lg">RH</span><div class="h3" style="margin-top:var(--space-3)">Rebecca Hall</div><div class="caption" style="margin-top:var(--space-1)">Editor</div><p class="ui-base text-secondary" style="margin-top:var(--space-3)">Writes on suffering, prayer, and the ordinary means of grace.</p></div><div class="pg-section-label">Published work</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Lament Is Not the Opposite of Faith</div>
+        <div class="caption">Rebecca Hall &middot; 6 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-06 / author-profile / no published content yet</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-profile-header"><span class="avatar avatar-lg">RO</span><div class="h3" style="margin-top:var(--space-3)">Ruth Okafor</div><div class="caption" style="margin-top:var(--space-1)">Contributor</div><p class="ui-base text-secondary" style="margin-top:var(--space-3)">Writes on suffering, prayer, and the ordinary means of grace.</p></div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">Nothing published yet</div>
+      <p class="ui-base text-secondary">Ruth Okafor has been onboarded as a contributor but has no published work on GreatGod yet.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-06 / author-profile / guest author (no account)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-profile-header"><span class="avatar avatar-lg">JW</span><div class="h3" style="margin-top:var(--space-3)">John Watanabe <span class="badge">Guest contributor</span></div><div class="caption" style="margin-top:var(--space-1)">One-time contribution, no GreatGod account</div></div><div class="pg-section-label">Published work</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-06 / author-profile / deactivated author</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-profile-header"><span class="avatar avatar-lg">TB</span><div class="h3" style="margin-top:var(--space-3)">Tunde Bakare <span class="badge">Inactive</span></div><div class="caption" style="margin-top:var(--space-1)">Contributor</div></div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This author is no longer active</strong><span class="ui-sm">Their previously published work remains available to read.</span></div></div><div class="pg-section-label" style="margin-top:var(--space-5)">Published work</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What Nicodemus Did Not Understand Yet</div>
+        <div class="caption">Tunde Bakare &middot; 8 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-06 / author-profile / filtered by format</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-profile-header"><span class="avatar avatar-lg">SO</span><div class="h3" style="margin-top:var(--space-3)">Samuel Okoro</div><div class="caption" style="margin-top:var(--space-1)">Pastor, Grace Covenant Church</div><p class="ui-base text-secondary" style="margin-top:var(--space-3)">Writes on suffering, prayer, and the ordinary means of grace.</p></div><div class="tabs" style="margin-bottom:var(--space-4)"><span class="tab">All</span><span class="tab is-active">Sermons</span><span class="tab">Devotionals</span></div><div class="card-list"><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Sermon</span><div class="h4 row-title">The Servant Who Serves First</div><div class="caption">Mark: Servant King &middot; 9 Aug 2026</div></div></a><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Sermon</span><div class="h4 row-title">When the Storm Obeys a Voice</div><div class="caption">Mark: Servant King &middot; 2 Aug 2026</div></div></a><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Sermon</span><div class="h4 row-title">Bread for Five Thousand</div><div class="caption">Mark: Servant King &middot; 26 Jul 2026</div></div></a></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-07 &mdash; Search results</div>
+      <div class="screen-section-anchor">FR-SRCH-009, 011, 015, 016</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / loading</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">suffering</span></div><div class="pg-chips"><span class="pg-chip is-active">All</span><span class="pg-chip">Articles</span><span class="pg-chip">Sermons</span><span class="pg-chip">Devotionals</span><span class="pg-chip">Podcasts</span></div><div class="article-row"><div class="thumb skeleton-block" aria-hidden="true"></div><div class="article-row-body"><div class="pg-skel-lines"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:55%"></div></div></div></div><div class="article-row"><div class="thumb skeleton-block" aria-hidden="true"></div><div class="article-row-body"><div class="pg-skel-lines"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:55%"></div></div></div></div><div class="article-row"><div class="thumb skeleton-block" aria-hidden="true"></div><div class="article-row-body"><div class="pg-skel-lines"><div class="skeleton-line" style="width:30%"></div><div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:55%"></div></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / results</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">suffering</span></div><div class="pg-chips"><span class="pg-chip is-active">All</span><span class="pg-chip">Articles</span><span class="pg-chip">Sermons</span><span class="pg-chip">Devotionals</span><span class="pg-chip">Podcasts</span></div><p class="caption" style="margin:var(--space-3) 0">128 results</p><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">The Doctrine That Holds Up a Hospital Room</div>
+        <div class="caption">Blessing Eze &middot; 10 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Lament Is Not the Opposite of Faith</div>
+        <div class="caption">Rebecca Hall &middot; 6 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / zero results</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">quantum eschatology xyz</span></div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No results for "quantum eschatology xyz"</div>
+      <p class="ui-base text-secondary">Check your spelling, use fewer or more general words, or browse by topic instead.</p>
+      <button class="btn btn-secondary btn-sm">Browse topics</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / filters applied</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">prayer</span></div><div class="pg-chips"><span class="pg-chip is-active">Devotionals &times;</span><span class="pg-chip is-active">Last 30 days &times;</span><span class="pg-chip">+ Add filter</span></div><p class="caption" style="margin:var(--space-3) 0">6 results</p><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Christian Living</span>
+        <div class="h4 row-title">The Slow Work of Sanctification</div>
+        <div class="caption">Ngozi Umeh &middot; 6 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Prayer</span>
+        <div class="h4 row-title">Prayer When You Do Not Feel Like Praying</div>
+        <div class="caption">Samuel Okoro &middot; 5 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / filters cleared</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">prayer</span></div><div class="pg-chips"><span class="pg-chip is-active">All</span><span class="pg-chip">Articles</span><span class="pg-chip">Sermons</span><span class="pg-chip">Devotionals</span><span class="pg-chip">Podcasts</span></div><p class="caption" style="margin:var(--space-3) 0">54 results</p><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / partial results (index lag)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">resurrection</span></div><div class="pg-chips"><span class="pg-chip is-active">All</span><span class="pg-chip">Articles</span><span class="pg-chip">Sermons</span><span class="pg-chip">Devotionals</span><span class="pg-chip">Podcasts</span></div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Showing partial results</strong><span class="ui-sm">Search results may be a few minutes out of date while the index catches up.</span></div></div><div class="card-list" style="margin-top:var(--space-4)"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / search timeout</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="pg-search-bar"><span aria-hidden="true">&#9013;</span><span class="ui-base">suffering</span></div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Search is taking longer than usual</strong><span class="ui-sm">Your connection may be slow. Try again, or browse by topic instead.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Try again</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-07 / search-results / results (desktop)</div>
+        <div class="frame-surface frame-w-1440"><div class="pg-desktop-nav"><span class="pg-logo">GreatGod</span></div><div class="pg-desktop-body"><div class="pg-search-bar" style="max-width:32rem;margin-bottom:var(--space-5)"><span aria-hidden="true">&#9013;</span><span class="ui-base">suffering</span></div><div class="pg-chips"><span class="pg-chip is-active">All</span><span class="pg-chip">Articles</span><span class="pg-chip">Sermons</span><span class="pg-chip">Devotionals</span><span class="pg-chip">Podcasts</span></div><p class="caption" style="margin:var(--space-4) 0">128 results</p><div class="pg-card-grid"><div class="card is-hoverable"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Reading Job Without Rushing to Answers</div><div class="caption">David Chen &middot; 11 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">The Doctrine That Holds Up a Hospital Room</div><div class="caption">Blessing Eze &middot; 10 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Lament Is Not the Opposite of Faith</div><div class="caption">Rebecca Hall &middot; 6 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Devotional</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Mercy That Outruns Morning</div><div class="caption">Samuel Okoro &middot; 4 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Doctrine</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">What the Empty Tomb Costs Us</div><div class="caption">Rebecca Hall &middot; 9 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Reading Job Without Rushing to Answers</div><div class="caption">David Chen &middot; 11 min read</div></div><div class="card is-hoverable"><span class="badge badge-accent">Grief</span><div class="h4" style="margin:var(--space-3) 0 var(--space-2)">Why the Resurrection Changes How We Grieve</div><div class="caption">Rebecca Hall &middot; 7 min read</div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-08 &mdash; Advanced search</div>
+      <div class="screen-section-anchor">FR-SRCH-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-08 / advanced-search / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">Advanced search</div><div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">All of these words</label><input class="input" value="suffering lament"></div>
+    <div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Exclude these words</label><input class="input" value="deconstruction"></div>
+    <div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Author</label><select class="select"><option>Any author</option></select></div>
+    <div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Scripture reference</label><input class="input" placeholder="e.g. Romans 8"></div><button class="btn btn-primary">Search</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-08 / advanced-search / invalid criteria combination</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">Advanced search</div><div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">All of these words</label><input class="input" value="suffering lament"></div>
+    <div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Exclude these words</label><input class="input" value="deconstruction"></div>
+    <div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Author</label><select class="select"><option>Any author</option></select></div>
+    <div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Scripture reference</label><input class="input" placeholder="e.g. Romans 8"></div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">These criteria conflict</strong><span class="ui-sm">"Devotional" and "over 20 minutes" can’t both be true — remove one to search.</span></div></div><button class="btn btn-primary" style="margin-top:var(--space-4)" disabled>Search</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-08 / advanced-search / exclusion terms active</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">Advanced search</div><div class="pg-chips"><span class="pg-chip is-active">suffering</span><span class="pg-chip is-active" style="color:var(--color-danger)">&minus; deconstruction</span></div><p class="caption" style="margin-top:var(--space-4)">31 results excluding "deconstruction"</p></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-09 &mdash; Search suggestions (overlay)</div>
+      <div class="screen-section-anchor">FR-SRCH-010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-09 / search-suggestions-overlay / typing</div>
+        <div class="frame-surface frame-w-390"><div class="pg-search-bar" style="margin:var(--space-4)"><span aria-hidden="true">&#9013;</span><span class="ui-base">suff</span><span class="pg-caret"></span></div><ul class="pg-suggest-list"><li>suffering</li><li>suffering well podcast</li><li>suffering and the sovereignty of God</li><li><span class="scripture-ref">2 Corinthians 12:9</span></li></ul></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-09 / search-suggestions-overlay / no suggestions</div>
+        <div class="frame-surface frame-w-390"><div class="pg-search-bar" style="margin:var(--space-4)"><span aria-hidden="true">&#9013;</span><span class="ui-base">zxqq</span></div><div style="margin:0 var(--space-4)"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No suggestions</div>
+      <p class="ui-base text-secondary">Press enter to search anyway.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-09 / search-suggestions-overlay / suggestion selected</div>
+        <div class="frame-surface frame-w-390"><div class="pg-search-bar" style="margin:var(--space-4)"><span aria-hidden="true">&#9013;</span><span class="ui-base">suffering well podcast</span></div><ul class="pg-suggest-list"><li><strong>suffering well podcast</strong> &mdash; selected</li></ul></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-10 &mdash; Category listing</div>
+      <div class="screen-section-anchor">FR-TAX-005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-10 / category-listing / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topics</a><span>/</span><span class="current">Suffering</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-1)">Suffering</div><p class="caption" style="margin-bottom:var(--space-5)">36 articles</p><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">The Doctrine That Holds Up a Hospital Room</div>
+        <div class="caption">Blessing Eze &middot; 10 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Lament Is Not the Opposite of Faith</div>
+        <div class="caption">Rebecca Hall &middot; 6 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-10 / category-listing / empty category</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topics</a><span>/</span><span class="current">Eschatology</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Eschatology</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">Nothing published in this category yet</div>
+      <p class="ui-base text-secondary">New articles on Eschatology are in the editorial pipeline.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-10 / category-listing / paginated</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topics</a><span>/</span><span class="current">Christian Living</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Christian Living</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a></div><nav class="pagination" style="margin-top:var(--space-5)"><span class="page-btn is-disabled">&lsaquo;</span><span class="page-btn is-current">1</span><span class="page-btn">2</span><span class="page-btn">3</span><span class="page-btn">&rsaquo;</span></nav></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-10 / category-listing / sorted</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topics</a><span>/</span><span class="current">Doctrine</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-2)">Doctrine</div><select class="select" style="margin-bottom:var(--space-5)"><option>Sort: Most recent</option></select><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What Nicodemus Did Not Understand Yet</div>
+        <div class="caption">Tunde Bakare &middot; 8 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-11 &mdash; Tag listing</div>
+      <div class="screen-section-anchor">FR-TAX-005, 006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-11 / tag-listing / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Tags</a><span>/</span><span class="current">lament</span></nav><div class="pg-body"><span class="badge">Tag</span><div class="h2" style="margin:var(--space-2) 0 var(--space-5)">lament</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Christian Living</span>
+        <div class="h4 row-title">The Slow Work of Sanctification</div>
+        <div class="caption">Ngozi Umeh &middot; 6 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-11 / tag-listing / empty</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Tags</a><span>/</span><span class="current">apologetics-101</span></nav><div class="pg-body"><span class="badge">Tag</span><div class="h2" style="margin:var(--space-2) 0 var(--space-5)">apologetics-101</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No content tagged this way yet</div>
+      <p class="ui-base text-secondary">This tag was recently created and has no published content.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-11 / tag-listing / merged-tag redirect notice</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Tags</a><span>/</span><span class="current">grief</span></nav><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This tag has been merged</strong><span class="ui-sm">"griefcare" is now part of "grief" — you’re viewing the combined results.</span></div></div><div class="h2" style="margin:var(--space-4) 0 var(--space-5)">grief</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-12 &mdash; Topic hub</div>
+      <div class="screen-section-anchor">FR-TAX-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-12 / topic-hub / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topic Hubs</a><span>/</span><span class="current">Grief & Loss</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-1)">Grief &amp; Loss</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-5)">A curated starting point for readers walking through loss.</p><div class="pg-section-label">Start here</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-12 / topic-hub / curated items present</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topic Hubs</a><span>/</span><span class="current">Grief & Loss</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Grief &amp; Loss</div><div class="card" style="margin-bottom:var(--space-4)"><span class="badge badge-accent">Editor’s pick</span><div class="h4" style="margin-top:var(--space-2)">Why the Resurrection Changes How We Grieve</div></div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Grief</span>
+        <div class="h4 row-title">Why the Resurrection Changes How We Grieve</div>
+        <div class="caption">Rebecca Hall &middot; 7 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-12 / topic-hub / curation empty (fallback to auto)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topic Hubs</a><span>/</span><span class="current">Marriage & Family</span></nav><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Showing automatically selected content</strong><span class="ui-sm">This hub hasn’t been curated by an editor yet — these articles are ranked by recency and relevance.</span></div></div><div class="card-list" style="margin-top:var(--space-4)"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Doctrine</span>
+        <div class="h4 row-title">What the Empty Tomb Costs Us</div>
+        <div class="caption">Rebecca Hall &middot; 9 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-13 &mdash; Series listing</div>
+      <div class="screen-section-anchor">FR-TAX-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-13 / series-listing / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Series</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Series</div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4">Mark: Servant King</div><div class="caption" style="margin-top:var(--space-2)">8 of 8 parts published</div></div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4">Names of God in the Psalms</div><div class="caption" style="margin-top:var(--space-2)">6 of 6 parts published</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-13 / series-listing / incomplete series</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Series</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Series</div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4">Suffering Well: A Study in Lament</div><div class="caption" style="margin-top:var(--space-2)">6 of 10 parts published</div></div><span class="badge badge-accent">In progress</span></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-13 / series-listing / complete series</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Series</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Series</div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4">Mark: Servant King</div><div class="caption" style="margin-top:var(--space-2)">8 of 8 parts published</div></div><span class="badge badge-success">Complete</span></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-14 &mdash; Scripture index: book list</div>
+      <div class="screen-section-anchor">FR-SCR-006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-14 / scripture-index-book-list / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Scripture Index</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Scripture Index</div>
+    <div class="pg-section-label">Old Testament</div>
+    <div class="pg-book-grid"><a class="link pg-book-link" href="#">Genesis</a><a class="link pg-book-link" href="#">Exodus</a><a class="link pg-book-link" href="#">Leviticus</a><a class="link pg-book-link" href="#">Numbers</a><a class="link pg-book-link" href="#">Deuteronomy</a><a class="link pg-book-link" href="#">Joshua</a><a class="link pg-book-link" href="#">Judges</a><a class="link pg-book-link" href="#">Ruth</a><a class="link pg-book-link" href="#">1 Samuel</a><a class="link pg-book-link" href="#">2 Samuel</a><a class="link pg-book-link" href="#">Job</a><a class="link pg-book-link" href="#">Psalms</a><a class="link pg-book-link" href="#">Proverbs</a><a class="link pg-book-link" href="#">Ecclesiastes</a><a class="link pg-book-link" href="#">Isaiah</a><a class="link pg-book-link" href="#">Jeremiah</a><a class="link pg-book-link" href="#">Lamentations</a><a class="link pg-book-link" href="#">Ezekiel</a><a class="link pg-book-link" href="#">Daniel</a></div>
+    <div class="pg-section-label" style="margin-top:var(--space-6)">New Testament</div>
+    <div class="pg-book-grid"><a class="link pg-book-link" href="#">Matthew</a><a class="link pg-book-link" href="#">Mark</a><a class="link pg-book-link" href="#">Luke</a><a class="link pg-book-link" href="#">John</a><a class="link pg-book-link" href="#">Acts</a><a class="link pg-book-link" href="#">Romans</a><a class="link pg-book-link" href="#">1 Corinthians</a><a class="link pg-book-link" href="#">2 Corinthians</a><a class="link pg-book-link" href="#">Galatians</a><a class="link pg-book-link" href="#">Ephesians</a><a class="link pg-book-link" href="#">Philippians</a><a class="link pg-book-link" href="#">Hebrews</a><a class="link pg-book-link" href="#">James</a><a class="link pg-book-link" href="#">1 Peter</a><a class="link pg-book-link" href="#">Revelation</a></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-15 &mdash; Scripture index: chapter view</div>
+      <div class="screen-section-anchor">FR-SCR-006, 007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-15 / scripture-index-chapter / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Scripture Index</a><span>/</span><a class="link" href="#">Psalms</a><span>/</span><span class="current">23</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-1)">Psalm 23</div><p class="caption" style="margin-bottom:var(--space-5)">6 verses &middot; 4 articles reference this chapter</p><div class="pg-verse-list">
+      <div class="pg-verse"><span class="pg-verse-num">1</span> The LORD is my shepherd; I shall not want.</div>
+      <div class="pg-verse"><span class="pg-verse-num">2</span> He makes me lie down in green pastures. He leads me beside still waters.</div>
+      <div class="pg-verse"><span class="pg-verse-num">3</span> He restores my soul. He leads me in paths of righteousness for his name’s sake.</div>
+    </div><div class="pg-section-label" style="margin-top:var(--space-6)">Content referencing this chapter</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Devotional</span>
+        <div class="h4 row-title">Mercy That Outruns Morning</div>
+        <div class="caption">Samuel Okoro &middot; 4 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-15 / scripture-index-chapter / no content for passage</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Scripture Index</a><span>/</span><a class="link" href="#">Obadiah</a><span>/</span><span class="current">1</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Obadiah 1</div><div class="pg-verse-list">
+      <div class="pg-verse"><span class="pg-verse-num">1</span> The LORD is my shepherd; I shall not want.</div>
+      <div class="pg-verse"><span class="pg-verse-num">2</span> He makes me lie down in green pastures. He leads me beside still waters.</div>
+      <div class="pg-verse"><span class="pg-verse-num">3</span> He restores my soul. He leads me in paths of righteousness for his name’s sake.</div>
+    </div><div class="pg-section-label" style="margin-top:var(--space-6)">Content referencing this chapter</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No published content references this chapter yet</div>
+      <p class="ui-base text-secondary">Be the first — contributors can suggest this passage from the editor.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-15 / scripture-index-chapter / primary vs citing content distinguished</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Scripture Index</a><span>/</span><a class="link" href="#">Romans</a><span>/</span><span class="current">8</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Romans 8</div><div class="pg-section-label">Primary text (this chapter is the subject)</div><div class="card-list" style="margin-bottom:var(--space-5)"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">The Doctrine That Holds Up a Hospital Room</div>
+        <div class="caption">Blessing Eze &middot; 10 min read</div>
+      </div>
+    </a></div><div class="pg-section-label">Cites this chapter</div><div class="card-list"><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Suffering</span>
+        <div class="h4 row-title">Reading Job Without Rushing to Answers</div>
+        <div class="caption">David Chen &middot; 11 min read</div>
+      </div>
+    </a><a class="article-row" href="#">
+      <div class="thumb" aria-hidden="true"></div>
+      <div class="article-row-body">
+        <span class="badge badge-accent">Christian Living</span>
+        <div class="h4 row-title">The Ordinary Means of Grace</div>
+        <div class="caption">Ruth Okafor &middot; 8 min read</div>
+      </div>
+    </a></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-16 &mdash; Scripture reference preview (hover/tap)</div>
+      <div class="screen-section-anchor">FR-SCR-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-16 / scripture-reference-preview / loading</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><p class="body-text">As Paul writes, "I can do all things <span class="scripture-ref" style="position:relative">Philippians 4:13</span> through him who strengthens me" — a verse more often tattooed than exegeted.</p><div class="pg-ref-popover"><div class="pg-skel-lines"><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:60%"></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-16 / scripture-reference-preview / loaded</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><p class="body-text">As Paul writes, "I can do all things <span class="scripture-ref" style="position:relative">Philippians 4:13</span> through him who strengthens me" — a verse more often tattooed than exegeted.</p><div class="pg-ref-popover"><div class="ui-sm" style="color:var(--color-ink-secondary);margin-bottom:var(--space-2)">Philippians 4:13 &middot; ESV</div><p class="ui-base">"I can do all things through him who strengthens me."</p></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-16 / scripture-reference-preview / licence restricted (no preview)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><p class="body-text">As Paul writes, "I can do all things <span class="scripture-ref" style="position:relative">Philippians 4:13</span> through him who strengthens me" — a verse more often tattooed than exegeted.</p><div class="pg-ref-popover"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Preview unavailable</strong><span class="ui-sm">This translation’s licence doesn’t permit inline preview. Tap to read the full passage.</span></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-16 / scripture-reference-preview / provider unavailable</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><p class="body-text">As Paul writes, "I can do all things <span class="scripture-ref" style="position:relative">Philippians 4:13</span> through him who strengthens me" — a verse more often tattooed than exegeted.</p><div class="pg-ref-popover"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Couldn’t load this passage</strong><span class="ui-sm">The Scripture provider is temporarily unavailable. Try again shortly.</span></div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-17 &mdash; Podcast series page</div>
+      <div class="screen-section-anchor">FR-POD-001, 003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-17 / podcast-series / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><div class="h2">Suffering Well</div><p class="ui-base text-secondary" style="margin:var(--space-3) 0 var(--space-5)">A weekly conversation on lament, endurance, and the theology of hard providence, hosted by Rebecca Hall.</p><div class="card-list"><div class="pg-episode-row"><span class="play-btn" style="width:2rem;height:2rem;font-size:0.7rem">&#9654;</span><div class="article-row-body"><div class="h4 row-title">Suffering Well — Episode 14: The Waiting Room</div><div class="caption">34:20</div></div></div><div class="pg-episode-row"><span class="play-btn" style="width:2rem;height:2rem;font-size:0.7rem">&#9654;</span><div class="article-row-body"><div class="h4 row-title">Suffering Well — Episode 13: What Job’s Friends Got Wrong</div><div class="caption">41:02</div></div></div><div class="pg-episode-row"><span class="play-btn" style="width:2rem;height:2rem;font-size:0.7rem">&#9654;</span><div class="article-row-body"><div class="h4 row-title">Suffering Well — Episode 12: Lament as Liturgy</div><div class="caption">29:47</div></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-17 / podcast-series / no episodes yet</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">A Table for Two</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">A Table for Two: Marriage Conversations</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">First episode coming soon</div>
+      <p class="ui-base text-secondary">This series has been announced but no episodes have been published yet.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-17 / podcast-series / subscribed-links shown</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><div class="h2">Suffering Well</div><div class="pg-chips" style="margin:var(--space-4) 0 var(--space-5)"><span class="pg-chip">Apple Podcasts</span><span class="pg-chip">Spotify</span><span class="pg-chip">RSS</span></div><div class="card-list"><div class="pg-episode-row"><span class="play-btn" style="width:2rem;height:2rem;font-size:0.7rem">&#9654;</span><div class="article-row-body"><div class="h4 row-title">Suffering Well — Episode 14: The Waiting Room</div><div class="caption">34:20</div></div></div><div class="pg-episode-row"><span class="play-btn" style="width:2rem;height:2rem;font-size:0.7rem">&#9654;</span><div class="article-row-body"><div class="h4 row-title">Suffering Well — Episode 13: What Job’s Friends Got Wrong</div><div class="caption">41:02</div></div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-18 &mdash; Podcast episode page</div>
+      <div class="screen-section-anchor">FR-POD-004 to 008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="audio-player" style="margin:var(--space-5) -var(--space-4) 0;border-top:none;border-radius:var(--radius-md);border:1px solid var(--color-border)"><span class="play-btn">&#9654;</span><div class="meta"><div class="title">Ready to play</div><div class="sub">00:00 / 34:20</div></div><div class="track"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / playing</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="audio-player" style="--progress:35%;margin:var(--space-5) -var(--space-4) 0;border-top:none;border:1px solid var(--color-border)"><span class="play-btn">&#10074;&#10074;</span><div class="meta"><div class="title">Playing</div><div class="sub">12:04 / 34:20</div></div><div class="track"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / paused</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="audio-player" style="--progress:35%;margin:var(--space-5) -var(--space-4) 0;border-top:none;border:1px solid var(--color-border)"><span class="play-btn">&#9654;</span><div class="meta"><div class="title">Paused</div><div class="sub">12:04 / 34:20</div></div><div class="track"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / resumed from position</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Resumed from 12:04</strong><span class="ui-sm">Picked up where you left off last time.</span></div></div><div class="audio-player" style="--progress:35%;margin:var(--space-4) -var(--space-4) 0;border-top:none;border:1px solid var(--color-border)"><span class="play-btn">&#10074;&#10074;</span><div class="meta"><div class="title">Playing</div><div class="sub">12:04 / 34:20</div></div><div class="track"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / transcript expanded</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="pg-section-label" style="margin-top:var(--space-5)">Transcript</div><p class="ui-base" style="margin-top:var(--space-2)"><strong>Rebecca:</strong> I think the waiting room is where most of our theology actually gets tested.<br><strong>Samuel:</strong> Because it's the one room you can't leave by understanding more.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / transcript unavailable</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Transcript not yet available</strong><span class="ui-sm">Transcripts are typically published within 48 hours of the episode going live.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / download permitted</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Download MP3 (48 MB)</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-18 / podcast-episode / download blocked</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Podcasts</a><span>/</span><span class="current">Suffering Well</span></nav><div class="pg-body"><span class="badge badge-accent">Suffering Well</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">Episode 14: The Waiting Room</div><div class="caption">with Rebecca Hall &amp; Samuel Okoro &middot; 34:20</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Download unavailable</strong><span class="ui-sm">This episode is streaming-only per the rights holder’s agreement.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-19 &mdash; Persistent audio player (global)</div>
+      <div class="screen-section-anchor">FR-POD-004, 006, 010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / hidden</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame ui-sm text-secondary" style="text-align:center;padding:var(--space-6)">No player rendered &mdash; nothing is queued for playback.</div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / playing</div>
+        <div class="frame-surface frame-w-390"><div class="audio-player" style="--progress:35%"><span class="play-btn">&#10074;&#10074;</span><div class="meta"><div class="title">Suffering Well &mdash; Episode 14</div><div class="sub">12:04 / 34:20</div></div><div class="track"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / paused</div>
+        <div class="frame-surface frame-w-390"><div class="audio-player" style="--progress:35%"><span class="play-btn">&#9654;</span><div class="meta"><div class="title">Suffering Well &mdash; Episode 14</div><div class="sub">12:04 / 34:20 &middot; Paused</div></div><div class="track"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / buffering</div>
+        <div class="frame-surface frame-w-390"><div class="audio-player is-buffering" style="--progress:35%"><span class="play-btn">&hellip;</span><div class="meta"><div class="title">Suffering Well &mdash; Episode 14</div><div class="sub">Buffering&hellip;</div></div><div class="track"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / error</div>
+        <div class="frame-surface frame-w-390"><div class="audio-player is-error"><span class="play-btn">!</span><div class="meta"><div class="title">Suffering Well &mdash; Episode 14</div><div class="sub">Playback failed. Check your connection.</div></div><div class="track"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / minimised</div>
+        <div class="frame-surface frame-w-390"><div class="audio-player" style="padding:var(--space-2) var(--space-4)"><span class="play-btn" style="width:1.75rem;height:1.75rem">&#10074;&#10074;</span><div class="meta"><div class="title" style="font-size:var(--text-ui-sm)">Episode 14</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-19 / persistent-audio-player / speed control open</div>
+        <div class="frame-surface frame-w-390"><div class="audio-player" style="--progress:35%;flex-wrap:wrap"><span class="play-btn">&#10074;&#10074;</span><div class="meta"><div class="title">Suffering Well &mdash; Episode 14</div><div class="sub">12:04 / 34:20</div></div><div class="track"></div><div class="pg-chips" style="width:100%;margin-top:var(--space-2)"><span class="pg-chip">0.75&times;</span><span class="pg-chip is-active">1&times;</span><span class="pg-chip">1.25&times;</span><span class="pg-chip">1.5&times;</span><span class="pg-chip">2&times;</span></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-20 &mdash; Sermon page</div>
+      <div class="screen-section-anchor">FR-SER-001 to 006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-20 / sermon-page / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Sermons</a><span>/</span><span class="current">The Servant Who Serves First</span></nav><div class="pg-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">The Servant Who Serves First</div><div class="article-byline"><span class="avatar avatar-sm">SO</span><div><div class="ui-md">Samuel Okoro</div><div class="caption">9 August 2026</div></div></div><span class="scripture-ref" style="margin-top:var(--space-3)">Mark 10:45</span></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-20 / sermon-page / audio only</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Sermons</a><span>/</span><span class="current">The Servant Who Serves First</span></nav><div class="pg-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">The Servant Who Serves First</div><div class="article-byline"><span class="avatar avatar-sm">SO</span><div><div class="ui-md">Samuel Okoro</div><div class="caption">9 August 2026</div></div></div><span class="scripture-ref" style="margin-top:var(--space-3)">Mark 10:45</span><div class="audio-player" style="margin:var(--space-5) -var(--space-4) 0;border:1px solid var(--color-border);border-radius:var(--radius-md)"><span class="play-btn">&#9654;</span><div class="meta"><div class="title">Audio &middot; 38 min</div></div><div class="track"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-20 / sermon-page / video only</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Sermons</a><span>/</span><span class="current">The Servant Who Serves First</span></nav><div class="pg-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">The Servant Who Serves First</div><div class="article-byline"><span class="avatar avatar-sm">SO</span><div><div class="ui-md">Samuel Okoro</div><div class="caption">9 August 2026</div></div></div><span class="scripture-ref" style="margin-top:var(--space-3)">Mark 10:45</span><div class="skeleton-block" style="height:11rem;margin-top:var(--space-5);display:flex;align-items:center;justify-content:center;color:var(--color-ink-secondary)">&#9654; 38:12</div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-20 / sermon-page / audio + video + transcript</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Sermons</a><span>/</span><span class="current">The Servant Who Serves First</span></nav><div class="pg-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">The Servant Who Serves First</div><div class="article-byline"><span class="avatar avatar-sm">SO</span><div><div class="ui-md">Samuel Okoro</div><div class="caption">9 August 2026</div></div></div><span class="scripture-ref" style="margin-top:var(--space-3)">Mark 10:45</span><div class="tabs" style="margin-top:var(--space-5)"><span class="tab is-active">Video</span><span class="tab">Audio</span><span class="tab">Transcript</span></div><div class="skeleton-block" style="height:11rem;margin-top:var(--space-4)"></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-20 / sermon-page / manuscript download available</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Sermons</a><span>/</span><span class="current">The Servant Who Serves First</span></nav><div class="pg-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">The Servant Who Serves First</div><div class="article-byline"><span class="avatar avatar-sm">SO</span><div><div class="ui-md">Samuel Okoro</div><div class="caption">9 August 2026</div></div></div><span class="scripture-ref" style="margin-top:var(--space-3)">Mark 10:45</span><button class="btn btn-secondary" style="margin-top:var(--space-5)">Download manuscript (PDF)</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-20 / sermon-page / transcript timestamp-linked</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Sermons</a><span>/</span><span class="current">The Servant Who Serves First</span></nav><div class="pg-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">The Servant Who Serves First</div><div class="article-byline"><span class="avatar avatar-sm">SO</span><div><div class="ui-md">Samuel Okoro</div><div class="caption">9 August 2026</div></div></div><span class="scripture-ref" style="margin-top:var(--space-3)">Mark 10:45</span><div class="pg-section-label" style="margin-top:var(--space-5)">Transcript</div><p class="ui-base" style="margin-top:var(--space-2)"><a class="link" href="#">00:00</a> Good morning, church. Turn with me to Mark chapter 10.<br><a class="link" href="#">02:14</a> James and John have just asked for the seats of honor.</p></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-21 &mdash; Sermon archive</div>
+      <div class="screen-section-anchor">FR-SER-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-21 / sermon-archive / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Sermons</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Sermons</div><div class="card-list"><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h4 row-title">The Servant Who Serves First</div><div class="caption">Samuel Okoro &middot; 9 Aug 2026</div></div></a><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h4 row-title">When the Storm Obeys a Voice</div><div class="caption">Samuel Okoro &middot; 2 Aug 2026</div></div></a><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h4 row-title">Bread for Five Thousand</div><div class="caption">Samuel Okoro &middot; 26 Jul 2026</div></div></a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-21 / sermon-archive / filtered</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Sermons</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-2)">Sermons</div><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Samuel Okoro &times;</span></div><div class="card-list"><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h4 row-title">The Servant Who Serves First</div><div class="caption">Samuel Okoro &middot; 9 Aug 2026</div></div></a><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h4 row-title">When the Storm Obeys a Voice</div><div class="caption">Samuel Okoro &middot; 2 Aug 2026</div></div></a><a class="article-row" href="#"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><span class="badge badge-accent">Mark: Servant King</span><div class="h4 row-title">Bread for Five Thousand</div><div class="caption">Samuel Okoro &middot; 26 Jul 2026</div></div></a></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-21 / sermon-archive / zero results</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Sermons</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-2)">Sermons</div><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Speaker: Guest &times;</span><span class="pg-chip is-active">2019 &times;</span></div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No sermons match these filters</div>
+      <p class="ui-base text-secondary">Try removing the year filter, or browse all sermons.</p>
+      <button class="btn btn-secondary btn-sm">Clear filters</button>
+    </div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-22 &mdash; Video page / embed</div>
+      <div class="screen-section-anchor">FR-VID-002, 003, 005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-22 / video-page / not yet loaded (click to load)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3">Conference Talk: Preaching Christ from the Old Testament</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">Samuel Okoro &middot; GreatGod Conference 2025</div><div class="skeleton-block" style="height:11rem;display:flex;align-items:center;justify-content:center;color:var(--color-ink-secondary);margin-bottom:var(--space-4)">&#9654; Click to load video (18 MB)</div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-22 / video-page / loaded</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3">Conference Talk: Preaching Christ from the Old Testament</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">Samuel Okoro &middot; GreatGod Conference 2025</div><div class="skeleton-block" style="height:11rem;display:flex;align-items:center;justify-content:center;color:var(--color-ink-secondary);margin-bottom:var(--space-4)">&#9654; 42:10 &middot; Playing</div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-22 / video-page / provider blocked</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3">Conference Talk: Preaching Christ from the Old Testament</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">Samuel Okoro &middot; GreatGod Conference 2025</div><div style="margin-bottom:var(--space-4)"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Video unavailable</strong><span class="ui-sm">The video provider couldn’t be reached. Read the transcript below instead.</span></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-22 / video-page / captions on</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3">Conference Talk: Preaching Christ from the Old Testament</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">Samuel Okoro &middot; GreatGod Conference 2025</div><div class="skeleton-block" style="height:11rem;display:flex;align-items:center;justify-content:center;color:var(--color-ink-secondary);margin-bottom:var(--space-4)">&#9654; 42:10<br><span class="ui-sm" style="background:rgba(0,0,0,.6);color:#fff;padding:2px 8px;border-radius:2px;margin-top:6px;display:inline-block">"...preaching Christ without moralising the text..."</span></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-22 / video-page / captions missing</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3">Conference Talk: Preaching Christ from the Old Testament</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">Samuel Okoro &middot; GreatGod Conference 2025</div><div class="skeleton-block" style="height:11rem;display:flex;align-items:center;justify-content:center;color:var(--color-ink-secondary);margin-bottom:var(--space-4)">&#9654; 42:10</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Captions not available</strong><span class="ui-sm">This video does not have captions yet. A transcript is available below.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-22 / video-page / fallback to transcript</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3">Conference Talk: Preaching Christ from the Old Testament</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">Samuel Okoro &middot; GreatGod Conference 2025</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Showing transcript</strong><span class="ui-sm">Video playback isn’t available on this connection.</span></div></div><p class="ui-base" style="margin-top:var(--space-4)">"There is a way to preach Christ from the Old Testament that doesn’t flatten it into a set of moral examples..."</p></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-23 &mdash; Book detail page</div>
+      <div class="screen-section-anchor">FR-BOOK-001 to 007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-23 / book-detail / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Books</span></nav><div class="pg-body"><div class="skeleton-block" style="width:8rem;height:11rem;margin-bottom:var(--space-4)"></div><div class="h2">The Weight of Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-3)">Rebecca Hall</div><p class="ui-base text-secondary">A study of Advent, exile, and the discipline of unanswered prayer.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-23 / book-detail / downloads available</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Books</span></nav><div class="pg-body"><div class="skeleton-block" style="width:8rem;height:11rem;margin-bottom:var(--space-4)"></div><div class="h2">The Weight of Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-3)">Rebecca Hall</div><p class="ui-base text-secondary">A study of Advent, exile, and the discipline of unanswered prayer.</p><div class="pg-chips" style="margin-top:var(--space-5)"><span class="pg-chip">Download EPUB</span><span class="pg-chip">Download PDF</span></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-23 / book-detail / email requested before download</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Books</span></nav><div class="pg-body"><div class="skeleton-block" style="width:8rem;height:11rem;margin-bottom:var(--space-4)"></div><div class="h2">The Weight of Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-3)">Rebecca Hall</div><p class="ui-base text-secondary">A study of Advent, exile, and the discipline of unanswered prayer.</p><div class="field" style="margin-top:var(--space-5)"><label class="field-label">Email to receive your download link</label><input class="input" placeholder="you@example.com"></div><button class="btn btn-primary" style="margin-top:var(--space-3)">Send download link</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-23 / book-detail / email skipped</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Books</span></nav><div class="pg-body"><div class="skeleton-block" style="width:8rem;height:11rem;margin-bottom:var(--space-4)"></div><div class="h2">The Weight of Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-3)">Rebecca Hall</div><p class="ui-base text-secondary">A study of Advent, exile, and the discipline of unanswered prayer.</p><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Download starting without email</strong><span class="ui-sm">You chose to skip. You won’t be notified about future editions.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-23 / book-detail / external purchase link only</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Books</span></nav><div class="pg-body"><div class="skeleton-block" style="width:8rem;height:11rem;margin-bottom:var(--space-4)"></div><div class="h2">Ordinary Faithfulness</div><div class="caption" style="margin:var(--space-2) 0 var(--space-3)">David Chen</div><p class="ui-base text-secondary">Twelve essays on discipleship for people whose lives are not extraordinary.</p><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Available from our publishing partner</strong><span class="ui-sm">This title is sold through our print partner, not downloadable directly.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">View on partner store &#8599;</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-24 &mdash; Book online reader</div>
+      <div class="screen-section-anchor">FR-BOOK-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-24 / book-online-reader / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-reader-chrome"><span class="ui-sm text-secondary">Chapter 3 of 12</span><span class="ui-sm text-secondary">42%</span></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">Chapter 3: The Discipline of Ordinary Days</div><p class="body-text">Most of the Christian life is not lived in the crisis. It is lived on Tuesday, in the eleventh unremarkable week of the same routine.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-24 / book-online-reader / chapter loading</div>
+        <div class="frame-surface frame-w-390"><div class="pg-reader-chrome"><span class="ui-sm text-secondary">Chapter 3 of 12</span><span class="ui-sm text-secondary">42%</span></div><div class="pg-body"><div class="pg-skel-lines"><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:100%"></div><div class="skeleton-line" style="width:90%"></div><div class="skeleton-line" style="width:60%"></div><div class="skeleton-line" style="width:100%"></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-24 / book-online-reader / format not readable online</div>
+        <div class="frame-surface frame-w-390"><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This title isn’t available for online reading</strong><span class="ui-sm">Download the EPUB or PDF to read this book.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Download EPUB</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-25 &mdash; Event page (upcoming)</div>
+      <div class="screen-section-anchor">FR-EVT-001, 005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-25 / event-page-upcoming / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Events</span></nav><div class="pg-body"><span class="badge badge-accent">Upcoming</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">GreatGod Writers & Editors Conference 2026</div><div class="caption">14–16 October 2026 &middot; Lagos, Nigeria</div><p class="ui-base text-secondary" style="margin-top:var(--space-4)">Three days of workshops for writers, editors, and pastors thinking seriously about publishing.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-25 / event-page-upcoming / registration link present</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Events</span></nav><div class="pg-body"><span class="badge badge-accent">Upcoming</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">GreatGod Writers & Editors Conference 2026</div><div class="caption">14–16 October 2026 &middot; Lagos, Nigeria</div><button class="btn btn-primary" style="margin-top:var(--space-5)">Register &mdash; from &#8358;15,000</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-25 / event-page-upcoming / registration closed</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Events</span></nav><div class="pg-body"><span class="badge badge-accent">Upcoming</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">GreatGod Writers & Editors Conference 2026</div><div class="caption">14–16 October 2026 &middot; Lagos, Nigeria</div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Registration is closed</strong><span class="ui-sm">This event has reached capacity. Join the waitlist to be notified of cancellations.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Join waitlist</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-26 &mdash; Event page (archived conference)</div>
+      <div class="screen-section-anchor">FR-EVT-002, 003, 004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-26 / event-page-archived / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Events</a><span>/</span><span class="current">Archive</span></nav><div class="pg-body"><span class="badge">Archived</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">GreatGod Writers &amp; Editors Conference 2025</div><div class="caption">12&ndash;14 October 2025 &middot; Abuja, Nigeria</div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-26 / event-page-archived / sessions listed</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Events</a><span>/</span><span class="current">Archive</span></nav><div class="pg-body"><span class="badge">Archived</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">GreatGod Writers &amp; Editors Conference 2025</div><div class="caption">12&ndash;14 October 2025 &middot; Abuja, Nigeria</div><div class="pg-section-label" style="margin-top:var(--space-5)">Sessions</div><div class="card-list"><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><div class="h4 row-title">Writing Theology for Non-Specialists</div><div class="caption">Recording available</div></div></div><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><div class="h4 row-title">Editing with Doctrinal Care</div><div class="caption">Recording available</div></div></div><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><div class="h4 row-title">Publishing on a 3G Budget</div><div class="caption">Recording available</div></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-26 / event-page-archived / sessions incomplete</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Events</a><span>/</span><span class="current">Archive</span></nav><div class="pg-body"><span class="badge">Archived</span><div class="h2" style="margin:var(--space-2) 0 var(--space-1)">GreatGod Writers &amp; Editors Conference 2025</div><div class="caption">12&ndash;14 October 2025 &middot; Abuja, Nigeria</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Some recordings are still being processed</strong><span class="ui-sm">2 of 9 sessions will be added within the next week.</span></div></div><div class="pg-section-label" style="margin-top:var(--space-4)">Sessions</div><div class="card-list"><div class="article-row"><div class="thumb" aria-hidden="true"></div><div class="article-row-body"><div class="h4 row-title">Writing Theology for Non-Specialists</div><div class="caption">Recording available</div></div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-27 &mdash; Reading plan catalogue</div>
+      <div class="screen-section-anchor">FR-PLAN-010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-27 / reading-plan-catalogue / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Reading Plans</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Reading Plans</div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4" style="margin-top:var(--space-2)">Advent: Light in the Waiting</div><div class="caption" style="margin-top:var(--space-2)">25 days &middot; 4,218 reading now</div></div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4" style="margin-top:var(--space-2)">Through Romans in 30 Days</div><div class="caption" style="margin-top:var(--space-2)">30 days &middot; 9,873 reading now</div></div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4" style="margin-top:var(--space-2)">A Week in the Psalms of Lament</div><div class="caption" style="margin-top:var(--space-2)">7 days &middot; 2,140 reading now</div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-27 / reading-plan-catalogue / empty catalogue</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Reading Plans</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Reading Plans</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No reading plans published yet</div>
+      <p class="ui-base text-secondary">The editorial team is preparing the first set of plans.</p>
+      
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-27 / reading-plan-catalogue / enrolled badge shown</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Reading Plans</span></nav><div class="pg-body"><div class="h2" style="margin-bottom:var(--space-5)">Reading Plans</div><div class="card" style="margin-bottom:var(--space-4)"><span class="badge badge-success">Enrolled</span><div class="h4" style="margin-top:var(--space-2)">Advent: Light in the Waiting</div><div class="caption" style="margin-top:var(--space-2)">25 days &middot; 4,218 reading now</div></div><div class="card" style="margin-bottom:var(--space-4)"><div class="h4" style="margin-top:var(--space-2)">Through Romans in 30 Days</div><div class="caption" style="margin-top:var(--space-2)">30 days &middot; 9,873 reading now</div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-28 &mdash; Reading plan detail</div>
+      <div class="screen-section-anchor">FR-PLAN-004, 009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-28 / reading-plan-detail / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Reading Plans</a><span>/</span><span class="current">Advent</span></nav><div class="pg-body"><div class="h2">Advent: Light in the Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">25 days &middot; 4,218 reading now</div><p class="ui-base text-secondary">Twenty-five short readings tracing the promise of a coming light through Israel’s long wait.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-28 / reading-plan-detail / not enrolled</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Reading Plans</a><span>/</span><span class="current">Advent</span></nav><div class="pg-body"><div class="h2">Advent: Light in the Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">25 days &middot; 4,218 reading now</div><p class="ui-base text-secondary">Twenty-five short readings tracing the promise of a coming light through Israel’s long wait.</p><button class="btn btn-primary" style="margin-top:var(--space-5)">Start this plan</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-28 / reading-plan-detail / already enrolled</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Reading Plans</a><span>/</span><span class="current">Advent</span></nav><div class="pg-body"><div class="h2">Advent: Light in the Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">25 days &middot; 4,218 reading now</div><p class="ui-base text-secondary">Twenty-five short readings tracing the promise of a coming light through Israel’s long wait.</p><div class="card" style="margin-top:var(--space-5)"><span class="ui-sm text-secondary">Day 6 of 25</span><div class="track" style="margin-top:var(--space-2);height:4px;background:var(--color-border);border-radius:99px"><div style="width:24%;height:100%;background:var(--color-accent);border-radius:99px"></div></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Continue &mdash; Day 6</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-28 / reading-plan-detail / enrolment limit reached</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Reading Plans</a><span>/</span><span class="current">Advent</span></nav><div class="pg-body"><div class="h2">Advent: Light in the Waiting</div><div class="caption" style="margin:var(--space-2) 0 var(--space-4)">25 days &middot; 4,218 reading now</div><p class="ui-base text-secondary">Twenty-five short readings tracing the promise of a coming light through Israel’s long wait.</p><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">You’ve reached your active plan limit</strong><span class="ui-sm">Finish or pause one of your 5 active plans before starting another.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-29 &mdash; Comment thread (embedded)</div>
+      <div class="screen-section-anchor">FR-COMM-001 to 012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / disabled</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Comments are closed on this article</strong><span class="ui-sm">The author has disabled new comments.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / empty</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No comments yet</div>
+      <p class="ui-base text-secondary">Be the first to respond to this article.</p>
+      <button class="btn btn-primary btn-sm">Add a comment</button>
+    </div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / loaded</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4" style="margin-bottom:var(--space-4)">42 comments</div><div class="pg-comment"><span class="avatar avatar-sm">C</span><div><div class="ui-md">Chidinma A. <span class="caption">&middot; 2 hours ago</span></div><p class="ui-base" style="margin-top:var(--space-1)">This is the first time I have read Lamentations 3 and felt the "new every morning" part instead of just quoting it. Thank you for this.</p></div></div><div class="pg-comment"><span class="avatar avatar-sm">E</span><div><div class="ui-md">Emeka O. <span class="caption">&middot; 5 hours ago</span></div><p class="ui-base" style="margin-top:var(--space-1)">Would love a follow-up on how this applies when the grief is decades old, not fresh.</p></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / pending moderation notice</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Your comment is awaiting approval</strong><span class="ui-sm">Comments on this article are reviewed before they appear publicly.</span></div></div><div class="pg-comment"><span class="avatar avatar-sm">C</span><div><div class="ui-md">Chidinma A. <span class="caption">&middot; 2 hours ago</span></div><p class="ui-base" style="margin-top:var(--space-1)">This is the first time I have read Lamentations 3 and felt the "new every morning" part instead of just quoting it. Thank you for this.</p></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / guest prompt</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4" style="margin-bottom:var(--space-3)">42 comments</div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Sign in to join the conversation</strong><span class="ui-sm">Comments require a free GreatGod account.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-3)">Log in</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / banned-user state</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">You can’t comment right now</strong><span class="ui-sm">Your commenting privileges were suspended for violating community guidelines.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-29 / comment-thread-embedded / report dialog open</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="modal" style="box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Report this comment</div><div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">Reason</label><select class="select"><option>Off-topic</option><option>Harassment</option><option>Spam</option></select></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Submit report</button></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-30 &mdash; Related content module</div>
+      <div class="screen-section-anchor">FR-REC-001, 002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-30 / related-content-module / populated</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="pg-section-label">Related reading</div><div class="card-list"><div class="card"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-2) 0 var(--space-1)">Reading Job Without Rushing to Answers</div><div class="caption">David Chen</div></div><div class="card"><span class="badge badge-accent">Grief</span><div class="h4" style="margin:var(--space-2) 0 var(--space-1)">Why the Resurrection Changes How We Grieve</div><div class="caption">Rebecca Hall</div></div><div class="card"><span class="badge badge-accent">Christian Living</span><div class="h4" style="margin:var(--space-2) 0 var(--space-1)">The Slow Work of Sanctification</div><div class="caption">Ngozi Umeh</div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-30 / related-content-module / insufficient related items</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="pg-section-label">Related reading</div><div class="card-list"><div class="card"><span class="badge badge-accent">Suffering</span><div class="h4" style="margin:var(--space-2) 0 var(--space-1)">Reading Job Without Rushing to Answers</div><div class="caption">David Chen</div></div></div><p class="caption" style="margin-top:var(--space-2)">Fewer related items than usual for this topic.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-30 / related-content-module / pinned override active</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="pg-section-label">Related reading</div><div class="card-list"><div class="card is-selected"><span class="badge badge-accent">Editor’s pick</span><div class="h4" style="margin:var(--space-2) 0 var(--space-1)">Why the Resurrection Changes How We Grieve</div><div class="caption">Rebecca Hall</div></div><div class="card"><span class="badge badge-accent">Christian Living</span><div class="h4" style="margin:var(--space-2) 0 var(--space-1)">The Slow Work of Sanctification</div><div class="caption">Ngozi Umeh</div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-31 &mdash; Newsletter signup (inline)</div>
+      <div class="screen-section-anchor">FR-NEWS-001, 002, 015</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-31 / newsletter-signup-inline / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4">Get the weekly digest</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-4)">One email a week. No spam, unsubscribe any time.</p><div class="field" style="max-width:none"><input class="input" placeholder="you@example.com"></div><button class="btn btn-primary" style="margin-top:var(--space-3);width:100%">Subscribe</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-31 / newsletter-signup-inline / submitting</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4">Get the weekly digest</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-4)">One email a week. No spam, unsubscribe any time.</p><div class="field" style="max-width:none"><input class="input is-disabled" value="grace.adeyemi@gmail.com" disabled></div><button class="btn btn-primary is-loading" style="margin-top:var(--space-3);width:100%">Subscribe</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-31 / newsletter-signup-inline / success (check your email)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4">Get the weekly digest</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-4)">One email a week. No spam, unsubscribe any time.</p><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Check your email</strong><span class="ui-sm">We sent a confirmation link to grace.adeyemi@gmail.com.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-31 / newsletter-signup-inline / already subscribed</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4">Get the weekly digest</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-4)">One email a week. No spam, unsubscribe any time.</p><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">You’re already subscribed</strong><span class="ui-sm">grace.adeyemi@gmail.com is on the weekly digest list.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-31 / newsletter-signup-inline / invalid address</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4">Get the weekly digest</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-4)">One email a week. No spam, unsubscribe any time.</p><div class="field" style="max-width:none"><input class="input is-invalid" value="grace.adeyemi@"><div class="field-error"><span>&#9888;</span><span>Enter a complete email address.</span></div></div><button class="btn btn-primary" style="margin-top:var(--space-3);width:100%">Subscribe</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-31 / newsletter-signup-inline / suppressed address</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="h4">Get the weekly digest</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-4)">One email a week. No spam, unsubscribe any time.</p><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">This address can’t be subscribed</strong><span class="ui-sm">Previous emails to this address bounced. Contact support to re-enable it.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-32 &mdash; Newsletter double opt-in confirmation</div>
+      <div class="screen-section-anchor">FR-NEWS-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-32 / newsletter-double-optin / success</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Subscription confirmed</strong><span class="ui-sm">You’re on the weekly digest list. First email arrives Friday.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-32 / newsletter-double-optin / link expired</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">This confirmation link has expired</strong><span class="ui-sm">Confirmation links are valid for 48 hours. Subscribe again to get a new one.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Subscribe again</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-32 / newsletter-double-optin / already confirmed</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Already confirmed</strong><span class="ui-sm">This subscription was confirmed on 2 August 2026.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-33 &mdash; Newsletter preference centre (no login)</div>
+      <div class="screen-section-anchor">FR-NEWS-004, 005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-33 / newsletter-preference-centre / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">Email preferences</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Weekly digest</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>New sermon alerts</div><div class="check-row" style="margin-bottom:var(--space-4)"><span class="checkbox"></span>Event announcements</div><button class="btn btn-primary">Save preferences</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-33 / newsletter-preference-centre / saved</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="h3" style="margin-bottom:var(--space-4)">Email preferences</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Preferences saved</strong><span class="ui-sm">Your changes take effect immediately.</span></div></div><div style="margin-top:var(--space-4)"><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Weekly digest</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>New sermon alerts</div><div class="check-row" style="margin-bottom:var(--space-4)"><span class="checkbox"></span>Event announcements</div><button class="btn btn-primary">Save preferences</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-33 / newsletter-preference-centre / invalid token</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">This link is no longer valid</strong><span class="ui-sm">Preference links expire after use. Use the link in your most recent email.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-33 / newsletter-preference-centre / unsubscribed-all</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><div class="pg-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">You’ve unsubscribed from all emails</strong><span class="ui-sm">You won’t receive marketing emails. Transactional emails (like receipts) will still be sent.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Resubscribe</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-34 &mdash; Static page (about, guidelines, privacy, terms, permissions)</div>
+      <div class="screen-section-anchor">FR-SET-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-34 / static-page / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Guidelines</span></nav><div class="pg-body"><div class="h1" style="margin-bottom:var(--space-4)">Community Guidelines</div><p class="body-text" style="margin-bottom:var(--space-4)">GreatGod exists to publish and discuss Christian theology and living. Comments and contributions are expected to disagree charitably where they disagree at all.</p><p class="body-text">Content that mocks, that misrepresents another contributor’s position, or that treats doctrine as a weapon rather than a gift will be removed.</p></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-35 &mdash; Accessibility statement + feedback</div>
+      <div class="screen-section-anchor">FR-ACC-012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-35 / accessibility-statement / idle</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Accessibility</span></nav><div class="pg-body"><div class="h1" style="margin-bottom:var(--space-4)">Accessibility Statement</div><p class="body-text" style="margin-bottom:var(--space-5)">GreatGod targets WCAG 2.2 AA across the reading experience. If something doesn’t work with your assistive technology, tell us — it’s a defect, not a low priority.</p><div class="field" style="margin-bottom:var(--space-4)"><label class="field-label">What went wrong?</label><textarea class="input" rows="3" style="resize:vertical">The "skip to content" link doesn't appear with VoiceOver on the article page.</textarea></div><button class="btn btn-primary">Send feedback</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-35 / accessibility-statement / submitting</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Accessibility</span></nav><div class="pg-body"><div class="h1" style="margin-bottom:var(--space-4)">Accessibility Statement</div><button class="btn btn-primary is-loading">Send feedback</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-35 / accessibility-statement / submitted</div>
+        <div class="frame-surface frame-w-390"><div class="pg-topbar"><span class="pg-logo">GreatGod</span><nav class="pg-icons" aria-hidden="true"><span>&#9013;</span><span>&#9776;</span></nav></div><nav class="breadcrumb pg-breadcrumb"><a class="link" href="#">Home</a><span>/</span><span class="current">Accessibility</span></nav><div class="pg-body"><div class="h1" style="margin-bottom:var(--space-4)">Accessibility Statement</div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Thank you — feedback sent</strong><span class="ui-sm">Our team responds to accessibility reports within 3 business days.</span></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-36 &mdash; Cookie / consent banner</div>
+      <div class="screen-section-anchor">FR-ANL-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-36 / cookie-consent-banner / first visit</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame" style="padding:0"><div class="skeleton-block" style="height:9rem"></div><div class="pg-cookie-banner"><p class="ui-base">We use cookies to remember your reading progress and understand what to publish more of. <a class="link" href="#">Learn more</a></p><div class="pg-chips" style="margin-top:var(--space-3)"><button class="btn btn-secondary btn-sm">Preferences</button><button class="btn btn-primary btn-sm">Accept all</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-36 / cookie-consent-banner / preferences open</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame" style="padding:0"><div class="skeleton-block" style="height:9rem"></div><div class="pg-cookie-banner"><div class="h4" style="margin-bottom:var(--space-3)">Cookie preferences</div><div class="check-row" style="margin-bottom:var(--space-2)"><span class="checkbox is-checked">&#10003;</span>Essential (required)</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Analytics</div><button class="btn btn-primary btn-sm">Save preferences</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-36 / cookie-consent-banner / consent given</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame" style="padding:0"><div class="skeleton-block" style="height:9rem"></div><div style="padding:var(--space-4)"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Preferences saved</strong><span class="ui-sm">You can change these any time in Settings.</span></div></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-36 / cookie-consent-banner / consent refused</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame" style="padding:0"><div class="skeleton-block" style="height:9rem"></div><div style="padding:var(--space-4)"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Only essential cookies are active</strong><span class="ui-sm">Reading progress won’t sync across devices without analytics cookies.</span></div></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-PUB-37 &mdash; Contextual giving invitation (inline)</div>
+      <div class="screen-section-anchor">FR-DON-016</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-37 / contextual-giving-invitation / shown</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame"><div class="card" style="border-color:var(--color-rubric);border-width:var(--border-width-md)"><div class="h4">This reading is free because readers give</div><p class="ui-base text-secondary" style="margin:var(--space-2) 0 var(--space-3)">No content on GreatGod is ever behind a paywall. If this article helped, consider supporting the work.</p><button class="btn btn-secondary btn-sm">Give today</button></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-37 / contextual-giving-invitation / frequency-capped (hidden)</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame ui-sm text-secondary" style="text-align:center;padding:var(--space-6)">Not shown &mdash; this reader saw a giving invitation within the last 7 days.</div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-PUB-37 / contextual-giving-invitation / dismissed</div>
+        <div class="frame-surface frame-w-390"><div class="pg-module-frame ui-sm text-secondary" style="text-align:center;padding:var(--space-6)">Dismissed by the reader for this session.</div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!--
+    Coverage notes for SCR-PUB (37/37 screens built):
+
+    - SCR-PUB-03 (series member) intentionally builds only the THREE states unique to series
+      membership (series nav visible, first-in-series, last-in-series). Its "as above" states
+      are the base states of SCR-PUB-02, already built there — duplicating all 8 would just be
+      the same frame with a nav strip added, which the 3 series-specific frames already show.
+    - SCR-PUB-01, 02, 07 get one 1440px desktop companion frame each (idle/results state), per
+      the brief's "add a 1440px desktop variant for [these] only" — read as one companion frame
+      proving the responsive adaptation, not a full duplicate state set at both widths.
+    - SCR-PUB-09, 16, 19, 29, 30, 31, 36, 37 are built as standalone module frames rather than
+      full-page frames, matching the screen map's own language for them: "overlay," "embedded,"
+      "inline," "global." A full page chrome around a hover popover would misrepresent what the
+      screen actually is.
+    - No PUB screens were omitted.
+  -->
+
+</body>
+</html>

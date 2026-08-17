@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 08 Administration</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 64rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 44rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+
+  .ds-shell { display:flex; min-height: 30rem; }
+  .ds-sidebar { width: 13rem; flex: none; border-right: 1px solid var(--color-border); padding: var(--space-5) var(--space-4); }
+  .ds-logo { font: 700 1rem var(--font-serif); margin-bottom: var(--space-6); display:flex; align-items:center; }
+  .ds-nav { display:flex; flex-direction:column; gap: var(--space-1); }
+  .ds-nav-item { padding: var(--space-3); border-radius: var(--radius-sm); font: 500 var(--text-ui-base) var(--font-sans); color: var(--color-ink-secondary); }
+  .ds-nav-item.is-active { background: var(--color-accent-tint); color: var(--color-accent); font-weight:600; }
+  .ds-main { flex:1; min-width:0; }
+  .ds-topbar { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .ds-body { padding: var(--space-6); }
+
+  .field { max-width: none; }
+  .empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-7) 0; }
+  .empty-icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-ink-tint); display: flex; align-items: center; justify-content: center; color: var(--color-ink-secondary); }
+  .ac-row { display:flex; align-items:center; justify-content:space-between; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); max-width: 28rem; }
+  .ac-profile-strip { display:flex; align-items:center; gap: var(--space-3); }
+  .ed-stat-row { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); max-width: 44rem; }
+  .pg-chips { display:flex; flex-wrap:wrap; gap: var(--space-2); }
+  .pg-chip { font: 500 var(--text-ui-sm) var(--font-sans); padding: var(--space-2) var(--space-3); border-radius: var(--radius-full); border: 1px solid var(--color-border-strong); color: var(--color-ink-secondary); }
+  .pg-chip.is-active { background: var(--color-accent); color: var(--color-accent-fill-text); border-color: var(--color-accent); }
+  .au-wrap-wide { max-width: 32rem; margin: 0 auto; padding: var(--space-9) var(--space-6); text-align: center; }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; margin-bottom: var(--space-3); text-align:left; max-width: 32rem; }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; color: var(--color-ink); }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-success { border-color: var(--color-success); background: var(--color-success-tint); color: var(--color-success); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice-danger { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
+  .notice > span:first-child { flex: none; }
+  .notice span.ui-sm { color: var(--color-ink); }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 8 of 9</div>
+    <h1 class="h1">Administration surface (ADM)</h1>
+    <p class="ui-base">24 screens, every listed state. Frames are 1440px — administration is a desk-job surface, and the requirements don't call for tablet support here.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-01 &mdash; Admin dashboard</div>
+      <div class="screen-section-anchor">FR-CMS-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-01 / admin-dashboard / health indicators green</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ed-stat-row"><div class="card"><div class="caption">Uptime (30d)</div><div class="h2" style="margin-top:var(--space-2);color:var(--color-success)">99.98%</div></div><div class="card"><div class="caption">Failed jobs</div><div class="h2" style="margin-top:var(--space-2);color:var(--color-success)">0</div></div><div class="card"><div class="caption">Error rate</div><div class="h2" style="margin-top:var(--space-2);color:var(--color-success)">0.02%</div></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-01 / admin-dashboard / failed jobs</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">3 background jobs failed</strong><span class="ui-sm">Newsletter send, image resize, and search re-index all failed in the last hour.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-01 / admin-dashboard / integration down</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Payment provider unreachable</strong><span class="ui-sm">Donations cannot be processed until this is restored.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-01 / admin-dashboard / error rate elevated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Error rate elevated</strong><span class="ui-sm">Server error rate is 4.2%, above the 1% threshold, over the last 15 minutes.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-02 &mdash; User management list</div>
+      <div class="screen-section-anchor">FR-RBAC-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-02 / user-management-list / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody><tr><td>Grace Adeyemi</td><td>grace.adeyemi@gmail.com</td><td>Reader</td></tr><tr><td>David Chen</td><td>david.chen@example.com</td><td>Contributor</td></tr><tr><td>Rebecca Hall</td><td>rebecca.hall@greatgod.example</td><td>Editor</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-02 / user-management-list / filtered</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Role: Editor &times;</span></div><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody><tr><td>Rebecca Hall</td><td>rebecca.hall@greatgod.example</td><td>Editor</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-02 / user-management-list / empty</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Role: Super Admin &times;</span><span class="pg-chip is-active">Suspended &times;</span></div><div class="empty-state"><span class="empty-icon" aria-hidden="true">&#9671;</span><div class="h4">No users match these filters</div><p class="ui-base text-secondary">Try removing a filter.</p><button class="btn btn-secondary btn-sm">Clear filters</button></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-03 &mdash; User detail and role assignment</div>
+      <div class="screen-section-anchor">FR-RBAC-004, 005, 008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-03 / user-detail-role-assignment / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-profile-strip"><span class="avatar avatar-lg">RH</span><div><div class="h4">Rebecca Hall</div><div class="caption">rebecca.hall@greatgod.example</div></div></div><div class="field" style="max-width:20rem;margin-top:var(--space-5)"><label class="field-label">Role</label><select class="select"><option>Editor</option></select></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-03 / user-detail-role-assignment / role changed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-profile-strip"><span class="avatar avatar-lg">RH</span><div><div class="h4">Rebecca Hall</div><div class="caption">rebecca.hall@greatgod.example</div></div></div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Role updated to Senior Editor</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-03 / user-detail-role-assignment / last Super Admin block</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Can’t remove this role</strong><span class="ui-sm">This is the only remaining Super Admin. Assign the role to someone else first.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-03 / user-detail-role-assignment / suspension</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-profile-strip"><span class="avatar avatar-lg">RH</span><div><div class="h4">Rebecca Hall</div><div class="caption">rebecca.hall@greatgod.example</div></div></div><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Account suspended</strong><span class="ui-sm">Rebecca Hall can’t log in until this is reversed.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-3)">Reinstate account</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-03 / user-detail-role-assignment / sessions terminated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-profile-strip"><span class="avatar avatar-lg">RH</span><div><div class="h4">Rebecca Hall</div><div class="caption">rebecca.hall@greatgod.example</div></div></div><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">All active sessions ended</strong><span class="ui-sm">2 sessions were signed out as part of this suspension.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-04 &mdash; Content-scoped permission config</div>
+      <div class="screen-section-anchor">FR-RBAC-006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-04 / content-scoped-permission-config / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked">&#10003;</span>Can edit devotionals</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox"></span>Can edit sermons</div><div class="check-row"><span class="checkbox is-checked">&#10003;</span>Can edit articles</div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-04 / content-scoped-permission-config / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Permissions saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-05 &mdash; Temporary role elevation</div>
+      <div class="screen-section-anchor">FR-RBAC-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-05 / temporary-role-elevation / granted</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">David Chen temporarily elevated to Editor</strong><span class="ui-sm">Access will automatically revert on 20 August 2026.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-05 / temporary-role-elevation / expiry set</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:20rem"><label class="field-label">Elevation expires</label><input class="input" value="20 August 2026, 11:59 PM"></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-05 / temporary-role-elevation / expired</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Users</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Temporary elevation expired</strong><span class="ui-sm">David Chen’s access reverted to Contributor on 20 August 2026.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-06 &mdash; Emergency takedown</div>
+      <div class="screen-section-anchor">FR-WF-013, BR-018</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-06 / emergency-takedown / reason mandatory</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal is-destructive"><div class="h4 modal-title">Emergency takedown</div><div class="ui-base modal-body">This immediately removes the item from public view, bypassing the normal unpublish workflow.</div><div class="field" style="max-width:none;margin-bottom:var(--space-4)"><label class="field-label">Reason (required, logged)</label><textarea class="input" rows="3" style="resize:vertical;width:100%"></textarea></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive" disabled>Take down now</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-06 / emergency-takedown / confirmed</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal is-destructive"><div class="h4 modal-title">Take down immediately?</div><div class="ui-base modal-body">This cannot be undone automatically — a Super Admin will need to manually republish.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Confirm takedown</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-06 / emergency-takedown / executed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item is-active">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Content</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Item taken down</strong><span class="ui-sm">"Mercy That Outruns Morning" was removed from public view by Super Admin action, logged to the audit trail.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-07 &mdash; Soft-delete recycle bin</div>
+      <div class="screen-section-anchor">FR-CONT-010, BR-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-07 / soft-delete-recycle-bin / items listed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item is-active">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Content</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Item</th><th>Deleted by</th><th>Days remaining</th></tr></thead><tbody><tr><td>A Table for Two: Episode 3</td><td>Rebecca Hall</td><td>22</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-07 / soft-delete-recycle-bin / days remaining</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item is-active">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Content</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">22 days remaining</strong><span class="ui-sm">This item will be permanently purged on 3 September 2026 unless restored.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-07 / soft-delete-recycle-bin / restore</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item is-active">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Content</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Restored</strong><span class="ui-sm">"A Table for Two: Episode 3" is back in Drafts.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-07 / soft-delete-recycle-bin / purge (Super Admin only)</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal is-destructive"><div class="h4 modal-title">Permanently purge?</div><div class="ui-base modal-body">This cannot be undone. Only Super Admins can purge items from the recycle bin.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Purge permanently</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-07 / soft-delete-recycle-bin / window expired</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item is-active">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Content</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Retention window expired</strong><span class="ui-sm">This item was automatically purged after 30 days and can no longer be restored.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-08 &mdash; Audit log viewer</div>
+      <div class="screen-section-anchor">FR-AUD-004, 006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-08 / audit-log-viewer / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item is-active">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Audit log</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Action</th><th>Actor</th><th>When</th></tr></thead><tbody><tr><td>Published "Mercy That Outruns Morning"</td><td>Rebecca Hall</td><td>3 Aug, 6:00 AM</td></tr><tr><td>Role changed: David Chen &rarr; Editor (temporary)</td><td>Super Admin</td><td>1 Aug, 2:14 PM</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-08 / audit-log-viewer / filtered</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item is-active">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Audit log</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Actor: Rebecca Hall &times;</span></div><table class="table"><thead><tr><th>Action</th><th>Actor</th><th>When</th></tr></thead><tbody><tr><td>Published "Mercy That Outruns Morning"</td><td>Rebecca Hall</td><td>3 Aug, 6:00 AM</td></tr><tr><td>Role changed: David Chen &rarr; Editor (temporary)</td><td>Super Admin</td><td>1 Aug, 2:14 PM</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-08 / audit-log-viewer / empty result</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item is-active">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Audit log</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="empty-state"><span class="empty-icon" aria-hidden="true">&#9671;</span><div class="h4">No matching audit events</div><p class="ui-base text-secondary">Try a wider date range or different actor.</p></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-08 / audit-log-viewer / export</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item is-active">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Audit log</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Export ready</strong><span class="ui-sm">audit-log-2026-08.csv is ready to download.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-08 / audit-log-viewer / immutability notice</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item is-active">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Audit log</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">This log cannot be edited or deleted</strong><span class="ui-sm">Audit records are append-only, including by Super Admins.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-09 &mdash; Site identity settings</div>
+      <div class="screen-section-anchor">FR-SET-001</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-09 / site-identity-settings / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:24rem;margin-bottom:var(--space-4)"><label class="field-label">Site name</label><input class="input" value="GreatGod"></div><div class="field" style="max-width:24rem"><label class="field-label">Logo</label><div class="skeleton-block" style="width:8rem;height:3rem"></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-09 / site-identity-settings / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Site identity saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-09 / site-identity-settings / logo upload failed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Logo upload failed</strong><span class="ui-sm">The file must be an SVG or PNG under 2 MB.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-10 &mdash; Editable page content settings</div>
+      <div class="screen-section-anchor">FR-SET-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-10 / editable-page-content-settings / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:32rem"><label class="field-label">Community Guidelines (page content)</label><textarea class="input" rows="5" style="resize:vertical;width:32rem">GreatGod exists to publish and discuss Christian theology and living...</textarea></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-10 / editable-page-content-settings / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Page content saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-11 &mdash; Workflow settings (SLA, approval steps)</div>
+      <div class="screen-section-anchor">FR-SET-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-11 / workflow-settings / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:16rem;margin-bottom:var(--space-4)"><label class="field-label">Review SLA</label><input class="input" value="3 business days"></div><div class="field" style="max-width:16rem"><label class="field-label">Approval steps required</label><select class="select"><option>1 (Editor)</option><option>2 (Editor + Doctrinal)</option></select></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-11 / workflow-settings / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Workflow settings saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-12 &mdash; Scripture provider settings</div>
+      <div class="screen-section-anchor">FR-SET-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-12 / scripture-provider-settings / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:20rem"><label class="field-label">Primary provider</label><select class="select"><option>API.Bible</option><option>ESV API</option></select></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-12 / scripture-provider-settings / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Scripture provider settings saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-12 / scripture-provider-settings / provider unreachable</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Provider unreachable</strong><span class="ui-sm">API.Bible didn’t respond to the connection test. Scripture previews may be degraded.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-13 &mdash; Donation settings</div>
+      <div class="screen-section-anchor">FR-SET-005</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-13 / donation-settings / presets</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:24rem"><label class="field-label">Preset amounts (&#8358;)</label><input class="input" value="5,000, 10,000, 25,000, 50,000"></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-13 / donation-settings / currencies</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="check-row" style="margin-bottom:var(--space-2)"><span class="checkbox is-checked">&#10003;</span>NGN</div><div class="check-row" style="margin-bottom:var(--space-2)"><span class="checkbox is-checked">&#10003;</span>USD</div><div class="check-row"><span class="checkbox"></span>GBP</div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-13 / donation-settings / frequencies</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="check-row" style="margin-bottom:var(--space-2)"><span class="checkbox is-checked">&#10003;</span>One-time</div><div class="check-row"><span class="checkbox is-checked">&#10003;</span>Monthly</div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-13 / donation-settings / designations</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Fund</th></tr></thead><tbody><tr><td>General Fund</td></tr><tr><td>Bible Translation Fund</td></tr><tr><td>Building Fund</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-13 / donation-settings / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Donation settings saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-14 &mdash; Navigation and homepage layout</div>
+      <div class="screen-section-anchor">FR-SET-006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-14 / navigation-homepage-layout / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">Articles</div><span aria-hidden="true">&#8597;</span></div><div class="ac-row"><div class="ui-md">Devotionals</div><span aria-hidden="true">&#8597;</span></div><div class="ac-row"><div class="ui-md">Sermons</div><span aria-hidden="true">&#8597;</span></div><div class="ac-row"><div class="ui-md">Podcasts</div><span aria-hidden="true">&#8597;</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-14 / navigation-homepage-layout / reordered</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">Devotionals</div><span aria-hidden="true">&#8597;</span></div><div class="ac-row"><div class="ui-md">Articles</div><span aria-hidden="true">&#8597;</span></div><div class="ac-row"><div class="ui-md">Sermons</div><span aria-hidden="true">&#8597;</span></div><div class="ac-row"><div class="ui-md">Podcasts</div><span aria-hidden="true">&#8597;</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-14 / navigation-homepage-layout / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Navigation saved</strong><span class="ui-sm"></span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-14 / navigation-homepage-layout / preview</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Previewing changes</strong><span class="ui-sm">This preview isn’t visible to readers until you save.</span></div></div><div class="skeleton-block" style="height:8rem;margin-top:var(--space-3)"></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-15 &mdash; Integration credentials</div>
+      <div class="screen-section-anchor">FR-SET-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-15 / integration-credentials / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:24rem"><label class="field-label">Payment provider API key</label><input class="input" placeholder="sk_live_..."></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-15 / integration-credentials / entered</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:24rem"><label class="field-label">Payment provider API key</label><input class="input" value="sk_live_4f8a2c9d..."></div><button class="btn btn-primary" style="margin-top:var(--space-3)">Save &amp; test connection</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-15 / integration-credentials / masked after save</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="field" style="max-width:24rem"><label class="field-label">Payment provider API key</label><input class="input is-disabled" value="sk_live_&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;2c9d" disabled></div><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Connected</strong><span class="ui-sm">Last verified 2 minutes ago.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-15 / integration-credentials / test connection failed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Connection test failed</strong><span class="ui-sm">The API key was rejected. Double-check it and try again.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-16 &mdash; Feature flags</div>
+      <div class="screen-section-anchor">FR-SET-008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-16 / feature-flags / list</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">New search UI</div><span class="pg-chip is-active" style="">On</span></div><div class="ac-row"><div class="ui-md">Reading streaks</div><span class="pg-chip is-active" style="background:var(--color-ink-tint);color:var(--color-ink-secondary);border-color:transparent">Off</span></div><div class="ac-row"><div class="ui-md">Mobile money in Ghana</div><span class="pg-chip is-active" style="background:var(--color-ink-tint);color:var(--color-ink-secondary);border-color:transparent">Off</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-16 / feature-flags / toggled</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ac-row"><div class="ui-md">New search UI</div><span class="pg-chip is-active" style="">On</span></div><div class="ac-row"><div class="ui-md">Reading streaks</div><span class="pg-chip is-active" style="">On</span></div><div class="ac-row"><div class="ui-md">Mobile money in Ghana</div><span class="pg-chip is-active" style="background:var(--color-ink-tint);color:var(--color-ink-secondary);border-color:transparent">Off</span></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-16 / feature-flags / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Feature flags saved</strong><span class="ui-sm">Changes take effect immediately for all users.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-17 &mdash; Maintenance mode</div>
+      <div class="screen-section-anchor">FR-SET-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-17 / maintenance-mode / off</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="check-row"><span class="checkbox"></span>Enable maintenance mode</div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-17 / maintenance-mode / on (branded holding page)</div>
+        <div class="frame-surface frame-w-1440"><div class="au-wrap-wide"><div class="h2">We’ll be right back</div><p class="ui-base text-secondary" style="margin-top:var(--space-3)">GreatGod is undergoing scheduled maintenance. We expect to be back within the hour.</p></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-17 / maintenance-mode / admin bypass active</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item is-active">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Settings</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Maintenance mode is on</strong><span class="ui-sm">Only Administrators and Super Admins can currently access the site.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-18 &mdash; Executive dashboard</div>
+      <div class="screen-section-anchor">FR-ANL-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-18 / executive-dashboard / populated against BO targets</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ed-stat-row"><div class="card"><div class="caption">Monthly active readers</div><div class="h2" style="margin-top:var(--space-2)">84,210 of 80,000 target</div></div><div class="card"><div class="caption">Recurring donors</div><div class="h2" style="margin-top:var(--space-2)">1,204 of 1,500 target</div></div><div class="card"><div class="caption">Content published (30d)</div><div class="h2" style="margin-top:var(--space-2)">61</div></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-18 / executive-dashboard / data lag notice</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Data as of 6 hours ago</strong><span class="ui-sm">The analytics pipeline refreshes every 6 hours.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-19 &mdash; Donation reporting and reconciliation</div>
+      <div class="screen-section-anchor">FR-ANL-012, FR-DON-014</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-19 / donation-reporting-reconciliation / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Date</th><th>Amount</th><th>Channel</th></tr></thead><tbody><tr><td>12 Aug 2026</td><td>&#8358;10,000</td><td>Card</td></tr><tr><td>11 Aug 2026</td><td>&#8358;5,000</td><td>Bank transfer</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-19 / donation-reporting-reconciliation / export</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Export ready</strong><span class="ui-sm">donations-2026-08.csv is ready to download.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-19 / donation-reporting-reconciliation / filtered by channel</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="pg-chips" style="margin-bottom:var(--space-4)"><span class="pg-chip is-active">Channel: Bank transfer &times;</span></div><table class="table"><thead><tr><th>Date</th><th>Amount</th><th>Channel</th></tr></thead><tbody><tr><td>11 Aug 2026</td><td>&#8358;5,000</td><td>Bank transfer</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-20 &mdash; Refund initiation</div>
+      <div class="screen-section-anchor">FR-DON-015</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-20 / refund-initiation / reason mandatory</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal"><div class="h4 modal-title">Refund &#8358;10,000?</div><div class="field" style="max-width:none;margin:var(--space-4) 0"><label class="field-label">Reason (required)</label><textarea class="input" rows="3" style="resize:vertical;width:100%"></textarea></div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive" disabled>Issue refund</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-20 / refund-initiation / confirmed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Refund issued</strong><span class="ui-sm">&#8358;10,000 refunded to the original payment method. Allow 5&ndash;10 business days.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-20 / refund-initiation / provider failure</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Refund failed</strong><span class="ui-sm">The payment provider couldn’t process this refund. Try again or contact their support.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-21 &mdash; Suspicious transaction flags</div>
+      <div class="screen-section-anchor">FR-DON-021</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-21 / suspicious-transaction-flags / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Transaction</th><th>Flag reason</th></tr></thead><tbody><tr><td>&#8358;500,000 &middot; card ending 4242</td><td>Unusually large first-time gift</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-21 / suspicious-transaction-flags / cleared</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Flag cleared</strong><span class="ui-sm">Reviewed and confirmed legitimate by Super Admin.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-21 / suspicious-transaction-flags / escalated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item is-active">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Giving</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Escalated to payment provider</strong><span class="ui-sm">Under review for possible card testing fraud.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-22 &mdash; Notification delivery log</div>
+      <div class="screen-section-anchor">FR-NOTIF-009, 010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-22 / notification-delivery-log / sends</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item is-active">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Notifications</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Type</th><th>Recipient</th><th>Sent</th></tr></thead><tbody><tr><td>Weekly digest</td><td>grace.adeyemi@gmail.com</td><td>Delivered</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-22 / notification-delivery-log / bounces</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item is-active">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Notifications</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Type</th><th>Recipient</th><th>Result</th></tr></thead><tbody><tr><td>Weekly digest</td><td>old.address@example.com</td><td><span class="badge badge-danger">Hard bounce</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-22 / notification-delivery-log / complaints</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item is-active">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Notifications</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Type</th><th>Recipient</th><th>Result</th></tr></thead><tbody><tr><td>Weekly digest</td><td>reader42@example.com</td><td><span class="badge badge-warning">Marked as spam</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-22 / notification-delivery-log / suppression list</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item is-active">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Notifications</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Address</th><th>Reason</th></tr></thead><tbody><tr><td>old.address@example.com</td><td>Hard bounce &mdash; suppressed</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-23 &mdash; Storage and unused asset report</div>
+      <div class="screen-section-anchor">FR-MED-012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-23 / storage-unused-asset-report / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item is-active">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item ">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Content</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ed-stat-row"><div class="card"><div class="caption">Total storage</div><div class="h2" style="margin-top:var(--space-2)">4.2 GB</div></div><div class="card"><div class="caption">Unused assets</div><div class="h2" style="margin-top:var(--space-2)">312 MB</div></div></div><button class="btn btn-secondary" style="margin-top:var(--space-4)">Review unused assets</button></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-ADM-24 &mdash; Localisation and translation management</div>
+      <div class="screen-section-anchor">FR-LOC-005, 009, 010</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-24 / localisation-translation-management / source</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item is-active">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Localisation</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="ui-md" style="margin-bottom:var(--space-2)">Source (English)</div><p class="ui-base">"His mercies are new every morning."</p></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-24 / localisation-translation-management / translations</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item is-active">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Localisation</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><table class="table"><thead><tr><th>Language</th><th>Coverage</th></tr></thead><tbody><tr><td>French</td><td>94%</td></tr><tr><td>Yoruba</td><td>61%</td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-24 / localisation-translation-management / awaiting human review</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item is-active">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Localisation</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Awaiting human review</strong><span class="ui-sm">This machine-translated draft (French) hasn’t been reviewed by a fluent speaker yet.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-24 / localisation-translation-management / machine-only blocked</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item is-active">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Localisation</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Can’t publish machine-only translation</strong><span class="ui-sm">Yoruba translations require human review before publishing, per FR-LOC-009.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-ADM-24 / localisation-translation-management / fallback notice</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Admin</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Users</span><span class="ds-nav-item ">Content</span><span class="ds-nav-item ">Audit log</span><span class="ds-nav-item ">Settings</span><span class="ds-nav-item ">Giving</span><span class="ds-nav-item ">Notifications</span><span class="ds-nav-item is-active">Localisation</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Localisation</span><span class="avatar avatar-sm">SA</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Showing English fallback</strong><span class="ui-sm">This page has no Yoruba translation yet — readers see the English original.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Coverage notes for SCR-ADM (24/24 screens built, 80 frames). No ADM screens were omitted. -->
+
+</body>
+</html>

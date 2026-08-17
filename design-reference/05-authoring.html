@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod &mdash; 05 Authoring</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { background: #DEDCD6; }
+  [data-theme="dark"] body { background: #0B0D0F; }
+  .canvas-head { max-width: 64rem; margin: 0 auto; padding: var(--space-8) var(--space-6) 0; }
+  .canvas-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .canvas-head p { color: var(--color-ink-secondary); max-width: 44rem; margin-top: var(--space-3); }
+  .canvas-head nav { margin-top: var(--space-4); }
+
+  .ds-shell { display:flex; min-height: 40rem; }
+  .ds-sidebar { width: 14rem; flex: none; border-right: 1px solid var(--color-border); padding: var(--space-5) var(--space-4); }
+  .ds-logo { font: 700 1rem var(--font-serif); margin-bottom: var(--space-6); display:flex; align-items:center; }
+  .ds-nav { display:flex; flex-direction:column; gap: var(--space-1); }
+  .ds-nav-item { padding: var(--space-3) var(--space-3); border-radius: var(--radius-sm); font: 500 var(--text-ui-base) var(--font-sans); color: var(--color-ink-secondary); }
+  .ds-nav-item.is-active { background: var(--color-accent-tint); color: var(--color-accent); font-weight:600; }
+  .ds-main { flex:1; min-width:0; }
+  .ds-topbar { display:flex; align-items:center; justify-content:space-between; padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .ds-body { padding: var(--space-6); }
+
+  .ed-shell { min-height: 34rem; }
+  .ed-topbar { display:flex; align-items:center; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--color-border); }
+  .ed-actions { margin-left: auto; display:flex; gap: var(--space-2); }
+  .ed-body { padding: var(--space-6); max-width: 44rem; }
+  .ed-titlebar { margin-bottom: var(--space-4); }
+  .ed-title-input { font: 700 1.75rem var(--font-serif); border: none; width: 100%; background: transparent; }
+  .ed-savebar { font: 400 var(--text-ui-sm) var(--font-sans); color: var(--color-ink-secondary); margin-bottom: var(--space-3); }
+  .ed-savebar.is-saved { color: var(--color-success); }
+  .ed-caret { display:inline-block; width:2px; height:1.1em; background: var(--color-ink); vertical-align:middle; }
+  .ed-conflict { display:grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); margin-top: var(--space-4); }
+  .ed-scripture-tool { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-5); margin-top: var(--space-4); background: var(--color-surface); }
+  .ed-preview-card { background: var(--color-accent-tint); border-radius: var(--radius-md); padding: var(--space-4); margin-top: var(--space-3); max-width: 24rem; }
+  .ed-inline-prompt { border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); margin-top: var(--space-4); max-width: 28rem; }
+  .ed-media-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin-top: var(--space-4); }
+  .ed-upload-row { display:flex; align-items:center; gap: var(--space-3); margin-top: var(--space-4); }
+  .ed-preview-frame { background: var(--color-paper); padding: var(--space-6); margin-top: var(--space-4); }
+  .ed-comment-rail { margin-top: var(--space-5); display:flex; flex-direction:column; gap: var(--space-3); max-width: 22rem; }
+  .ed-comment { display:flex; gap: var(--space-3); background: var(--color-warning-tint); border-radius: var(--radius-md); padding: var(--space-4); }
+  .ed-comment.is-resolved { background: var(--color-ink-tint); opacity: .7; }
+  .ed-coachmark { background: var(--color-accent); color: var(--color-accent-fill-text); border-radius: var(--radius-md); padding: var(--space-4); margin-bottom: var(--space-4); max-width: 26rem; font: 500 var(--text-ui-base) var(--font-sans); }
+  .ed-stat-row { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-5); max-width: 40rem; }
+
+  .au-wrap-wide { max-width: 32rem; margin: 0 auto; padding: var(--space-9) var(--space-6); text-align: center; }
+  .field { max-width: none; }
+  .empty-state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); padding: var(--space-7) 0; }
+  .empty-icon { width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--color-ink-tint); display: flex; align-items: center; justify-content: center; color: var(--color-ink-secondary); }
+  .pg-section-label { font: 600 var(--text-ui-sm) var(--font-sans); text-transform: uppercase; letter-spacing: .04em; color: var(--color-ink-secondary); margin-bottom: var(--space-4); }
+
+  .notice { display:flex; gap: var(--space-3); padding: var(--space-4); border-radius: var(--radius-md); border: var(--border-width-sm) solid; margin-bottom: var(--space-3); text-align:left; }
+  .notice-title { display:block; font: 600 var(--text-ui-base) var(--font-sans); margin-bottom: 2px; color: var(--color-ink); }
+  .notice-info { border-color: var(--color-accent); background: var(--color-accent-tint); color: var(--color-accent); }
+  .notice-success { border-color: var(--color-success); background: var(--color-success-tint); color: var(--color-success); }
+  .notice-warning { border-color: var(--color-warning); background: var(--color-warning-tint); color: var(--color-warning); }
+  .notice-danger { border-color: var(--color-danger); background: var(--color-danger-tint); color: var(--color-danger); }
+  .notice > span:first-child { flex: none; }
+  .notice span.ui-sm { color: var(--color-ink); }
+</style>
+</head>
+<body>
+
+  <header class="canvas-head">
+    <div class="ui-sm kicker">GreatGod &middot; Phase 2, Canvas 5 of 9 &middot; Prototype spine, Journey B (part 1)</div>
+    <h1 class="h1">Authoring surface (WRT)</h1>
+    <p class="ui-base">20 screens, every listed state. All frames are 1440px — authoring and editing is a desk job (Persona: David Chen, Contributor). No tablet variant here: the brief’s tablet requirement is for the editorial review and approval screens, built in 06-editorial.html.</p>
+    <nav class="ui-base"><a class="link" href="index.html">&larr; Project home</a></nav>
+  </header>
+
+  <div class="canvas">
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-01 &mdash; Contributor dashboard</div>
+      <div class="screen-section-anchor">FR-CMS-002</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-01 / contributor-dashboard / drafts</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="pg-section-label">Drafts (3)</div><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead><tbody><tr><td>On Preaching to Yourself Before You Preach to Others</td><td>Article</td><td>2 hours ago</td><td><span class="pill pill-draft">Draft</span></td></tr><tr><td>Marriage as a Long Obedience</td><td>Article</td><td>Yesterday</td><td><span class="pill pill-draft">Draft</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-01 / contributor-dashboard / in review</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="pg-section-label">In review (1)</div><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead><tbody><tr><td>Reading Job Without Rushing to Answers</td><td>Article</td><td>3 days ago</td><td><span class="pill pill-review">In review</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-01 / contributor-dashboard / changes requested</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="pg-section-label">Changes requested (1)</div><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead><tbody><tr><td>What Nicodemus Did Not Understand Yet</td><td>Article</td><td>1 day ago</td><td><span class="pill pill-changes">Changes requested</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-01 / contributor-dashboard / scheduled</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="pg-section-label">Scheduled (1)</div><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead><tbody><tr><td>On Preaching to Yourself Before You Preach to Others</td><td>Article</td><td>Publishes 18 Aug</td><td><span class="pill pill-scheduled">Scheduled</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-01 / contributor-dashboard / published</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="pg-section-label">Published (12)</div><table class="table"><thead><tr><th>Title</th><th>Type</th><th>Updated</th><th>Status</th></tr></thead><tbody><tr><td>Reading Job Without Rushing to Answers</td><td>Article</td><td>3 Aug 2026</td><td><span class="pill pill-published">Published</span></td></tr><tr><td>On Preaching to Yourself Before You Preach to Others</td><td>Article</td><td>18 Jul 2026</td><td><span class="pill pill-published">Published</span></td></tr></tbody></table></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-01 / contributor-dashboard / empty state</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">Nothing here yet</div>
+      <p class="ui-base text-secondary">Start your first draft to see it appear on this dashboard.</p>
+      <button class="btn btn-primary btn-sm">New draft</button>
+    </div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-02 &mdash; Content editor</div>
+      <div class="screen-section-anchor">FR-EDIT-002 to 004, 011</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / typing</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p><span class="ed-caret"></span></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / autosaving</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-savebar">Saving&hellip;</div><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-savebar is-saved">Saved 2 seconds ago</div><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / save failed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Couldn’t save</strong><span class="ui-sm">Your last changes aren’t saved yet. We’ll keep retrying.</span></div></div><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / offline buffer</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">You’re offline</strong><span class="ui-sm">Changes are being saved locally and will sync once you’re back online.</span></div></div><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / recovered draft</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">We recovered your unsaved draft</strong><span class="ui-sm">This is from a session that closed unexpectedly, 8 minutes ago.</span></div></div><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / locked by another user</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Rebecca Hall is currently editing this</strong><span class="ui-sm">You can view it, but changes are locked until she finishes.</span></div></div><div style="opacity:.6;pointer-events:none"><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / conflict resolution</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Conflicting changes detected</strong><span class="ui-sm">This draft was edited elsewhere since you opened it. Choose which version to keep.</span></div></div><div class="ed-conflict"><div><div class="ui-md" style="margin-bottom:var(--space-2)">Your version</div><div class="card"><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not an accident of the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div></div><div><div class="ui-md" style="margin-bottom:var(--space-2)">Server version</div><div class="card"><div class="ed-titlebar"><input class="ed-title-input" value="On Preaching to Yourself Before You Preach to Others"></div>
+    <p class="body-text" style="margin-bottom:var(--space-4)">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation. That is not incidental to the craft. It may be the craft's whole point.</p>
+    <p class="body-text">David wrote psalms that are, structurally, arguments with himself. <span class="scripture-ref">Psalm 42:11</span> is a command issued to David, by David.</p></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-02 / content-editor / unsaved-changes warning</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal"><div class="h4 modal-title">Leave without saving?</div><div class="ui-base modal-body">You have unsaved changes to this draft. They’ll be lost if you leave now.</div><div class="modal-actions"><button class="btn btn-tertiary">Leave anyway</button><button class="btn btn-primary">Keep editing</button></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-03 &mdash; Editor: Scripture insertion tool</div>
+      <div class="screen-section-anchor">FR-EDIT-005, FR-SCR-002, 010, 012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-03 / scripture-insertion-tool / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text" style="margin-bottom:var(--space-4)">David wrote psalms that are, structurally, arguments with himself.</p><div class="ed-scripture-tool"><div class="field" style="max-width:24rem"><label class="field-label">Insert Scripture reference</label><input class="input" placeholder="e.g. Psalm 42:11"></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-03 / scripture-insertion-tool / validating</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text" style="margin-bottom:var(--space-4)">David wrote psalms that are, structurally, arguments with himself.</p><div class="ed-scripture-tool"><div class="field" style="max-width:24rem"><label class="field-label">Insert Scripture reference</label><input class="input is-focus" value="Psalm 42:11"></div><p class="ui-sm text-secondary" style="margin-top:var(--space-2)">Checking reference&hellip;</p></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-03 / scripture-insertion-tool / valid reference</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text" style="margin-bottom:var(--space-4)">David wrote psalms that are, structurally, arguments with himself.</p><div class="ed-scripture-tool"><div class="field" style="max-width:24rem"><label class="field-label">Insert Scripture reference</label><input class="input is-valid" value="Psalm 42:11"></div><div class="ed-preview-card"><span class="scripture-ref">Psalm 42:11</span><p class="ui-base" style="margin-top:var(--space-2)">"Why are you cast down, O my soul, and why are you in turmoil within me?"</p></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-03 / scripture-insertion-tool / invalid reference</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text" style="margin-bottom:var(--space-4)">David wrote psalms that are, structurally, arguments with himself.</p><div class="ed-scripture-tool"><div class="field" style="max-width:24rem"><label class="field-label">Insert Scripture reference</label><input class="input is-invalid" value="Psalm 200:11"></div><div class="field-error"><span>&#9888;</span><span>Psalm 200 doesn’t exist — the book of Psalms has 150 chapters.</span></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-03 / scripture-insertion-tool / multi-chapter range</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text" style="margin-bottom:var(--space-4)">David wrote psalms that are, structurally, arguments with himself.</p><div class="ed-scripture-tool"><div class="field" style="max-width:24rem"><label class="field-label">Insert Scripture reference</label><input class="input is-valid" value="Isaiah 52:13&ndash;53:12"></div><div class="ed-preview-card"><span class="scripture-ref">Isaiah 52:13&ndash;53:12</span><p class="ui-base" style="margin-top:var(--space-2)">The Fourth Servant Song &mdash; 15 verses will be inserted as a block quote.</p></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-03 / scripture-insertion-tool / apocrypha disabled</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text" style="margin-bottom:var(--space-4)">David wrote psalms that are, structurally, arguments with himself.</p><div class="ed-scripture-tool"><div class="field" style="max-width:24rem"><label class="field-label">Insert Scripture reference</label><input class="input is-invalid" value="Sirach 1:1"></div><div class="field-error"><span>&#9888;</span><span>Apocryphal books are disabled for this publication’s canon settings.</span></div></div></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-04 &mdash; Editor: unlinked Scripture detection prompt</div>
+      <div class="screen-section-anchor">FR-SCR-009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-04 / unlinked-scripture-detection / detected</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">He restores my soul; he leads me in paths of righteousness, as it says in Psalm 23:3, though the psalmist means something more specific by "paths" than we usually assume.</p><div class="ed-inline-prompt"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Unlinked Scripture reference detected</strong><span class="ui-sm">"Psalm 23:3" isn’t linked to the Scripture index. Link it so readers can preview the passage?</span></div></div><button class="btn btn-primary btn-sm">Link it</button> <button class="btn btn-tertiary btn-sm">Ignore</button></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-04 / unlinked-scripture-detection / confirmed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">He restores my soul; he leads me in paths of righteousness, as it says in <span class="scripture-ref">Psalm 23:3</span>, though the psalmist means something more specific by "paths" than we usually assume.</p><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Reference linked</strong><span class="ui-sm"></span></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-04 / unlinked-scripture-detection / dismissed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">He restores my soul; he leads me in paths of righteousness, as it says in Psalm 23:3, though the psalmist means something more specific by "paths" than we usually assume.</p><p class="ui-sm text-secondary" style="margin-top:var(--space-2)">Suggestion dismissed for this reference.</p></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-05 &mdash; Editor: media picker</div>
+      <div class="screen-section-anchor">FR-EDIT-006, FR-MED-003, 009</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / library loading</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="ed-media-grid"><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div><div class="skeleton-block" style="aspect-ratio:1"></div></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / empty</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No media uploaded yet</div>
+      <p class="ui-base text-secondary">Upload an image to use in your article.</p>
+      <button class="btn btn-primary btn-sm">Upload image</button>
+    </div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / uploading</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="ed-upload-row"><div class="skeleton-block" style="width:3rem;height:3rem"></div><div style="flex:1"><div class="ui-sm">sanctuary-interior.jpg</div><div class="track" style="margin-top:6px;height:4px;background:var(--color-border);border-radius:99px"><div style="width:64%;height:100%;background:var(--color-accent);border-radius:99px"></div></div></div></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / upload rejected (type/size)</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Upload rejected</strong><span class="ui-sm">"sermon-recording.mov" exceeds the 10 MB image limit. Upload a JPG, PNG, or WebP under 10 MB.</span></div></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / malware flagged</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">File blocked</strong><span class="ui-sm">"free-clipart.zip" was flagged by our malware scanner and was not uploaded.</span></div></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / alt text required</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="field" style="max-width:none;margin-top:var(--space-4)"><label class="field-label">Alt text (required)</label><input class="input" placeholder="Describe this image for screen readers"></div><button class="btn btn-primary" style="margin-top:var(--space-3)" disabled>Insert image</button></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-05 / media-picker / alt text missing block</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="modal-scrim" style="position:static;background:transparent;padding:0"><div class="modal" style="max-width:44rem;box-shadow:none;border:1px solid var(--color-border)"><div class="h4 modal-title">Media library</div><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Alt text required</strong><span class="ui-sm">This image can’t be inserted without alt text — it’s how screen reader users experience it.</span></div></div><div class="field" style="max-width:none;margin-top:var(--space-2)"><input class="input is-invalid" placeholder="Describe this image"></div></div></div></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-06 &mdash; Editor: live preview</div>
+      <div class="screen-section-anchor">FR-EDIT-007</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-06 / live-preview / desktop preview</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-preview-frame frame-w-1440" style="transform:scale(.55);transform-origin:top left;border:1px solid var(--color-border);width:1440px"><div class="h3" style="margin-bottom:var(--space-3)">On Preaching to Yourself Before You Preach to Others</div><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation.</p></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-06 / live-preview / mobile preview</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-preview-frame frame-w-390" style="border:1px solid var(--color-border)"><div class="h3" style="margin-bottom:var(--space-3)">On Preaching to Yourself Before You Preach to Others</div><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation.</p></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-06 / live-preview / preview out of sync</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Preview is out of date</strong><span class="ui-sm">You have unsaved changes. Save to update the preview.</span></div></div><div class="ed-preview-frame frame-w-390" style="border:1px solid var(--color-border);opacity:.6"><div class="h3" style="margin-bottom:var(--space-3)">On Preaching to Yourself Before You Preach to Others</div><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation.</p></div></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-07 &mdash; Editor: paste sanitisation notice</div>
+      <div class="screen-section-anchor">FR-EDIT-008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-07 / paste-sanitisation-notice / shown after paste</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Formatting was cleaned up</strong><span class="ui-sm">We removed font and color styling pasted from Word to keep the article consistent with the design system.</span></div></div><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-07 / paste-sanitisation-notice / dismissed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience.</p></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-08 &mdash; Editor: version history</div>
+      <div class="screen-section-anchor">FR-EDIT-010, FR-CONT-008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-08 / version-history / list</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ac-row"><div><div class="ui-md">Version 4 <span class="badge badge-accent">Current</span></div><div class="caption" style="margin-top:2px">David Chen &middot; 2 hours ago</div></div></div><div class="ac-row"><div><div class="ui-md">Version 3</div><div class="caption" style="margin-top:2px">David Chen &middot; Yesterday</div></div><button class="btn btn-tertiary btn-sm">Restore</button></div><div class="ac-row"><div><div class="ui-md">Version 2</div><div class="caption" style="margin-top:2px">Rebecca Hall (edit suggestion) &middot; 3 days ago</div></div><button class="btn btn-tertiary btn-sm">Restore</button></div><div class="ac-row"><div><div class="ui-md">Version 1</div><div class="caption" style="margin-top:2px">David Chen &middot; 5 days ago</div></div><button class="btn btn-tertiary btn-sm">Restore</button></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-08 / version-history / empty</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">No version history yet</div>
+      <p class="ui-base text-secondary">History builds up as you save changes to this draft.</p>
+      
+    </div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-08 / version-history / side-by-side compare</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-conflict"><div><div class="ui-md" style="margin-bottom:var(--space-2)">Version 3</div><div class="card">That is not an accident of the craft.</div></div><div><div class="ui-md" style="margin-bottom:var(--space-2)">Version 4 (current)</div><div class="card">That is not incidental to the craft. It may be the craft's whole point.</div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-08 / version-history / restore confirmation</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal"><div class="h4 modal-title">Restore Version 2?</div><div class="ui-base modal-body">This replaces your current draft with Version 2 from 3 days ago. Your current version will be saved in history.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Restore this version</button></div></div></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-09 &mdash; Editor: inline reviewer comments</div>
+      <div class="screen-section-anchor">FR-EDIT-012</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-09 / inline-reviewer-comments / none</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-review">Review</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-09 / inline-reviewer-comments / open comments</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-review">Review</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation.</p><div class="ed-comment-rail"><div class="ed-comment "><span class="avatar avatar-sm">RH</span><div><div class="ui-sm">Rebecca Hall</div><p class="ui-base" style="margin-top:2px">Can you cite a specific psalm here rather than speaking generally?</p><button class="btn btn-tertiary btn-sm" style="margin-top:6px">Resolve</button></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-09 / inline-reviewer-comments / resolved</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-review">Review</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience before it ever reached the congregation, as in Psalm 42.</p><div class="ed-comment-rail"><div class="ed-comment is-resolved"><span class="avatar avatar-sm">RH</span><div><div class="ui-sm">Rebecca Hall</div><p class="ui-base" style="margin-top:2px">Can you cite a specific psalm here rather than speaking generally?</p><span class="badge badge-success" style="margin-top:6px">Resolved</span></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-09 / inline-reviewer-comments / resolving</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-review">Review</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-comment-rail"><div class="ed-comment"><span class="avatar avatar-sm">RH</span><div><div class="ui-sm">Rebecca Hall</div><p class="ui-base" style="margin-top:2px">Can you cite a specific psalm here?</p><button class="btn btn-tertiary btn-sm is-loading" style="margin-top:6px">Resolve</button></div></div></div></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-10 &mdash; Pre-submission checklist</div>
+      <div class="screen-section-anchor">FR-EDIT-013, FR-TAX-011</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-10 / pre-submission-checklist / all passed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="h4" style="margin-bottom:var(--space-4)">Ready to submit</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Title and dek written</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>At least one Scripture reference linked</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Alt text on all images</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Category assigned</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Reviewed for length (8&ndash;12 min read)</div><button class="btn btn-primary" style="margin-top:var(--space-4)">Submit for review</button></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-10 / pre-submission-checklist / mandatory failures (blocked)</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="h4" style="margin-bottom:var(--space-4)">2 things to fix before submitting</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Title and dek written</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox " style="border-color:var(--color-danger)"></span>At least one Scripture reference linked <span class="badge badge-danger" style="margin-left:6px">Required</span></div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox " style="border-color:var(--color-danger)"></span>Alt text on all images <span class="badge badge-danger" style="margin-left:6px">Required</span></div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Category assigned</div><button class="btn btn-primary" style="margin-top:var(--space-4)" disabled>Submit for review</button></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-10 / pre-submission-checklist / advisory warnings</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="h4" style="margin-bottom:var(--space-4)">Ready to submit &mdash; 2 suggestions</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Title and dek written</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>At least one Scripture reference linked</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Alt text on all images</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox " style="border-color:var(--color-danger)"></span>Category assigned</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox " style="border-color:var(--color-danger)"></span>Reviewed for length (8&ndash;12 min read)</div><button class="btn btn-primary" style="margin-top:var(--space-4)">Submit anyway</button></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-10 / pre-submission-checklist / submitting</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="h4" style="margin-bottom:var(--space-4)">Ready to submit</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Title and dek written</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>At least one Scripture reference linked</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Alt text on all images</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Category assigned</div><div class="check-row" style="margin-bottom:var(--space-3)"><span class="checkbox is-checked" style="border-color:">&#10003;</span>Reviewed for length (8&ndash;12 min read)</div><button class="btn btn-primary is-loading" style="margin-top:var(--space-4)">Submit for review</button></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-11 &mdash; Submit for review confirmation</div>
+      <div class="screen-section-anchor">FR-WF-003</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-11 / submit-for-review-confirmation / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal"><div class="h4 modal-title">Submit for review?</div><div class="ui-base modal-body">"On Preaching to Yourself Before You Preach to Others" will be sent to the editorial queue. You can withdraw it any time before a decision is made.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Submit</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-11 / submit-for-review-confirmation / submitted</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-review">Review</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Submitted for review</strong><span class="ui-sm">You’ll be notified when an editor makes a decision, usually within 3 business days.</span></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-11 / submit-for-review-confirmation / submission rejected by validation</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Couldn’t submit</strong><span class="ui-sm">This draft failed validation after you confirmed. Return to the checklist to see what changed.</span></div></div></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-12 &mdash; Changes requested view</div>
+      <div class="screen-section-anchor">FR-WF-005, BR-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-12 / changes-requested-view / reason displayed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-changes">Changes</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="card" style="border-color:var(--color-danger);border-width:var(--border-width-md);margin-bottom:var(--space-5)"><div class="ui-md" style="color:var(--color-danger)">Changes requested by Rebecca Hall</div><p class="ui-base" style="margin-top:var(--space-3)">Strong piece. Before this can be published: the Psalm 42 citation needs a translation noted, and paragraph 3 makes a claim about David's authorship that needs a source or softer phrasing.</p></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-12 / changes-requested-view / comments listed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-changes">Changes</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="card" style="border-color:var(--color-danger);border-width:var(--border-width-md);margin-bottom:var(--space-5)"><div class="ui-md" style="color:var(--color-danger)">Changes requested by Rebecca Hall</div><p class="ui-base" style="margin-top:var(--space-3)">Strong piece. Before this can be published: the Psalm 42 citation needs a translation noted, and paragraph 3 makes a claim about David's authorship that needs a source or softer phrasing.</p></div><div class="pg-section-label">Inline comments (2)</div><div class="ed-comment-rail"><div class="ed-comment"><span class="avatar avatar-sm">RH</span><div><div class="ui-sm">Rebecca Hall &middot; on "Psalm 42:11"</div><p class="ui-base" style="margin-top:2px">Which translation is this from?</p></div></div><div class="ed-comment"><span class="avatar avatar-sm">RH</span><div><div class="ui-sm">Rebecca Hall &middot; on paragraph 3</div><p class="ui-base" style="margin-top:2px">Can you source the Davidic authorship claim?</p></div></div></div></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-12 / changes-requested-view / resubmit action</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-changes">Changes</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="card" style="border-color:var(--color-danger);border-width:var(--border-width-md);margin-bottom:var(--space-5)"><div class="ui-md" style="color:var(--color-danger)">Changes requested by Rebecca Hall</div><p class="ui-base" style="margin-top:var(--space-3)">Strong piece. Before this can be published: the Psalm 42 citation needs a translation noted, and paragraph 3 makes a claim about David's authorship that needs a source or softer phrasing.</p></div><button class="btn btn-primary" style="margin-top:var(--space-4)">Make changes and resubmit</button></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-12 / changes-requested-view / resubmitting</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-changes">Changes</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="card" style="border-color:var(--color-danger);border-width:var(--border-width-md);margin-bottom:var(--space-5)"><div class="ui-md" style="color:var(--color-danger)">Changes requested by Rebecca Hall</div><p class="ui-base" style="margin-top:var(--space-3)">Strong piece. Before this can be published: the Psalm 42 citation needs a translation noted, and paragraph 3 makes a claim about David's authorship that needs a source or softer phrasing.</p></div><button class="btn btn-primary is-loading" style="margin-top:var(--space-4)">Resubmitting&hellip;</button></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-13 &mdash; Withdraw submission</div>
+      <div class="screen-section-anchor">State machine: In Review to Draft</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-13 / withdraw-submission / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-review">Review</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><button class="btn btn-destructive">Withdraw submission</button></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-13 / withdraw-submission / confirmed</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal is-destructive"><div class="h4 modal-title">Withdraw this submission?</div><div class="ui-base modal-body">It will be removed from the editorial review queue and returned to your drafts.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-destructive">Withdraw</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-13 / withdraw-submission / withdrawn to draft</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Withdrawn to drafts</strong><span class="ui-sm">This is no longer in the review queue. Resubmit whenever it’s ready.</span></div></div></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-14 &mdash; Author profile edit (own)</div>
+      <div class="screen-section-anchor">FR-AUTHOR-008</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-14 / author-profile-edit-own / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item is-active">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">My profile</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Display name</label><input class="input" value="David Chen"></div><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical;width:100%">Writes on discipleship and the ordinary Christian life.</textarea></div><button class="btn btn-primary">Save</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-14 / author-profile-edit-own / saved</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item is-active">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">My profile</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Profile updated</strong><span class="ui-sm"></span></div></div><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Display name</label><input class="input" value="David Chen"></div><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical;width:100%">Writes on discipleship and the ordinary Christian life.</textarea></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-14 / author-profile-edit-own / bio change pending editorial approval</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item is-active">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">My profile</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Bio update pending approval</strong><span class="ui-sm">Your new bio will appear publicly once an editor approves it.</span></div></div><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Display name</label><input class="input" value="David Chen"></div><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Bio</label><textarea class="input" rows="3" style="resize:vertical;width:100%">Writes on discipleship and the ordinary Christian life.</textarea></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-15 &mdash; Contributor invitation acceptance</div>
+      <div class="screen-section-anchor">FR-ONB-003, 006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-15 / contributor-invitation-acceptance / invited</div>
+        <div class="frame-surface frame-w-1440"><div class="au-wrap-wide"><div class="h2">You’ve been invited to write for GreatGod</div><p class="ui-base text-secondary" style="margin:var(--space-3) 0 var(--space-6)">Rebecca Hall (Editor) invited ruth.okafor@example.com to join as a Contributor.</p><button class="btn btn-primary">Accept invitation</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-15 / contributor-invitation-acceptance / expired invite</div>
+        <div class="frame-surface frame-w-1440"><div class="au-wrap-wide"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">This invitation has expired</strong><span class="ui-sm">Invitations are valid for 14 days. Ask Rebecca Hall to send a new one.</span></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-15 / contributor-invitation-acceptance / profile completion</div>
+        <div class="frame-surface frame-w-1440"><div class="au-wrap-wide" style="text-align:left"><div class="h3" style="margin-bottom:var(--space-4)">Complete your profile</div><div class="field" style="max-width:28rem;margin-bottom:var(--space-4)"><label class="field-label">Display name</label><input class="input" placeholder="Ruth Okafor"></div><div class="field" style="max-width:28rem;margin-bottom:var(--space-5)"><label class="field-label">Short bio</label><textarea class="input" rows="3" style="resize:vertical;width:28rem"></textarea></div><button class="btn btn-primary">Continue</button></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-15 / contributor-invitation-acceptance / guidelines acknowledgement required</div>
+        <div class="frame-surface frame-w-1440"><div class="au-wrap-wide" style="text-align:left"><div class="h3" style="margin-bottom:var(--space-4)">Editorial guidelines</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-4)">Please read the community and editorial guidelines before your first submission.</p><div class="check-row" style="margin-bottom:var(--space-5)"><span class="checkbox"></span>I’ve read and agree to the editorial guidelines</div><button class="btn btn-primary" disabled>Finish setup</button></div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-16 &mdash; Guidelines acknowledgement gate</div>
+      <div class="screen-section-anchor">FR-ONB-006</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-16 / guidelines-acknowledgement-gate / unacknowledged (blocks first submission)</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Acknowledge the editorial guidelines to submit</strong><span class="ui-sm">This is a one-time step before your first submission.</span></div></div><div class="check-row" style="margin:var(--space-3) 0 var(--space-4)"><span class="checkbox"></span>I’ve read and agree to the editorial guidelines</div><button class="btn btn-primary" disabled>Submit for review</button></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-16 / guidelines-acknowledgement-gate / acknowledged</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Guidelines acknowledged</strong><span class="ui-sm"></span></div></div><button class="btn btn-primary">Submit for review</button></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-17 &mdash; Editor first-use contextual guidance</div>
+      <div class="screen-section-anchor">FR-ONB-004</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-17 / editor-first-use-guidance / shown</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><div class="ed-coachmark">Tip: type "/" to insert a Scripture reference, image, or pull quote without leaving the keyboard.</div><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience.</p></div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-17 / editor-first-use-guidance / dismissed</div>
+        <div class="frame-surface frame-w-1440"><div class="ed-shell">
+    <div class="ed-topbar">
+      <span class="ui-md">David Chen &middot; Editor</span>
+      <span class="pill pill-draft">Draft</span>
+      <div class="ed-actions"><button class="btn btn-tertiary btn-sm">Preview</button><button class="btn btn-secondary btn-sm">Save draft</button><button class="btn btn-primary btn-sm">Submit for review</button></div>
+    </div>
+    <div class="ed-body"><p class="body-text">Every preacher has heard someone else's sermon land on their own conscience.</p></div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-18 &mdash; Content import (migration)</div>
+      <div class="screen-section-anchor">FR-EDIT-016</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-18 / content-import / idle</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="h4" style="margin-bottom:var(--space-4)">Import content</div><p class="ui-base text-secondary" style="margin-bottom:var(--space-4)">Import articles from a WordPress export or CSV.</p><button class="btn btn-secondary">Choose file</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-18 / content-import / file selected</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="h4" style="margin-bottom:var(--space-4)">Import content</div><div class="card">wordpress-export.xml &middot; 4.2 MB</div><button class="btn btn-primary" style="margin-top:var(--space-4)">Start import</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-18 / content-import / parsing</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="notice notice-info"><span aria-hidden="true">&#9432;</span><div><strong class="notice-title">Parsing wordpress-export.xml&hellip;</strong><span class="ui-sm">42 of 118 items processed.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-18 / content-import / partial success with warnings</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="notice notice-warning"><span aria-hidden="true">&#9650;</span><div><strong class="notice-title">Import finished with warnings</strong><span class="ui-sm">112 of 118 items imported. 6 were skipped — missing author or malformed content.</span></div></div><button class="btn btn-secondary" style="margin-top:var(--space-3)">Download skipped-item report</button></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-18 / content-import / failed</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item is-active">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Dashboard</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="notice notice-danger"><span aria-hidden="true">&#9888;</span><div><strong class="notice-title">Import failed</strong><span class="ui-sm">wordpress-export.xml doesn’t match a supported export format.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-19 &mdash; Duplicate item as new draft</div>
+      <div class="screen-section-anchor">FR-CONT-016</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-19 / duplicate-item-as-draft / confirm</div>
+        <div class="frame-surface frame-w-1440"><div class="modal-scrim" style="padding:var(--space-8)"><div class="modal"><div class="h4 modal-title">Duplicate as new draft?</div><div class="ui-base modal-body">"Reading Job Without Rushing to Answers" will be copied into a new, unpublished draft you can edit freely.</div><div class="modal-actions"><button class="btn btn-tertiary">Cancel</button><button class="btn btn-primary">Duplicate</button></div></div></div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-19 / duplicate-item-as-draft / created</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item is-active">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item ">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Drafts</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="notice notice-success"><span aria-hidden="true">&#10003;</span><div><strong class="notice-title">Draft created</strong><span class="ui-sm">"Reading Job Without Rushing to Answers (copy)" was added to your drafts.</span></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen-section">
+      <div class="screen-section-heading">SCR-WRT-20 &mdash; Own-content analytics</div>
+      <div class="screen-section-anchor">FR-ANL-006 (own content only)</div>
+      <div class="frame-row">
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-20 / own-content-analytics / populated</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item is-active">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Analytics</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="ed-stat-row"><div class="card"><div class="caption">Views (30 days)</div><div class="h2" style="margin-top:var(--space-2)">8,412</div></div><div class="card"><div class="caption">Avg. read time</div><div class="h2" style="margin-top:var(--space-2)">6:40</div></div><div class="card"><div class="caption">Bookmarks</div><div class="h2" style="margin-top:var(--space-2)">312</div></div></div></div>
+    </div>
+  </div></div>
+      </div>
+      <div class="frame">
+        <div class="frame-label">SCR-WRT-20 / own-content-analytics / insufficient data</div>
+        <div class="frame-surface frame-w-1440"><div class="ds-shell">
+    <aside class="ds-sidebar">
+      <div class="ds-logo">GreatGod <span class="badge" style="margin-left:6px">Author</span></div>
+      <nav class="ds-nav"><span class="ds-nav-item ">Dashboard</span><span class="ds-nav-item ">Drafts</span><span class="ds-nav-item ">In review</span><span class="ds-nav-item ">Published</span><span class="ds-nav-item ">My profile</span><span class="ds-nav-item is-active">Analytics</span></nav>
+    </aside>
+    <div class="ds-main">
+      <div class="ds-topbar"><span class="ui-lg">Analytics</span><span class="avatar avatar-sm">DC</span></div>
+      <div class="ds-body"><div class="empty-state">
+      <span class="empty-icon" aria-hidden="true">&#9671;</span>
+      <div class="h4">Not enough data yet</div>
+      <p class="ui-base text-secondary">Analytics appear once your published content has been live for at least 7 days.</p>
+      
+    </div></div>
+    </div>
+  </div></div>
+      </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Coverage notes for SCR-WRT (20/20 screens built, 79 frames). No WRT screens were omitted. -->
+
+</body>
+</html>

@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreatGod — Component Inventory</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { padding: var(--space-8) var(--space-6) var(--space-11); }
+  .page-head { max-width: 48rem; margin-bottom: var(--space-9); }
+  .page-head .kicker { color: var(--color-accent); margin-bottom: var(--space-2); }
+  .page-head p { color: var(--color-ink-secondary); margin-top: var(--space-3); max-width: 40rem; }
+  .page-head nav { margin-top: var(--space-5); display: flex; gap: var(--space-5); }
+
+  .component-section {
+    margin-bottom: var(--space-11);
+    border-top: var(--border-width-sm) solid var(--color-border);
+    padding-top: var(--space-6);
+  }
+  .component-section h2 { margin-bottom: var(--space-2); }
+  .component-section > p.desc { color: var(--color-ink-secondary); max-width: 42rem; margin-bottom: var(--space-6); }
+
+  .theme-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+  }
+  @media (max-width: 800px) {
+    .theme-pair { grid-template-columns: 1fr; }
+  }
+
+  .theme-panel {
+    background: var(--color-paper);
+    border: var(--border-width-sm) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+  }
+  .theme-panel .theme-tag {
+    display: inline-block;
+    font: 600 var(--text-ui-xs) var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-ink-secondary);
+    margin-bottom: var(--space-5);
+  }
+
+  .state-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+  .state-item { display: flex; flex-direction: column; gap: var(--space-2); align-items: flex-start; }
+  .state-item .state-name {
+    font: 500 var(--text-ui-xs) var(--font-sans);
+    color: var(--color-ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .swatch-row { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .swatch { width: 9rem; }
+  .swatch-color { height: 3.5rem; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: var(--space-2); }
+  .swatch .name { font: 600 var(--text-ui-sm) var(--font-sans); }
+  .swatch .hex { font: 400 var(--text-ui-xs) monospace; color: var(--color-ink-secondary); }
+  .swatch .ratio { font: 400 var(--text-ui-xs) var(--font-sans); color: var(--color-ink-secondary); }
+</style>
+</head>
+<body>
+
+  <header class="page-head">
+    <div class="ui-sm kicker">GreatGod — Phase 1 deliverable</div>
+    <h1 class="h1">Component inventory</h1>
+    <p class="ui-base">Every component named in the design brief, every required state, rendered live against <code>tokens.css</code> — light theme and dark theme side by side. This is the proof behind the claims in <code>DESIGN-SYSTEM.md</code>: nothing below is a mockup of a component, it is the component.</p>
+    <nav class="ui-base">
+      <a class="link" href="index.html">← Project home</a>
+      <a class="link" href="DESIGN-SYSTEM.md">Design system doc</a>
+    </nav>
+  </header>
+
+  <!-- ============================================================ -->
+  <!-- PALETTE -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Palette</h2>
+    <p class="desc">Seven named roles. Ratios are exact, computed against the Paper background (or against the fill, for buttons) — see DESIGN-SYSTEM.md §1 for the full light/dark table.</p>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="swatch-row">
+          <div class="swatch"><div class="swatch-color" style="background:#F5F4F1"></div><div class="name">Paper</div><div class="hex">#F5F4F1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#14171B"></div><div class="name">Ink</div><div class="hex">#14171B</div><div class="ratio">16.34:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#52565E"></div><div class="name">Ink Secondary</div><div class="hex">#52565E</div><div class="ratio">6.70:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#17565F"></div><div class="name">Accent</div><div class="hex">#17565F</div><div class="ratio">7.54:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#7A2E3B"></div><div class="name">Rubric</div><div class="hex">#7A2E3B</div><div class="ratio">8.37:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#2B6E45"></div><div class="name">Success</div><div class="hex">#2B6E45</div><div class="ratio">5.58:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#8A5A00"></div><div class="name">Warning</div><div class="hex">#8A5A00</div><div class="ratio">5.39:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#B3261E"></div><div class="name">Danger</div><div class="hex">#B3261E</div><div class="ratio">5.94:1</div></div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="swatch-row">
+          <div class="swatch"><div class="swatch-color" style="background:#14171B; border-color:#2B2E33"></div><div class="name">Paper</div><div class="hex">#14171B</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#ECEBE7"></div><div class="name">Ink</div><div class="hex">#ECEBE7</div><div class="ratio">15.07:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#A9ACB1"></div><div class="name">Ink Secondary</div><div class="hex">#A9ACB1</div><div class="ratio">7.90:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#5FC2CF"></div><div class="name">Accent</div><div class="hex">#5FC2CF</div><div class="ratio">8.65:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E39AA1"></div><div class="name">Rubric</div><div class="hex">#E39AA1</div><div class="ratio">8.05:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#7FCB93"></div><div class="name">Success</div><div class="hex">#7FCB93</div><div class="ratio">9.30:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E4B33D"></div><div class="name">Warning</div><div class="hex">#E4B33D</div><div class="ratio">9.26:1</div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F0897D"></div><div class="name">Danger</div><div class="hex">#F0897D</div><div class="ratio">7.34:1</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TYPE -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Type</h2>
+    <p class="desc">Reading face (Georgia-led serif) vs. interface face (system-sans). See DESIGN-SYSTEM.md §2 for why.</p>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="h1" style="margin-bottom:var(--space-3)">Why the Resurrection Changes How We Grieve</div>
+        <div class="lede" style="margin-bottom:var(--space-3)">Grief without hope and grief with hope are not different in degree. They are different in kind.</div>
+        <p class="body-text" style="margin-bottom:var(--space-4)">Paul does not tell the Thessalonians not to grieve. He tells them not to grieve <em>as others do who have no hope</em> — a distinction that changes everything about the shape of Christian mourning.</p>
+        <blockquote class="scripture-block">
+          "For we do not want you to be uninformed, brothers, about those who are asleep, that you may not grieve as others do who have no hope."
+          <footer><span class="scripture-ref">1 Thessalonians 4:13 <span class="translation">ESV</span></span></footer>
+        </blockquote>
+        <div class="caption">Photograph: Chinedu Okafor, used by permission.</div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="h1" style="margin-bottom:var(--space-3)">Why the Resurrection Changes How We Grieve</div>
+        <div class="lede" style="margin-bottom:var(--space-3)">Grief without hope and grief with hope are not different in degree. They are different in kind.</div>
+        <p class="body-text" style="margin-bottom:var(--space-4)">Paul does not tell the Thessalonians not to grieve. He tells them not to grieve <em>as others do who have no hope</em> — a distinction that changes everything about the shape of Christian mourning.</p>
+        <blockquote class="scripture-block">
+          "For we do not want you to be uninformed, brothers, about those who are asleep, that you may not grieve as others do who have no hope."
+          <footer><span class="scripture-ref">1 Thessalonians 4:13 <span class="translation">ESV</span></span></footer>
+        </blockquote>
+        <div class="caption">Photograph: Chinedu Okafor, used by permission.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SCRIPTURE REFERENCE (signature element) -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Signature element — Scripture reference</h2>
+    <p class="desc">Inline "rubric" mark, small caps, reserved hue. Default and hover/focus states shown.</p>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-name">Default</span><span class="scripture-ref">Romans 8:28</span></div>
+          <div class="state-item"><span class="state-name">Hover / focus</span><span class="scripture-ref" style="border-left-width:4px; padding-left:6px">Romans 8:28</span></div>
+          <div class="state-item"><span class="state-name">With translation</span><span class="scripture-ref">Psalm 23:1 <span class="translation">NIV</span></span></div>
+          <div class="state-item"><span class="state-name">Multi-chapter range</span><span class="scripture-ref">Isaiah 52:13–53:12</span></div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-name">Default</span><span class="scripture-ref">Romans 8:28</span></div>
+          <div class="state-item"><span class="state-name">Hover / focus</span><span class="scripture-ref" style="border-left-width:4px; padding-left:6px">Romans 8:28</span></div>
+          <div class="state-item"><span class="state-name">With translation</span><span class="scripture-ref">Psalm 23:1 <span class="translation">NIV</span></span></div>
+          <div class="state-item"><span class="state-name">Multi-chapter range</span><span class="scripture-ref">Isaiah 52:13–53:12</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- BUTTON -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Button</h2>
+    <p class="desc">All seven required states, across primary, secondary, tertiary, and destructive variants.</p>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid" style="margin-bottom:var(--space-5)">
+          <div class="state-item"><span class="state-name">Normal</span><button class="btn btn-primary">Publish</button></div>
+          <div class="state-item"><span class="state-name">Hover</span><button class="btn btn-primary is-hover">Publish</button></div>
+          <div class="state-item"><span class="state-name">Focus</span><button class="btn btn-primary is-focus">Publish</button></div>
+          <div class="state-item"><span class="state-name">Pressed</span><button class="btn btn-primary is-pressed">Publish</button></div>
+          <div class="state-item"><span class="state-name">Disabled</span><button class="btn btn-primary is-disabled">Publish</button></div>
+          <div class="state-item"><span class="state-name">Loading</span><button class="btn btn-primary is-loading">Publish</button></div>
+          <div class="state-item"><span class="state-name">Error</span><button class="btn btn-primary is-error">Publish</button></div>
+        </div>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-name">Secondary</span><button class="btn btn-secondary">Save draft</button></div>
+          <div class="state-item"><span class="state-name">Tertiary</span><button class="btn btn-tertiary">Cancel</button></div>
+          <div class="state-item"><span class="state-name">Destructive</span><button class="btn btn-destructive">Delete account</button></div>
+          <div class="state-item"><span class="state-name">Small</span><button class="btn btn-primary btn-sm">Bookmark</button></div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid" style="margin-bottom:var(--space-5)">
+          <div class="state-item"><span class="state-name">Normal</span><button class="btn btn-primary">Publish</button></div>
+          <div class="state-item"><span class="state-name">Hover</span><button class="btn btn-primary is-hover">Publish</button></div>
+          <div class="state-item"><span class="state-name">Focus</span><button class="btn btn-primary is-focus">Publish</button></div>
+          <div class="state-item"><span class="state-name">Pressed</span><button class="btn btn-primary is-pressed">Publish</button></div>
+          <div class="state-item"><span class="state-name">Disabled</span><button class="btn btn-primary is-disabled">Publish</button></div>
+          <div class="state-item"><span class="state-name">Loading</span><button class="btn btn-primary is-loading">Publish</button></div>
+          <div class="state-item"><span class="state-name">Error</span><button class="btn btn-primary is-error">Publish</button></div>
+        </div>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-name">Secondary</span><button class="btn btn-secondary">Save draft</button></div>
+          <div class="state-item"><span class="state-name">Tertiary</span><button class="btn btn-tertiary">Cancel</button></div>
+          <div class="state-item"><span class="state-name">Destructive</span><button class="btn btn-destructive">Delete account</button></div>
+          <div class="state-item"><span class="state-name">Small</span><button class="btn btn-primary btn-sm">Bookmark</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- INPUT / SELECT -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Input &amp; select</h2>
+    <p class="desc">Errors are always described in text, never by border color alone.</p>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid">
+          <div class="field"><label class="field-label">Idle</label><input class="input" placeholder="you@example.com"></div>
+          <div class="field"><label class="field-label">Focus</label><input class="input is-focus" value="grace.adeyemi@gmail.com"></div>
+          <div class="field"><label class="field-label">Filled</label><input class="input" value="grace.adeyemi@gmail.com"></div>
+          <div class="field"><label class="field-label">Disabled</label><input class="input is-disabled" value="grace.adeyemi@gmail.com" disabled></div>
+          <div class="field">
+            <label class="field-label">Invalid</label>
+            <input class="input is-invalid" value="grace.adeyemi@">
+            <div class="field-error"><span class="icon">⚠</span><span>Enter a complete email address, like name@example.com.</span></div>
+          </div>
+          <div class="field"><label class="field-label">Valid</label><input class="input is-valid" value="grace.adeyemi@gmail.com"></div>
+          <div class="field"><label class="field-label">Select — idle</label><select class="select"><option>English Standard Version</option></select></div>
+          <div class="field"><label class="field-label">Select — open</label><select class="select is-open"><option>English Standard Version</option></select></div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid">
+          <div class="field"><label class="field-label">Idle</label><input class="input" placeholder="you@example.com"></div>
+          <div class="field"><label class="field-label">Focus</label><input class="input is-focus" value="grace.adeyemi@gmail.com"></div>
+          <div class="field"><label class="field-label">Filled</label><input class="input" value="grace.adeyemi@gmail.com"></div>
+          <div class="field"><label class="field-label">Disabled</label><input class="input is-disabled" value="grace.adeyemi@gmail.com" disabled></div>
+          <div class="field">
+            <label class="field-label">Invalid</label>
+            <input class="input is-invalid" value="grace.adeyemi@">
+            <div class="field-error"><span class="icon">⚠</span><span>Enter a complete email address, like name@example.com.</span></div>
+          </div>
+          <div class="field"><label class="field-label">Valid</label><input class="input is-valid" value="grace.adeyemi@gmail.com"></div>
+          <div class="field"><label class="field-label">Select — idle</label><select class="select"><option>English Standard Version</option></select></div>
+          <div class="field"><label class="field-label">Select — open</label><select class="select is-open"><option>English Standard Version</option></select></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CHECKBOX / RADIO -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Checkbox &amp; radio</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-name">Unchecked</span><div class="check-row"><span class="checkbox"></span>Email me new devotionals</div></div>
+          <div class="state-item"><span class="state-name">Checked</span><div class="check-row"><span class="checkbox is-checked">✓</span>Email me new devotionals</div></div>
+          <div class="state-item"><span class="state-name">Indeterminate</span><div class="check-row"><span class="checkbox is-indeterminate"></span>Select all on this page</div></div>
+          <div class="state-item"><span class="state-name">Focus</span><div class="check-row"><span class="checkbox is-focus"></span>Email me new devotionals</div></div>
+          <div class="state-item"><span class="state-name">Disabled</span><div class="check-row"><span class="checkbox is-disabled"></span>Transactional emails (required)</div></div>
+          <div class="state-item"><span class="state-name">Radio — unchecked</span><div class="check-row"><span class="radio"></span>Card</div></div>
+          <div class="state-item"><span class="state-name">Radio — checked</span><div class="check-row"><span class="radio is-checked">●</span>Card</div></div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid">
+          <div class="state-item"><span class="state-name">Unchecked</span><div class="check-row"><span class="checkbox"></span>Email me new devotionals</div></div>
+          <div class="state-item"><span class="state-name">Checked</span><div class="check-row"><span class="checkbox is-checked">✓</span>Email me new devotionals</div></div>
+          <div class="state-item"><span class="state-name">Indeterminate</span><div class="check-row"><span class="checkbox is-indeterminate"></span>Select all on this page</div></div>
+          <div class="state-item"><span class="state-name">Focus</span><div class="check-row"><span class="checkbox is-focus"></span>Email me new devotionals</div></div>
+          <div class="state-item"><span class="state-name">Disabled</span><div class="check-row"><span class="checkbox is-disabled"></span>Transactional emails (required)</div></div>
+          <div class="state-item"><span class="state-name">Radio — unchecked</span><div class="check-row"><span class="radio"></span>Card</div></div>
+          <div class="state-item"><span class="state-name">Radio — checked</span><div class="check-row"><span class="radio is-checked">●</span>Card</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- CARD -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Card</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid">
+          <div class="state-item">
+            <span class="state-name">Default</span>
+            <div class="card" style="width:16rem">
+              <div class="badge badge-accent" style="margin-bottom:var(--space-3)">Devotional</div>
+              <div class="h4" style="margin-bottom:var(--space-2)">Mercy That Outruns Morning</div>
+              <div class="caption">by Pastor Samuel Okoro · 4 min read</div>
+            </div>
+          </div>
+          <div class="state-item">
+            <span class="state-name">Hover</span>
+            <div class="card is-hover" style="width:16rem">
+              <div class="badge badge-accent" style="margin-bottom:var(--space-3)">Devotional</div>
+              <div class="h4" style="margin-bottom:var(--space-2)">Mercy That Outruns Morning</div>
+              <div class="caption">by Pastor Samuel Okoro · 4 min read</div>
+            </div>
+          </div>
+          <div class="state-item">
+            <span class="state-name">Selected</span>
+            <div class="card is-selected" style="width:16rem">
+              <div class="badge badge-accent" style="margin-bottom:var(--space-3)">Devotional</div>
+              <div class="h4" style="margin-bottom:var(--space-2)">Mercy That Outruns Morning</div>
+              <div class="caption">by Pastor Samuel Okoro · 4 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid">
+          <div class="state-item">
+            <span class="state-name">Default</span>
+            <div class="card" style="width:16rem">
+              <div class="badge badge-accent" style="margin-bottom:var(--space-3)">Devotional</div>
+              <div class="h4" style="margin-bottom:var(--space-2)">Mercy That Outruns Morning</div>
+              <div class="caption">by Pastor Samuel Okoro · 4 min read</div>
+            </div>
+          </div>
+          <div class="state-item">
+            <span class="state-name">Hover</span>
+            <div class="card is-hover" style="width:16rem">
+              <div class="badge badge-accent" style="margin-bottom:var(--space-3)">Devotional</div>
+              <div class="h4" style="margin-bottom:var(--space-2)">Mercy That Outruns Morning</div>
+              <div class="caption">by Pastor Samuel Okoro · 4 min read</div>
+            </div>
+          </div>
+          <div class="state-item">
+            <span class="state-name">Selected</span>
+            <div class="card is-selected" style="width:16rem">
+              <div class="badge badge-accent" style="margin-bottom:var(--space-3)">Devotional</div>
+              <div class="h4" style="margin-bottom:var(--space-2)">Mercy That Outruns Morning</div>
+              <div class="caption">by Pastor Samuel Okoro · 4 min read</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- BADGE / STATUS PILL -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Badge &amp; status pill</h2>
+    <p class="desc">Status pills use the actual content-workflow states from the screen map (draft → in review → changes requested → scheduled → published → archived).</p>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid" style="margin-bottom:var(--space-5)">
+          <span class="badge">Neutral</span>
+          <span class="badge badge-accent">Featured</span>
+          <span class="badge badge-success">New</span>
+          <span class="badge badge-warning">Ending soon</span>
+          <span class="badge badge-danger">Archived</span>
+        </div>
+        <div class="state-grid">
+          <span class="pill pill-draft">Draft</span>
+          <span class="pill pill-review">In review</span>
+          <span class="pill pill-changes">Changes requested</span>
+          <span class="pill pill-scheduled">Scheduled</span>
+          <span class="pill pill-published">Published</span>
+          <span class="pill pill-archived">Archived</span>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid" style="margin-bottom:var(--space-5)">
+          <span class="badge">Neutral</span>
+          <span class="badge badge-accent">Featured</span>
+          <span class="badge badge-success">New</span>
+          <span class="badge badge-warning">Ending soon</span>
+          <span class="badge badge-danger">Archived</span>
+        </div>
+        <div class="state-grid">
+          <span class="pill pill-draft">Draft</span>
+          <span class="pill pill-review">In review</span>
+          <span class="pill pill-changes">Changes requested</span>
+          <span class="pill pill-scheduled">Scheduled</span>
+          <span class="pill pill-published">Published</span>
+          <span class="pill pill-archived">Archived</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TOAST -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Toast</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid" style="flex-direction:column">
+          <div class="toast toast-success"><span>✓</span><div><strong>Bookmark saved</strong>Added to "Sermon prep" collection.</div></div>
+          <div class="toast toast-error"><span>⚠</span><div><strong>Payment failed</strong>Your card was declined. No amount was charged.</div></div>
+          <div class="toast toast-warning"><span>△</span><div><strong>Session ending soon</strong>You'll be signed out in 2 minutes.</div></div>
+          <div class="toast toast-info"><span>ⓘ</span><div><strong>New devotional available</strong>Today's reading: Psalm 90.</div></div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid" style="flex-direction:column">
+          <div class="toast toast-success"><span>✓</span><div><strong>Bookmark saved</strong>Added to "Sermon prep" collection.</div></div>
+          <div class="toast toast-error"><span>⚠</span><div><strong>Payment failed</strong>Your card was declined. No amount was charged.</div></div>
+          <div class="toast toast-warning"><span>△</span><div><strong>Session ending soon</strong>You'll be signed out in 2 minutes.</div></div>
+          <div class="toast toast-info"><span>ⓘ</span><div><strong>New devotional available</strong>Today's reading: Psalm 90.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- MODAL -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Modal</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="modal-scrim" style="padding:var(--space-5)">
+          <div class="modal is-destructive">
+            <div class="h3 modal-title">Cancel recurring donation?</div>
+            <div class="ui-base modal-body">Your ₦5,000 monthly gift to the General Fund will stop after this month's charge. You can restart it any time.</div>
+            <div class="modal-actions">
+              <button class="btn btn-tertiary">Keep giving</button>
+              <button class="btn btn-destructive">Cancel donation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="modal-scrim" style="padding:var(--space-5)">
+          <div class="modal is-destructive">
+            <div class="h3 modal-title">Cancel recurring donation?</div>
+            <div class="ui-base modal-body">Your ₦5,000 monthly gift to the General Fund will stop after this month's charge. You can restart it any time.</div>
+            <div class="modal-actions">
+              <button class="btn btn-tertiary">Keep giving</button>
+              <button class="btn btn-destructive">Cancel donation</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- TABLE -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Table row</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <table class="table">
+          <thead><tr><th>Title</th><th>Author</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Mercy That Outruns Morning</td><td>Samuel Okoro</td><td><span class="pill pill-published">Published</span></td></tr>
+            <tr class="is-hover"><td>What the Empty Tomb Costs Us</td><td>Rebecca Hall</td><td><span class="pill pill-review">In review</span></td></tr>
+            <tr class="is-selected"><td>Reading Job Without Rushing to Answers</td><td>David Chen</td><td><span class="pill pill-changes">Changes requested</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <table class="table">
+          <thead><tr><th>Title</th><th>Author</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Mercy That Outruns Morning</td><td>Samuel Okoro</td><td><span class="pill pill-published">Published</span></td></tr>
+            <tr class="is-hover"><td>What the Empty Tomb Costs Us</td><td>Rebecca Hall</td><td><span class="pill pill-review">In review</span></td></tr>
+            <tr class="is-selected"><td>Reading Job Without Rushing to Answers</td><td>David Chen</td><td><span class="pill pill-changes">Changes requested</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- PAGINATION / BREADCRUMB / TAB -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Pagination, breadcrumb, tab</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid" style="flex-direction:column; align-items:flex-start">
+          <nav class="pagination"><span class="page-btn is-disabled">‹</span><span class="page-btn is-current">1</span><span class="page-btn">2</span><span class="page-btn">3</span><span class="page-btn">›</span></nav>
+          <nav class="breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topics</a><span>/</span><span class="current">Suffering</span></nav>
+          <div class="tabs">
+            <span class="tab is-active">Drafts</span>
+            <span class="tab">In review</span>
+            <span class="tab is-focus">Published</span>
+            <span class="tab is-disabled">Archived</span>
+          </div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid" style="flex-direction:column; align-items:flex-start">
+          <nav class="pagination"><span class="page-btn is-disabled">‹</span><span class="page-btn is-current">1</span><span class="page-btn">2</span><span class="page-btn">3</span><span class="page-btn">›</span></nav>
+          <nav class="breadcrumb"><a class="link" href="#">Home</a><span>/</span><a class="link" href="#">Topics</a><span>/</span><span class="current">Suffering</span></nav>
+          <div class="tabs">
+            <span class="tab is-active">Drafts</span>
+            <span class="tab">In review</span>
+            <span class="tab is-focus">Published</span>
+            <span class="tab is-disabled">Archived</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- AUDIO PLAYER -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Audio player (persistent, global)</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid" style="flex-direction:column">
+          <div class="audio-player" style="--progress:35%">
+            <span class="play-btn">▶</span>
+            <div class="meta"><div class="title">Suffering Well — Episode 14</div><div class="sub">12:04 / 34:20</div></div>
+            <div class="track"></div>
+          </div>
+          <div class="audio-player is-buffering" style="--progress:60%">
+            <span class="play-btn">…</span>
+            <div class="meta"><div class="title">Suffering Well — Episode 14</div><div class="sub">Buffering…</div></div>
+            <div class="track"></div>
+          </div>
+          <div class="audio-player is-error">
+            <span class="play-btn">!</span>
+            <div class="meta"><div class="title">Suffering Well — Episode 14</div><div class="sub">Couldn't load audio. Check your connection and try again.</div></div>
+            <div class="track"></div>
+          </div>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid" style="flex-direction:column">
+          <div class="audio-player" style="--progress:35%">
+            <span class="play-btn">▶</span>
+            <div class="meta"><div class="title">Suffering Well — Episode 14</div><div class="sub">12:04 / 34:20</div></div>
+            <div class="track"></div>
+          </div>
+          <div class="audio-player is-buffering" style="--progress:60%">
+            <span class="play-btn">…</span>
+            <div class="meta"><div class="title">Suffering Well — Episode 14</div><div class="sub">Buffering…</div></div>
+            <div class="track"></div>
+          </div>
+          <div class="audio-player is-error">
+            <span class="play-btn">!</span>
+            <div class="meta"><div class="title">Suffering Well — Episode 14</div><div class="sub">Couldn't load audio. Check your connection and try again.</div></div>
+            <div class="track"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- AVATAR -->
+  <!-- ============================================================ -->
+  <section class="component-section">
+    <h2 class="h2">Avatar</h2>
+    <div class="theme-pair">
+      <div class="theme-panel">
+        <span class="theme-tag">Light theme</span>
+        <div class="state-grid" style="align-items:center">
+          <span class="avatar avatar-sm">GA</span>
+          <span class="avatar avatar-md">SO</span>
+          <span class="avatar avatar-lg">RH</span>
+        </div>
+      </div>
+      <div class="theme-panel" data-theme="dark">
+        <span class="theme-tag">Dark theme</span>
+        <div class="state-grid" style="align-items:center">
+          <span class="avatar avatar-sm">GA</span>
+          <span class="avatar avatar-md">SO</span>
+          <span class="avatar avatar-lg">RH</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ui-sm text-secondary" style="padding-top:var(--space-6); border-top:1px solid var(--color-border)">
+    GreatGod design system — Phase 1. Every class used above is defined once, in <code>tokens.css</code>, and reused unchanged across all Phase 2 canvases.
+  </footer>
+
+</body>
+</html>
