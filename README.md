@@ -28,4 +28,40 @@ Nothing else exists yet — the prompt above scaffolds the actual Vite/React/Tai
 
 ## Status
 
-- [ ] Not started — run the prompt in `claude-code-react-prompt.md` to begin.
+**All nine modules are built.** See `PROGRESS.md` for what shipped in each, and
+for the full table of what's mocked and what a real backend would replace.
+
+```bash
+npm install
+npm run dev     # http://localhost:5173
+```
+
+### Where to start
+
+| | |
+|---|---|
+| `/` | The reading experience — homepage, articles, devotionals, sermons, podcasts, Scripture index, search |
+| `/login` | Demo accounts are listed on the page. Click one to fill the form |
+| `/styleguide` | Every shared component in every state — the React counterpart of `design-reference/components.html` |
+| Prototype controls | Bottom-right of any page: simulate offline, slow connections, server errors and session expiry |
+
+### Demo accounts
+
+| Role | Email | Password |
+|---|---|---|
+| Reader | grace@example.com | `Reader2026!` |
+| Contributor | david@greatgod.org | `Writer2026!` |
+| Editor (2FA `123456`) | rebecca@greatgod.org | `Editor2026!` |
+| Moderator | ngozi@greatgod.org | `Moderator2026!` |
+| Admin | samuel@greatgod.org | `Admin2026!` |
+
+Grace is the one seeded with bookmarks, history, reading plans and giving.
+
+### The flows worth clicking
+
+- **Write → review → publish.** Submit a draft as David, log in as Rebecca, act
+  on it in `/editorial/queue`. Both read one store.
+- **Comment → moderate → appear.** Comment as Grace, approve it as Ngozi, watch
+  it show up under the article.
+- **Give.** `/give` — the payment step has a dropdown of simulated outcomes, one
+  screen per failure mode.

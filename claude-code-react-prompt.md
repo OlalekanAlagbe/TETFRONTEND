@@ -1,8 +1,3 @@
-# Prompt for Claude Code — Build GreatGod as a React app
-
-Paste this as your first message in a fresh Claude Code session, opened in this project folder (`GREATGOD APP`). The `design-reference/` folder is already here — read it before writing any code.
-
----
 
 ## Context
 

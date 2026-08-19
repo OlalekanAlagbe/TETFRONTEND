@@ -1,0 +1,219 @@
+/*
+  GreatGod — Tailwind entry.
+
+  The custom properties below are copied verbatim from design-reference/tokens.css.
+  They are the single source of truth for the palette; tailwind.config.js maps
+  Tailwind's class names onto them. Change a value here and it changes everywhere,
+  in both themes, with no component edits.
+
+  What is deliberately NOT here: component styles. tokens.css also ships .btn,
+  .card, .pill etc. for the static canvases — in this app those live in
+  src/components/ui as React components built from Tailwind classes instead.
+*/
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------- */
+/* Tokens — light theme (default)                                          */
+/* ---------------------------------------------------------------------- */
+
+:root {
+  /* Color — see DESIGN-SYSTEM.md §1 for the verified contrast ratios */
+  --color-paper: #f5f4f1;
+  --color-surface: #fcfbf9;
+  --color-ink: #14171b;
+  --color-ink-secondary: #52565e;
+  --color-accent: #17565f;
+  --color-accent-fill-text: #ffffff;
+  --color-rubric: #7a2e3b;
+  --color-rubric-fill-text: #ffffff;
+  --color-success: #2b6e45;
+  --color-warning: #8a5a00;
+  --color-danger: #b3261e;
+  --color-danger-fill-text: #ffffff;
+  --color-border: #e2e1dd;
+  --color-border-strong: #82868c;
+
+  /* Tints — subtle fills for badges, hover backgrounds, toasts */
+  --color-accent-tint: #e4eeef;
+  --color-rubric-tint: #f3e7e9;
+  --color-success-tint: #e5f0e8;
+  --color-warning-tint: #f4ebda;
+  --color-danger-tint: #f6e4e2;
+  --color-ink-tint: #e9e9e6;
+
+  /* Modal backdrop (the .modal-scrim value from tokens.css, promoted to a token) */
+  --color-scrim: rgba(20, 23, 27, 0.5);
+
+  /* Type */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Iowan Old Style', 'Noto Serif', 'Droid Serif', 'Times New Roman', serif;
+
+  --text-h1: 1.75rem;
+  --text-h1-lh: 1.25;
+  --text-h2: 1.5rem;
+  --text-h2-lh: 1.3;
+  --text-h3: 1.25rem;
+  --text-h3-lh: 1.35;
+  --text-h4: 1.0625rem;
+  --text-h4-lh: 1.4;
+  --text-lede: 1.25rem;
+  --text-lede-lh: 1.55;
+  --text-body: 1.0625rem;
+  --text-body-lh: 1.65;
+  --text-quote: 1.375rem;
+  --text-quote-lh: 1.4;
+  --text-caption: 0.875rem;
+  --text-caption-lh: 1.5;
+
+  --text-ui-xs: 0.75rem;
+  --text-ui-sm: 0.8125rem;
+  --text-ui-base: 0.9375rem;
+  --text-ui-md: 1rem;
+  --text-ui-lg: 1.125rem;
+
+  --measure-reading: 40rem;
+
+  /* Spacing — one 4px-rooted scale for every margin, padding and gap */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+  --space-11: 6rem;
+
+  /* Radii */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 999px;
+
+  /* Borders */
+  --border-width-sm: 1px;
+  --border-width-md: 1.5px;
+  --border-width-lg: 2px;
+
+  /* Elevation */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(20, 23, 27, 0.08);
+  --elevation-2: 0 4px 12px rgba(20, 23, 27, 0.12);
+  --elevation-3: 0 8px 24px rgba(20, 23, 27, 0.16);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Tokens — dark theme                                                     */
+/* Only the values change. No component knows which theme it is in.        */
+/* ---------------------------------------------------------------------- */
+
+[data-theme='dark'] {
+  --color-paper: #14171b;
+  --color-surface: #1c1f24;
+  --color-ink: #ecebe7; /* off-white, not pure white — see DESIGN-SYSTEM.md §1 */
+  --color-ink-secondary: #a9acb1;
+  --color-accent: #5fc2cf;
+  --color-accent-fill-text: #14171b;
+  --color-rubric: #e39aa1;
+  --color-rubric-fill-text: #14171b;
+  --color-success: #7fcb93;
+  --color-warning: #e4b33d;
+  --color-danger: #f0897d;
+  --color-danger-fill-text: #14171b;
+  --color-border: #2b2e33;
+  --color-border-strong: #6b6f75;
+
+  --color-accent-tint: #1b2e33;
+  --color-rubric-tint: #35232a;
+  --color-success-tint: #1e3126;
+  --color-warning-tint: #382d18;
+  --color-danger-tint: #38211e;
+  --color-ink-tint: #24282d;
+
+  --color-scrim: rgba(0, 0, 0, 0.6);
+
+  --elevation-1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --elevation-2: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --elevation-3: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Base document                                                           */
+/* ---------------------------------------------------------------------- */
+
+@layer base {
+  html {
+    /* Sizes are in rem against a 16px root so 200% browser zoom scales the
+       whole system without a separate large-text stylesheet (GS-10). */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans text-ui-base antialiased;
+  }
+
+  /* The focus ring is a design system rule, not a component decision: 2px solid
+     accent, offset 2px, never suppressed. Both accent tokens clear 3:1 against
+     every background they appear on, so one rule works in both themes. */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: var(--border-width-lg) solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* GS-09: honour the reader's reduced-motion preference site-wide. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------- */
+/* The two places a class beats a component                                */
+/* ---------------------------------------------------------------------- */
+
+@layer components {
+  /*
+    Reading prose. Article and devotional bodies are a series of <p>/<h2>/<li>
+    elements, so styling them as a block is simpler than wrapping every
+    paragraph in a component. Everything inside is serif, by the one type rule.
+  */
+  .prose-reading {
+    @apply font-serif text-body text-ink max-w-reading lg:text-body-lg;
+  }
+  .prose-reading > * + * {
+    @apply mt-5;
+  }
+  .prose-reading h2 {
+    @apply font-serif text-h3 lg:text-h3-lg mt-7;
+  }
+  .prose-reading h3 {
+    @apply font-serif text-h4 mt-6;
+  }
+  .prose-reading em {
+    font-style: italic;
+  }
+  .prose-reading strong {
+    font-weight: 700;
+  }
+
+  /* Skeleton block used by every loading state (GS-01). */
+  .skeleton {
+    @apply bg-ink-tint rounded-sm;
+  }
+}
