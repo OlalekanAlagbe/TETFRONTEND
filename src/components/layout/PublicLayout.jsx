@@ -15,6 +15,17 @@ import { useAdmin } from '../../context/AdminContext'
 import { useNetwork } from '../../context/NetworkContext'
 
 /**
+ * Switch for the prototype control panel — the drawer that simulates offline,
+ * slow connections, server errors and session expiry.
+ *
+ * Off, so the deployed site shows nothing that isn't part of the product. The
+ * panel itself is kept (PrototypePanel.jsx) because it's the only way to reach
+ * those states on demand: flip this to true when you need to demonstrate them,
+ * then flip it back.
+ */
+const SHOW_PROTOTYPE_CONTROLS = false
+
+/**
  * The frame every page sits in, and the one place the global states are decided.
  *
  * Order matters here, and it's the order of severity:
@@ -72,7 +83,7 @@ export default function PublicLayout() {
       </footer>
 
       <SessionExpiredModal />
-      <PrototypePanel />
+      {SHOW_PROTOTYPE_CONTROLS && <PrototypePanel />}
     </div>
   )
 }
